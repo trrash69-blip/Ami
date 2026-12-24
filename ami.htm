@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Ами — Песочница</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0a0a0a;color:#eee;
+    font:12px/1.2 system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+  #app{position:fixed;inset:0;display:flex;flex-direction:column}
+  #bar{display:flex;flex-wrap:wrap;gap:3px;padding:4px;background:#121212}
+  #bar button{flex:1 0 auto;min-width:44px;padding:6px 4px;background:#1e1e1e;border:1px solid #333;
+    color:#ddd;border-radius:5px;font:11px system-ui,sans-serif;cursor:pointer}
+  #bar button.active{background:#c9a227;color:#000;border-color:#c9a227}
+  #view{flex:1;position:relative;min-height:0;background:#000;overflow:hidden}
+  #cvs{position:absolute;image-rendering:pixelated;image-rendering:crisp-edges}
+  #hud{position:absolute;right:6px;top:6px;background:rgba(0,0,0,.55);padding:3px 8px;
+    border-radius:4px;font-size:11px;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="bar"></div>
+  <div id="view">
+    <canvas id="cvs"></canvas>
+    <div id="hud">FPS: --</div>
+  </div>
+</div>
+<script>
+(() => {
+'use strict';
+
+const W = 180, H = 140;
+const grid = new Uint8Array(W * H);
+const life = new Uint8Array(W * H);
+
+const EMPTY=0, SAND=1, WATER=2, STONE=3, WOOD=4, FIRE=5,
+      LAVA=6, ACID=7, STEAM=8, ICE=9, WALL=10;
+
+const COLORS = [
+  [16,16,16],[194,178,128],[48,96,192],[128,128,128],
+  [112,64,16],[255,96,32],[255,48,0],[128,255,32],
+  [224,224,255],[160,224,255],[64,64,64]
+];
+const NAMES = ['Ластик','Песок','Вода','Камень','Дерево',
+               'Огонь','Лава','Кислота','Пар','Лёд','Стена'];
+
+const view = document.getElementById('view');
+const cvs = document.getElementById('cvs');
+const ctx = cvs.getContext('2d');
+const off = document.createElement('canvas');
+off.width = W; off.height = H;
+const octx = off.getContext('2d');
+const img = octx.createImageData(W, H);
+
+let drawX=0, drawY=0, drawW=W, drawH=H;
+let running=true, speed=1, brush=5, curMat=SAND;
+let frame=0, lastFps=performance.now(), fpsCount=0, fps=60;
+
+const ix  = (x,y) => y*W + x;
+const inb = (x,y) => x>=0 && y>=0 && x<W && y<H;
+const swp = (a,b) => {
+  const t=grid[a]; grid[a]=grid[b]; grid[b]=t;
+  const l=life[a]; life[a]=life[b]; life[b]=l;
+};
+
+function step(){
+  const alt = (frame & 1) === 0;
+  for (let y = H-1; y >= 0; y--) {
+    for (let k = 0; k < W; k++) {
+      const x = alt ? k : W-1-k;
+      const p = ix(x,y), m = grid[p];
+      if      (m === SAND)  sand(x,y,p);
+      else if (m === WATER) water(x,y,p);
+      else if (m === ACID)  acid(x,y,p);
+      else if (m === LAVA)  lava(x,y,p);
+      else if (m === FIRE)  fire(x,y,p);
+      else if (m === ICE)   ice(x,y,p);
+    }
+  }
+  for (let y = 0; y < H; y++) {
+    for (let k = 0; k < W; k++) {
+      const x = alt ? k : W-1-k;
+      const p = ix(x,y);
+      if (grid[p] === STEAM) steam(x,y,p);
+    }
+  }
+  frame++;
+}
+
+function sand(x,y,p){
+  if (y+1 >= H) return;
+  const b = ix(x,y+1);
+  if (grid[b] === EMPTY || grid[b] === WATER || grid[b] === FIRE || grid[b] === STEAM) { swp(p,b); return; }
+  const dx = Math.random() < 0.5 ? -1 : 1;
+  for (const d of [dx, -dx]) {
+    if (inb(x+d, y+1)) {
+      const q = ix(x+d, y+1);
+      if (grid[q] === EMPTY || grid[q] === WATER || grid[q] === FIRE) { swp(p,q); return; }
+    }
+  }
+}
+
+function water(x,y,p){
+  if (y+1 < H) {
+    const b = ix(x,y+1);
+    if (grid[b] === EMPTY || grid[b] === STEAM) { swp(p,b); return; }
+  }
+  const dx = Math.random() < 0.5 ? -1 : 1;
+  if (inb(x+dx,y) && grid[ix(x+dx,y)] === EMPTY) { swp(p, ix(x+dx,y)); return; }
+  if (inb(x-dx,y) && grid[ix(x-dx,y)] === EMPTY) { swp(p, ix(x-dx,y)); return; }
+  if (inb(x+dx,y+1) && grid[ix(x+dx,y+1)] === EMPTY) { swp(p, ix(x+dx,y+1)); return; }
+  if (inb(x-dx,y+1) && grid[ix(x-dx,y+1)] === EMPTY) { swp(p, ix(x-dx,y+1)); return; }
+}
+
+function acid(x,y,p){
+  for (const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1]]) {
+    if (!inb(x+dx, y+dy)) continue;
+    const q = ix(x+dx, y+dy);
+    const m = grid[q];
+    if ((m===SAND||m===STONE||m===WOOD||m===ICE) && Math.random() < 0.15) {
+      grid[q] = EMPTY; grid[p] = EMPTY; return;
+    }
+  }
+  water(x,y,p);
+}
+
+function lava(x,y,p){
+  if (frame & 1) return;
+  for (const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1]]) {
+    if (!inb(x+dx, y+dy)) continue;
+    const q = ix(x+dx, y+dy);
+    if (grid[q] === WOOD) { grid[q] = FIRE; life[q] = 0; }
+    if (grid[q] === WATER) { grid[q] = STONE; grid[p] = EMPTY; return; }
+  }
+  if (y+1 < H && grid[ix(x,y+1)] === EMPTY) { swp(p, ix(x,y+1)); return; }
+  const dx = Math.random() < 0.5 ? -1 : 1;
+  if (inb(x+dx,y) && grid[ix(x+dx,y)] === EMPTY) { swp(p, ix(x+dx,y)); return; }
+}
+
+function fire(x,y,p){
+  life[p]++;
+  if (life[p] > 40) { grid[p] = EMPTY; life[p] = 0; return; }
+  for (const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1]]) {
+    if (!inb(x+dx, y+dy)) continue;
+    const q = ix(x+dx, y+dy);
+    if (grid[q] === WOOD && Math.random() < 0.08) { grid[q] = FIRE; life[q] = 0; }
+    if (grid[q] === WATER) { grid[p] = EMPTY; life[p] = 0; return; }
+    if (grid[q] === ICE) { grid[q] = WATER; }
+  }
+  if (y > 0 && grid[ix(x,y-1)] === EMPTY && Math.random() < 0.25) swp(p, ix(x,y-1));
+}
+
+function ice(x,y,p){
+  for (const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1]]) {
+    if (!inb(x+dx, y+dy)) continue;
+    const q = ix(x+dx, y+dy);
+    if (grid[q] === FIRE || grid[q] === LAVA) { grid[p] = WATER; return; }
+  }
+}
+
+function steam(x,y,p){
+  life[p]++;
+  if (life[p] > 250) { grid[p] = WATER; life[p] = 0; return; }
+  if (y > 0 && grid[ix(x,y-1)] === EMPTY) { swp(p, ix(x,y-1)); return; }
+  const dx = Math.random() < 0.5 ? -1 : 1;
+  if (inb(x+dx,y) && grid[ix(x+dx,y)] === EMPTY) { swp(p, ix(x+dx,y)); return; }
+}
+
+function render(){
+  const data = img.data;
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const p = ix(x,y), m = grid[p], c = COLORS[m];
+      let r=c[0], g=c[1], b=c[2];
+      if (m === FIRE) {
+        const t = life[p] / 40;
+        r = 255;
+        g = 96 + Math.floor(Math.sin(frame*0.4 + x*0.3) * 40) * (1-t);
+        b = Math.floor(40 * (1-t));
+      } else if (m === LAVA) {
+        const t = Math.sin(frame*0.08 + x*0.4 + y*0.2) * 0.5 + 0.5;
+        g = 48 + Math.floor(t * 96);
+        b = Math.floor(t * 24);
+      } else if (m === SAND) {
+        g = c[1] - ((x*7 + y*13) & 15);
+      }
+      const i = (y*W + x) * 4;
+      data[i]=r; data[i+1]=g; data[i+2]=b; data[i+3]=255;
+    }
+  }
+  octx.putImageData(img, 0, 0);
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, cvs.width, cvs.height);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(off, drawX, drawY, drawW, drawH);
+}
+
+function resize(){
+  const r = view.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cvs.width  = Math.max(1, Math.floor(r.width  * dpr));
+  cvs.height = Math.max(1, Math.floor(r.height * dpr));
+  cvs.style.width  = r.width  + 'px';
+  cvs.style.height = r.height + 'px';
+  cvs.style.left = '0';
+  cvs.style.top  = '0';
+  const s = Math.min(cvs.width / W, cvs.height / H);
+  drawW = Math.floor(W * s);
+  drawH = Math.floor(H * s);
+  drawX = Math.floor((cvs.width  - drawW) / 2);
+  drawY = Math.floor((cvs.height - drawH) / 2);
+}
+
+function toGrid(clientX, clientY){
+  const r = cvs.getBoundingClientRect();
+  const dpr = cvs.width / r.width;
+  const cx = (clientX - r.left) * dpr;
+  const cy = (clientY - r.top)  * dpr;
+  return [
+    Math.floor((cx - drawX) / drawW * W),
+    Math.floor((cy - drawY) / drawH * H)
+  ];
+}
+
+function paintAt(cx, cy, mat){
+  const [gx, gy] = toGrid(cx, cy);
+  const r2 = brush * brush;
+  for (let dy = -brush; dy <= brush; dy++) {
+    for (let dx = -brush; dx <= brush; dx++) {
+      if (dx*dx + dy*dy <= r2) {
+        const x = gx + dx, y = gy + dy;
+        if (inb(x, y)) { grid[ix(x,y)] = mat; life[ix(x,y)] = 0; }
+      }
+    }
+  }
+}
+
+let drawing = false, pointerId = null;
+cvs.addEventListener('pointerdown', e => {
+  cvs.setPointerCapture(e.pointerId);
+  drawing = true; pointerId = e.pointerId;
+  const mat = (e.pointerType === 'mouse' && e.button === 2) ? EMPTY : curMat;
+  paintAt(e.clientX, e.clientY, mat);
+  e.preventDefault();
+});
+cvs.addEventListener('pointermove', e => {
+  if (!drawing || e.pointerId !== pointerId) return;
+  const mat = (e.pointerType === 'mouse' && (e.buttons & 2)) ? EMPTY : curMat;
+  paintAt(e.clientX, e.clientY, mat);
+  e.preventDefault();
+});
+cvs.addEventListener('pointerup', () => { drawing = false; pointerId = null; });
+cvs.addEventListener('pointercancel', () => { drawing = false; pointerId = null; });
+cvs.addEventListener('contextmenu', e => e.preventDefault());
+
+function buildUI(){
+  const bar = document.getElementById('bar');
+  bar.innerHTML = '';
+  for (let m = 0; m <= WALL; m++) {
+    const b = document.createElement('button');
+    b.textContent = NAMES[m];
+    b.className = m === curMat ? 'active' : '';
+    b.onclick = () => {
+      curMat = m;
+      [...bar.children].forEach((c,i) => { if (i <= WALL) c.className = i === m ? 'active' : ''; });
+    };
+    bar.appendChild(b);
+  }
+  const sep = document.createElement('span');
+  sep.style.cssText = 'flex-basis:100%;height:0';
+  bar.appendChild(sep);
+
+  const add = (label, onClick) => {
+    const b = document.createElement('button');
+    b.textContent = label;
+    b.onclick = onClick;
+    bar.appendChild(b);
+    return b;
+  };
+
+  add('Пауза', function(){
+    running = !running;
+    this.textContent = running ? 'Пауза' : 'Пуск';
+  });
+  add('×1', function(){
+    speed = speed === 1 ? 2 : speed === 2 ? 4 : 1;
+    this.textContent = '×' + speed;
+  });
+  add('−', () => { brush = Math.max(1, brush - 1); });
+  add('+', () => { brush = Math.min(20, brush + 1); });
+  add('Очистить', () => { grid.fill(0); life.fill(0); });
+  add('Сохранить', save);
+  add('Загрузить', () => load(false));
+  add('PNG', screenshot);
+
+  if (localStorage.getItem('ami.save')) load(true);
+}
+
+function save(){
+  try {
+    localStorage.setItem('ami.save', JSON.stringify({
+      w: W, h: H,
+      grid: Array.from(grid),
+      life: Array.from(life)
+    }));
+    if (window.toast) window.toast('Сохранено');
+  } catch(e) { console.error(e); }
+}
+
+function load(silent){
+  try {
+    const s = localStorage.getItem('ami.save');
+    if (!s) return;
+    const d = JSON.parse(s);
+    if (d.w !== W || d.h !== H) return;
+    grid.set(d.grid);
+    life.set(d.life);
+    if (!silent && window.toast) window.toast('Загружено');
+  } catch(e) { console.error(e); }
+}
+
+function screenshot(){
+  render();
+  const dataUrl = off.toDataURL('image/png');
+  const name = 'ami-' + Date.now() + '.png';
+  if (window.saveImage) {
+    window.saveImage(name, dataUrl);
+  } else {
+    const a = document.createElement('a');
+    a.href = dataUrl; a.download = name; a.click();
+  }
+}
+
+function tick(){
+  if (running) for (let s = 0; s < speed; s++) step();
+  render();
+
+  fpsCount++;
+  const now = performance.now();
+  if (now - lastFps >= 500) {
+    fps = Math.round(fpsCount * 1000 / (now - lastFps));
+    fpsCount = 0; lastFps = now;
+    document.getElementById('hud').textContent = 'FPS: ' + fps;
+  }
+
+  requestAnimationFrame(tick);
+}
+
+window.addEventListener('resize', resize);
+window.addEventListener('orientationchange', () => setTimeout(resize, 100));
+resize();
+buildUI();
+tick();
+
+window.ami = { grid, life, step, W, H, EMPTY, SAND, WATER, STONE, WOOD, FIRE, LAVA, ACID, STEAM, ICE, WALL };
+
+})();
+</script>
+</body>
+</html>
