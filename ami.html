@@ -54,7 +54,6 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0a0c10;colo
 .guide-body p,.guide-body li{font-size:12.5px;color:#b8c4d0;margin:3px 0}
 .guide-body ul{padding-left:18px;margin:4px 0}
 .guide-body code{background:#161a22;padding:1px 5px;border-radius:3px;color:#c9a227;font-family:ui-monospace,monospace}
-
 #topbar{display:flex;justify-content:space-between;padding:6px 12px;background:#0e1117;
   border-bottom:1px solid #1e242e;font-size:11.5px;color:#a8b4c0;flex:0 0 auto;gap:8px}
 #topbar b{color:#c9a227}
@@ -78,7 +77,6 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0a0c10;colo
   font-size:9px;color:#fff;text-shadow:0 1px 2px #000}
 .stats{display:flex;gap:6px;margin-top:3px;font-size:10px;color:#8a97a6;flex-wrap:wrap}
 .stats b{color:#dde}
-
 #log{flex:1;overflow-y:auto;padding:8px 12px;background:#070a0e;
   font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   -webkit-overflow-scrolling:touch;min-height:80px}
@@ -90,7 +88,6 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0a0c10;colo
 .log-combat{color:#e07a5a}
 .log-weather{color:#8ab4d8;font-style:italic}
 .log-action{color:#c9a227;font-style:italic}
-
 #freebar{display:flex;gap:6px;padding:6px 8px;background:#0a0d12;border-top:1px solid #1e242e;flex:0 0 auto}
 #free-input{flex:1;padding:9px 10px;background:#161a22;border:1px solid #2a3140;color:#eee;
   border-radius:6px;font:13px system-ui;outline:none;min-width:0}
@@ -98,7 +95,6 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0a0c10;colo
 #free-go{padding:9px 14px;background:#c9a227;border:none;color:#111;border-radius:6px;
   font:14px system-ui;font-weight:700;cursor:pointer}
 #free-hint{padding:0 10px 6px;background:#0a0d12;font-size:10.5px;color:#6a7a8a;flex:0 0 auto}
-
 #actions{padding:8px 8px 10px;background:#0e1117;border-top:1px solid #1e242e;
   display:flex;flex-wrap:wrap;gap:5px;max-height:38%;overflow-y:auto;flex:0 0 auto}
 .action-btn{padding:8px 10px;background:#181d27;border:1px solid #2c3646;color:#dde;
@@ -107,22 +103,25 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0a0c10;colo
 .action-btn.warn{border-color:#5a2a2a;color:#e0a0a0}
 .action-btn.good{border-color:#2a5a2a;color:#a0e0a0}
 .action-btn.special{border-color:#5a4a2a;color:#e0c080}
-
 .modal{position:absolute;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;
   justify-content:center;z-index:100;padding:16px}
 .modal.show{display:flex}
 .modal-content{background:#161a22;border:1px solid #2a3140;border-radius:12px;padding:14px;
-  width:min(400px,94vw);max-height:88vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;
+  width:min(430px,94vw);max-height:88vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;
   -webkit-overflow-scrolling:touch}
 .modal-content h3{margin:0 0 6px;font-size:15px;color:#c9a227;text-align:center}
 .modal-opt{padding:10px;background:#1e2430;border:1px solid #2c3646;color:#dde;
   border-radius:8px;font:12.5px system-ui;cursor:pointer;text-align:left}
 .modal-opt:active{background:#c9a227;color:#111}
+.modal-opt.small{font-size:11px;padding:7px 10px}
 .modal-close{padding:9px;background:#2a3140;border:none;color:#dde;border-radius:8px;
   font:13px system-ui;cursor:pointer;margin-top:4px}
+.modal-say{font-size:12.5px;color:#dde;line-height:1.5;padding:6px 8px;background:#0a0d12;
+  border-left:3px solid #c9a227;border-radius:4px;margin-bottom:4px}
+.modal-say .who{color:#c9a227;font-weight:600}
+.modal-say .quirk{color:#8a97a6;font-style:italic;font-size:11px}
 .hist-item{font-size:12px;color:#b8c4d0;padding:4px 0;border-bottom:1px dashed #222a34}
 .hist-item:last-child{border-bottom:0}
-
 #combat{position:absolute;inset:0;background:#1a0808;display:none;flex-direction:column;z-index:150}
 #combat.show{display:flex}
 #combat-header{padding:8px 12px;background:#2a0a0a;border-bottom:1px solid #4a1a1a;
@@ -146,7 +145,6 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0a0c10;colo
   border-radius:8px;font:12.5px system-ui;cursor:pointer;flex:1 0 auto;min-width:90px}
 .c-btn:active{background:#c9a227;color:#111;border-color:#c9a227}
 .c-btn:disabled{opacity:.35}
-
 #death{position:absolute;inset:0;background:rgba(30,0,0,.92);display:none;align-items:center;
   justify-content:center;z-index:200;flex-direction:column;gap:14px;padding:20px}
 #death.show{display:flex}
@@ -158,7 +156,6 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0a0c10;colo
 </head>
 <body>
 <div id="app">
-
   <div id="screen-menu" class="screen active">
     <div class="logo">АМИ</div>
     <div class="sub">Открытый мир</div>
@@ -166,59 +163,44 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0a0c10;colo
     <button class="menu-btn hidden" id="btn-continue">Продолжить</button>
     <button class="menu-btn" id="btn-guide">Как играть</button>
   </div>
-
   <div id="screen-create" class="screen">
-    <div class="header">
-      <button class="back-btn" id="btn-back-create">←</button>
-      <h2>Создание героя</h2>
-    </div>
+    <div class="header"><button class="back-btn" id="btn-back-create">←</button><h2>Создание героя</h2></div>
     <div class="body">
-      <div class="label">Имя</div>
-      <input id="inp-name" value="Странник" maxlength="20">
-      <div class="label">Пол</div>
-      <div class="chips" id="gender-chips"></div>
-      <div class="label">Раса</div>
-      <div class="cards" id="race-cards"></div>
-      <div class="label">Класс</div>
-      <div class="cards" id="class-cards"></div>
-      <div class="label">Происхождение</div>
-      <div class="cards" id="origin-cards"></div>
-      <div class="label">Мечта</div>
-      <div class="cards" id="dream-cards"></div>
-      <div class="label">Итог</div>
-      <div id="create-preview" class="preview"></div>
+      <div class="label">Имя</div><input id="inp-name" value="Странник" maxlength="20">
+      <div class="label">Пол</div><div class="chips" id="gender-chips"></div>
+      <div class="label">Раса</div><div class="cards" id="race-cards"></div>
+      <div class="label">Класс</div><div class="cards" id="class-cards"></div>
+      <div class="label">Происхождение</div><div class="cards" id="origin-cards"></div>
+      <div class="label">Мечта</div><div class="cards" id="dream-cards"></div>
+      <div class="label">Итог</div><div id="create-preview" class="preview"></div>
     </div>
-    <div class="footer">
-      <button id="btn-start" class="primary-btn">В путь!</button>
-    </div>
+    <div class="footer"><button id="btn-start" class="primary-btn">В путь!</button></div>
   </div>
-
   <div id="screen-guide" class="screen">
-    <div class="header">
-      <button class="back-btn" id="btn-back-guide">←</button>
-      <h2>Как играть</h2>
-    </div>
+    <div class="header"><button class="back-btn" id="btn-back-guide">←</button><h2>Как играть</h2></div>
     <div class="body guide-body">
       <h3>Ход времени</h3>
-      <p>Одно действие — один день. Каждые 30 дней — «событие месяца»: NPC старятся, женятся, рожают детей, умирают; фракции воюют; появляются герои. Погода меняется каждые 2–6 дней.</p>
-
+      <p>Одно действие — один день. Каждые 30 дней — событие месяца: NPC старятся, женятся, рожают детей, умирают; фракции воюют; появляются герои. Погода меняется каждые 2–6 дней.</p>
+      <h3>Умные NPC</h3>
+      <p>У каждого NPC есть личность (пять черт), причуда, биография, настроение и память о твоих поступках. Крестьянин говорит «чаво», дворянин — «сударь», король — «мы повелеваем». В разговоре можно спросить о слухах, о жизни, флиртовать, похвалить, оскорбить, дать золото, пригрозить, торговать (купцы), напасть.</p>
       <h3>Свобода действий</h3>
-      <p>Внизу есть строка ввода. Пиши <code>*что угодно*</code> в звёздочках — игра разберёт намерение:</p>
+      <p>Пиши <code>*что угодно*</code> в звёздочках — игра разберёт намерение:</p>
       <ul>
-        <li><code>*поджигаю таверну*</code> — может сработать (или нет)</li>
-        <li><code>*соблазняю стражника*</code> — проверка харизмы</li>
-        <li><code>*крадусь к сокровищнице*</code> — проверка скрытности</li>
-        <li><code>*говорю с королём*</code> — диалог с правителем</li>
-        <li><code>*молюсь*</code>, <code>*бросаю камень в торговца*</code>, <code>*строю стену*</code> — всё работает</li>
+        <li><code>*поджигаю таверну*</code></li>
+        <li><code>*соблазняю стражника*</code></li>
+        <li><code>*крадусь к сокровищнице*</code></li>
+        <li><code>*говорю с королём*</code></li>
       </ul>
-      <p>Игра понимает 14 глаголов (красть, атаковать, соблазнять, жечь, говорить, молиться, ломать, дарить, метать, есть, строить, взламывать, убегать, выступать) и 16 целей (стражник, торговец, таверна, сундук, дверь, костёр, алтарь, стена, лошадь, король, замок, труп, дом, дерево, дорога, человек).</p>
-
-      <h3>Погода</h3>
-      <p>Ясно, облачно, дождь, гроза, туман, снег, метель, зной. Влияет на бой, путешествия, опасность встреч и на реген. Зависит от сезона и места.</p>
-
-      <h3>Процедурные встречи</h3>
-      <p>При исследовании и в пути генерируются уникальные сцены: NPC с мотивацией (ищет мести, продаёт поддельные зелья, бежит от закона…), находки (клады, трупы с записками, раненые путники, святыни), враги и странные события.</p>
-
+      <h3>Преступления и награда</h3>
+      <p>Кража, грабёж, убийство повышают награду за голову фракции. Стража становится агрессивной при большой награде. Со временем награда тает.</p>
+      <h3>Причинно-следственные связи</h3>
+      <ul>
+        <li>Вдовы без денег → крестьянки/нищенки</li>
+        <li>Сироты 14–18 лет → воры/солдаты/нищие</li>
+        <li>Жители военной зоны → беженцы</li>
+        <li>Богатые купцы → дворяне</li>
+        <li>Разорившиеся купцы → воры</li>
+      </ul>
       <h3>Пути</h3>
       <ul>
         <li><b>Шлюха/Жиголо</b> — бордель (города/порты), 5+ смен</li>
@@ -229,12 +211,8 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0a0c10;colo
         <li><b>Алкаш</b> — 12+ кружек в таверне</li>
         <li><b>Герой</b> — репутация ≥100</li>
       </ul>
-
-      <h3>Войны</h3>
-      <p>Фракции объявляют войны. Идут битвы, гибнут NPC, разрушаются деревни, беженцы текут в города. Можно вступить в армию ИЛИ наняться к врагу.</p>
     </div>
   </div>
-
   <div id="screen-game" class="screen">
     <div id="topbar"></div>
     <div id="artrow">
@@ -247,10 +225,9 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0a0c10;colo
       <input id="free-input" placeholder="*Что ты делаешь?*">
       <button id="free-go">➤</button>
     </div>
-    <div id="free-hint">Примеры: *поджигаю таверну* · *соблазняю стражника* · *крадусь в руины* · *молюсь*</div>
+    <div id="free-hint">*поджигаю таверну* · *соблазняю стражника* · *крадусь в руины* · *молюсь*</div>
     <div id="actions"></div>
   </div>
-
   <div id="modal" class="modal">
     <div class="modal-content">
       <h3 id="modal-title"></h3>
@@ -258,7 +235,6 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0a0c10;colo
       <button class="modal-close" id="modal-close">Закрыть</button>
     </div>
   </div>
-
   <div id="combat">
     <div id="combat-header">
       <div id="combat-title">Бой</div>
@@ -271,19 +247,17 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0a0c10;colo
     <div id="combat-log"></div>
     <div id="combat-actions"></div>
   </div>
-
   <div id="death">
     <h2>Ты погиб(ла)</h2>
     <p id="death-reason"></p>
     <button id="death-restart">Новая жизнь</button>
   </div>
-
 </div>
 <script>
 (() => {
 'use strict';
 
-/* ============ УТИЛИТЫ ============ */
+/* ================= УТИЛИТЫ ================= */
 const rnd = n => Math.floor(Math.random() * n);
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const chance = p => Math.random() < p;
@@ -293,46 +267,46 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 function shuffle(a){ const b=a.slice(); for(let i=b.length-1;i>0;i--){const j=rnd(i+1);[b[i],b[j]]=[b[j],b[i]];} return b; }
 function hash(s){ let h=2166136261; for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);} return h>>>0; }
 function hpick(s, arr){ return arr[hash(s)%arr.length]; }
-function weightedPick(weights){
-  const arr = Object.entries(weights);
-  const total = arr.reduce((s, [, w]) => s + w, 0);
+function weightedPick(w){
+  const arr = Object.entries(w);
+  const total = arr.reduce((s, [, x]) => s + x, 0);
   if (total <= 0) return arr[0][0];
   let r = Math.random() * total;
-  for (const [k, w] of arr){ r -= w; if (r <= 0) return k; }
+  for (const [k, x] of arr){ r -= x; if (r <= 0) return k; }
   return arr[arr.length-1][0];
 }
 
-/* ============ ДАННЫЕ ============ */
+/* ================= ДАННЫЕ ================= */
 const MONTHS = ['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
 const F_NAMES = ['Айра','Белла','Веста','Галя','Дана','Ирия','Кассия','Лира','Мира','Нора','Ориэль','Полина','Рина','Сельма','Тиэра','Уна','Фрея','Хелена','Эллис','Юна'];
 const M_NAMES = ['Альдор','Бранн','Вейл','Гарен','Дариус','Ивар','Кай','Лорен','Маркус','Никос','Орлан','Перрин','Рейн','Саймон','Торвальд','Ульрих','Фарен','Хэл','Эдрик','Юлиан'];
 const LAST = ['Ольсен','Грейвуд','Марло','Дракен','Стоун','Фокс','Винд','Торн','Кроу','Лайт','Харт','Блэк','Стар','Вулф','Рейвен','Флэйм','Фрост','Свифт','Хоук','Мун'];
 
 const WEATHER = {
-  clear:    { name:'Ясно',     icon:'☀',  dangerMod:1.0, travelMod:1.0, hpMod:1.0,  desc:['Небо ясное.','Солнце светит ровно.','Тёплый ветер.'] },
-  cloudy:   { name:'Пасмурно', icon:'☁',  dangerMod:1.0, travelMod:1.0, hpMod:1.0,  desc:['Серое небо.','Тучи низко.','Небо затянуто.'] },
-  rain:     { name:'Дождь',    icon:'🌧', dangerMod:0.9, travelMod:1.0, hpMod:0.95, desc:['Мелкий дождь.','Льёт как из ведра.','Капли стучат по крышам.'] },
-  storm:    { name:'Гроза',    icon:'⛈', dangerMod:1.2, travelMod:1.3, hpMod:0.9,  desc:['Гроза.','Молнии в небе.','Гром гремит.'] },
-  fog:      { name:'Туман',    icon:'🌫', dangerMod:1.3, travelMod:1.2, hpMod:1.0,  desc:['Туман.','Ничего не видно.','Сыро и мглисто.'] },
-  snow:     { name:'Снег',     icon:'❄',  dangerMod:1.0, travelMod:1.2, hpMod:0.9,  desc:['Снег.','Всё бело.','Снежинки падают.'] },
-  blizzard: { name:'Метель',   icon:'🌪', dangerMod:1.3, travelMod:1.5, hpMod:0.85, desc:['Метель.','Ветер сбивает с ног.','Ни зги не видно.'] },
-  heat:     { name:'Зной',     icon:'🔥', dangerMod:1.0, travelMod:1.1, hpMod:0.95, desc:['Солнце печёт.','Душно.','Жара невыносима.'] },
+  clear:    { name:'Ясно',     icon:'☀',  dangerMod:1.0, hpMod:1.0,  desc:['Небо ясное.','Солнце светит ровно.','Тёплый ветер.'] },
+  cloudy:   { name:'Пасмурно', icon:'☁',  dangerMod:1.0, hpMod:1.0,  desc:['Серое небо.','Тучи низко.','Небо затянуто.'] },
+  rain:     { name:'Дождь',    icon:'🌧', dangerMod:0.9, hpMod:0.95, desc:['Мелкий дождь.','Льёт как из ведра.','Капли стучат по крышам.'] },
+  storm:    { name:'Гроза',    icon:'⛈', dangerMod:1.2, hpMod:0.9,  desc:['Гроза.','Молнии в небе.','Гром гремит.'] },
+  fog:      { name:'Туман',    icon:'🌫', dangerMod:1.3, hpMod:1.0,  desc:['Туман.','Ничего не видно.','Сыро и мглисто.'] },
+  snow:     { name:'Снег',     icon:'❄',  dangerMod:1.0, hpMod:0.9,  desc:['Снег.','Всё бело.','Снежинки падают.'] },
+  blizzard: { name:'Метель',   icon:'🌪', dangerMod:1.3, hpMod:0.85, desc:['Метель.','Ветер сбивает с ног.','Ни зги не видно.'] },
+  heat:     { name:'Зной',     icon:'🔥', dangerMod:1.0, hpMod:0.95, desc:['Солнце печёт.','Душно.','Жара невыносима.'] },
 };
 
 const RACES = [
   { id:'human', name:'Человек', desc:'Универсал.', stats:{str:1,agi:1,int:1,cha:1,wil:1,lck:1}, skin:'#d8b090', hair:['#2a1a0a','#6a3a1a','#a07040','#d8d0c0'] },
-  { id:'elf', name:'Эльф', desc:'Долгожитель. +Инт, +Лов.', stats:{int:2,agi:2,str:-1,wil:1}, skin:'#e8d0b8', hair:['#d8d0c0','#c9c0a0','#a8a080'] },
-  { id:'dwarf', name:'Гном', desc:'Крепок. +Сил, +Воля.', stats:{str:2,wil:2,agi:-1}, skin:'#c09070', hair:['#6a3a1a','#a06b3a','#8a5a2a'] },
-  { id:'orc', name:'Орк', desc:'Сила. +Сил, −Инт.', stats:{str:3,wil:1,int:-1}, skin:'#7a9c4a', hair:['#1a1a0a','#2a2a1a'] },
-  { id:'beast', name:'Зверолюд', desc:'Чутьё. +Лов, +Удача.', stats:{agi:2,lck:2,int:-1}, skin:'#b09070', hair:['#8a5a2a','#5a3a1a'] },
-  { id:'demon', name:'Демонокровный', desc:'Тьма. +Хар, +Сил.', stats:{cha:2,str:1,wil:-1}, skin:'#a07060', hair:['#4a1a1a','#2a1a1a'] },
+  { id:'elf', name:'Эльф', desc:'Долгожитель.', stats:{int:2,agi:2,str:-1,wil:1}, skin:'#e8d0b8', hair:['#d8d0c0','#c9c0a0','#a8a080'] },
+  { id:'dwarf', name:'Гном', desc:'Крепок.', stats:{str:2,wil:2,agi:-1}, skin:'#c09070', hair:['#6a3a1a','#a06b3a','#8a5a2a'] },
+  { id:'orc', name:'Орк', desc:'Сила.', stats:{str:3,wil:1,int:-1}, skin:'#7a9c4a', hair:['#1a1a0a','#2a2a1a'] },
+  { id:'beast', name:'Зверолюд', desc:'Чутьё.', stats:{agi:2,lck:2,int:-1}, skin:'#b09070', hair:['#8a5a2a','#5a3a1a'] },
+  { id:'demon', name:'Демонокровный', desc:'Тьма.', stats:{cha:2,str:1,wil:-1}, skin:'#a07060', hair:['#4a1a1a','#2a1a1a'] },
   { id:'half', name:'Полукровка', desc:'+1 ко всему.', stats:{str:1,agi:1,int:1,cha:1,wil:1,lck:1}, skin:'#d0a888', hair:['#4a2a1a','#8a6a4a','#c9a227'] },
 ];
 
 const CLASSES = [
   { id:'warrior', name:'Воин', desc:'Меч и щит. HP +40%.', stats:{str:2,wil:1}, skills:{sword:15}, hpMult:1.4, mpMult:0.8, startItems:['iron_sword'] },
   { id:'mage', name:'Маг', desc:'Знания. MP +40%.', stats:{int:3,wil:1}, skills:{magic:15}, hpMult:0.8, mpMult:1.4, startItems:['wooden_staff'] },
-  { id:'rogue', name:'Вор', desc:'Тихий шаг. +Лов.', stats:{agi:3,lck:1}, skills:{stealth:15,crime:10}, hpMult:1, mpMult:1, startItems:['dagger'] },
+  { id:'rogue', name:'Вор', desc:'Тихий шаг.', stats:{agi:3,lck:1}, skills:{stealth:15,crime:10}, hpMult:1, mpMult:1, startItems:['dagger'] },
   { id:'priest', name:'Жрец', desc:'Свет и исцеление.', stats:{wil:3,cha:1}, skills:{healing:15,lore:10}, hpMult:1.1, mpMult:1.2, startItems:['holy_symbol'] },
   { id:'bard', name:'Бард', desc:'Слово сильнее меча.', stats:{cha:3,agi:1}, skills:{charm:15,lore:5}, hpMult:1, mpMult:1.1, startItems:['lute'] },
   { id:'ranger', name:'Следопыт', desc:'Лес — твой дом.', stats:{agi:2,wil:2}, skills:{survival:15,sword:10}, hpMult:1.1, mpMult:1, startItems:['short_bow'] },
@@ -361,60 +335,30 @@ const DREAMS = [
 ];
 
 const FACTIONS = [
-  { id:'aldor', name:'Королевство Альдор', capital:'aldor', color:'#c9a227' },
-  { id:'league', name:'Торговая Лига', capital:'port', color:'#4a8ac9' },
-  { id:'clans', name:'Горные Кланы', capital:'ironhold', color:'#8a5a2a' },
-  { id:'forest', name:'Лесное Братство', capital:'grimwood', color:'#4a8a4a' },
-  { id:'order', name:'Орден Света', capital:'temple', color:'#d8d0c0' },
-  { id:'coven', name:'Тёмный Ковен', capital:'ruins', color:'#8a2a8a' },
+  { id:'aldor', name:'Королевство Альдор', capital:'aldor', color:'#c9a227', greet:'Слава королю!', tone:'formal' },
+  { id:'league', name:'Торговая Лига', capital:'port', color:'#4a8ac9', greet:'Мир дому твоему.', tone:'trade' },
+  { id:'clans', name:'Горные Кланы', capital:'ironhold', color:'#8a5a2a', greet:'Крепкой стали!', tone:'war' },
+  { id:'forest', name:'Лесное Братство', capital:'grimwood', color:'#4a8a4a', greet:'Лес помнит.', tone:'mystic' },
+  { id:'order', name:'Орден Света', capital:'temple', color:'#d8d0c0', greet:'Свет в тебе.', tone:'holy' },
+  { id:'coven', name:'Тёмный Ковен', capital:'ruins', color:'#8a2a8a', greet:'Кровь вечна.', tone:'dark' },
 ];
 
 const LOCATIONS = [
-  { id:'aldor', name:'Альдор', kind:'capital', faction:'aldor', danger:2,
-    desc:'Столица королевства. Башни, рынки, интриги, стража.',
-    links:['millbrook','whisperwood','crossroads'], pop:18 },
-  { id:'port', name:'Порт-Вэйл', kind:'port', faction:'league', danger:3,
-    desc:'Шумный порт. Корабли, товары, слухи, контрабанда.',
-    links:['crossroads','crimson_desert','swamp'], pop:15 },
-  { id:'ironhold', name:'Айронхолд', kind:'mine', faction:'clans', danger:2,
-    desc:'Подгорный город гномов. Кузни, рудники, крепкий эль.',
-    links:['ironmount','crossroads'], pop:12 },
-  { id:'millbrook', name:'Миллбрук', kind:'town', faction:'aldor', danger:1,
-    desc:'Тихий аграрный городок. Мельницы, поля, сплетни.',
-    links:['aldor','whisperwood'], pop:10 },
-  { id:'grimwood', name:'Гримвуд', kind:'town', faction:'forest', danger:3,
-    desc:'Городок у кромки леса. Охотники, знахари, тайны.',
-    links:['whisperwood','ruins'], pop:8 },
-  { id:'crossroads', name:'Перекрёсток', kind:'town', faction:'league', danger:2,
-    desc:'Торговый узел. Караваны, наёмники, вести со всего мира.',
-    links:['aldor','port','ironhold','whisperwood'], pop:12 },
-  { id:'whisperwood', name:'Шепчущий лес', kind:'forest', faction:'forest', danger:4,
-    desc:'Древний лес. Тени, волки, старая магия.',
-    links:['aldor','millbrook','grimwood','crossroads'], pop:4 },
-  { id:'ironmount', name:'Железные горы', kind:'mountains', faction:'clans', danger:4,
-    desc:'Кряж с рудниками и перевалами. Огры, драконы, клады.',
-    links:['ironhold','north_wastes'], pop:3 },
-  { id:'swamp', name:'Топи Скорби', kind:'swamp', faction:null, danger:5,
-    desc:'Гнилые болота. Ядовитые газы, утопленники, ведьмы.',
-    links:['port','ruins'], pop:2 },
-  { id:'north_wastes', name:'Северные пустоши', kind:'wastes', faction:null, danger:5,
-    desc:'Ледяные равнины. Варвары, звери, забытые храмы.',
-    links:['ironmount','temple'], pop:2 },
-  { id:'crimson_desert', name:'Багровая пустыня', kind:'desert', faction:null, danger:5,
-    desc:'Раскалённый песок. Кочевники, гробницы, миражи.',
-    links:['port'], pop:2 },
-  { id:'temple', name:'Обитель Света', kind:'temple', faction:'order', danger:1,
-    desc:'Монастырь на холме. Молитвы, исцеление, паломники.',
-    links:['north_wastes','crossroads'], pop:8 },
-  { id:'ruins', name:'Руины Мора', kind:'ruins', faction:'coven', danger:6,
-    desc:'Проклятые руины. Скелеты, вампиры, древние тайны.',
-    links:['grimwood','swamp'], pop:3 },
-  { id:'vamp_keep', name:'Замок Крови', kind:'ruins', faction:'coven', danger:7,
-    desc:'Обитель древнего вампира. Тьма, кровь, вечность.',
-    links:['ruins'], pop:2 },
-  { id:'old_fort', name:'Старая крепость', kind:'ruins', faction:null, danger:5,
-    desc:'Заброшенная крепость. Разбойники, призраки, клады.',
-    links:['whisperwood','ironmount'], pop:3 },
+  { id:'aldor', name:'Альдор', kind:'capital', faction:'aldor', danger:2, desc:'Столица королевства. Башни, рынки, интриги, стража.', links:['millbrook','whisperwood','crossroads'], pop:18 },
+  { id:'port', name:'Порт-Вэйл', kind:'port', faction:'league', danger:3, desc:'Шумный порт. Корабли, товары, слухи, контрабанда.', links:['crossroads','crimson_desert','swamp'], pop:15 },
+  { id:'ironhold', name:'Айронхолд', kind:'mine', faction:'clans', danger:2, desc:'Подгорный город гномов. Кузни, рудники, крепкий эль.', links:['ironmount','crossroads'], pop:12 },
+  { id:'millbrook', name:'Миллбрук', kind:'town', faction:'aldor', danger:1, desc:'Тихий аграрный городок. Мельницы, поля, сплетни.', links:['aldor','whisperwood'], pop:10 },
+  { id:'grimwood', name:'Гримвуд', kind:'town', faction:'forest', danger:3, desc:'Городок у кромки леса. Охотники, знахари, тайны.', links:['whisperwood','ruins'], pop:8 },
+  { id:'crossroads', name:'Перекрёсток', kind:'town', faction:'league', danger:2, desc:'Торговый узел. Караваны, наёмники, вести.', links:['aldor','port','ironhold','whisperwood'], pop:12 },
+  { id:'whisperwood', name:'Шепчущий лес', kind:'forest', faction:'forest', danger:4, desc:'Древний лес. Тени, волки, старая магия.', links:['aldor','millbrook','grimwood','crossroads'], pop:4 },
+  { id:'ironmount', name:'Железные горы', kind:'mountains', faction:'clans', danger:4, desc:'Кряж с рудниками и перевалами.', links:['ironhold','north_wastes'], pop:3 },
+  { id:'swamp', name:'Топи Скорби', kind:'swamp', faction:null, danger:5, desc:'Гнилые болота. Газы, утопленники, ведьмы.', links:['port','ruins'], pop:2 },
+  { id:'north_wastes', name:'Северные пустоши', kind:'wastes', faction:null, danger:5, desc:'Ледяные равнины. Варвары, звери, храмы.', links:['ironmount','temple'], pop:2 },
+  { id:'crimson_desert', name:'Багровая пустыня', kind:'desert', faction:null, danger:5, desc:'Раскалённый песок. Кочевники, гробницы.', links:['port'], pop:2 },
+  { id:'temple', name:'Обитель Света', kind:'temple', faction:'order', danger:1, desc:'Монастырь на холме. Молитвы, исцеление.', links:['north_wastes','crossroads'], pop:8 },
+  { id:'ruins', name:'Руины Мора', kind:'ruins', faction:'coven', danger:6, desc:'Проклятые руины. Скелеты, вампиры.', links:['grimwood','swamp'], pop:3 },
+  { id:'vamp_keep', name:'Замок Крови', kind:'ruins', faction:'coven', danger:7, desc:'Обитель древнего вампира.', links:['ruins'], pop:2 },
+  { id:'old_fort', name:'Старая крепость', kind:'ruins', faction:null, danger:5, desc:'Заброшенная крепость. Разбойники, призраки, клады.', links:['whisperwood','ironmount'], pop:3 },
 ];
 
 const ITEMS = {
@@ -454,73 +398,139 @@ const ENEMIES = [
   { id:'witch', name:'Ведьма', hp:20, atk:8, def:2, xp:35, gold:20, kind:'human' },
 ];
 
-/* ============ СВОБОДНЫЕ ДЕЙСТВИЯ — ГЛАГОЛЫ И ЦЕЛИ ============ */
-const FREE_VERBS = [
-  { action:'steal', stat:'agi', skill:'stealth', patterns:['украсть','украду','красть','стащить','спиздить','обокрасть','обчистить','срезать кошель','срезать кошелёк'] },
-  { action:'attack', stat:'str', skill:'sword', patterns:['убить','убиваю','зарезать','прикончить','напасть','атакую','ударить','бью','рублю','колю','стреляю'] },
-  { action:'seduce', stat:'cha', skill:'charm', patterns:['соблазнить','соблазняю','флиртовать','поцеловать','обнять','раздеть','приласкать'] },
-  { action:'talk', stat:'cha', skill:'charm', patterns:['поговорить','спросить','сказать','рассказать','говорить','беседовать','окликнуть'] },
-  { action:'burn', stat:'int', skill:'magic', patterns:['поджечь','сжечь','поджигаю','зажечь','подпалить'] },
-  { action:'pray', stat:'wil', skill:'healing', patterns:['помолиться','молиться','вознести','поклониться'] },
-  { action:'perform', stat:'cha', skill:'charm', patterns:['спеть','станцевать','сыграть','выступить'] },
-  { action:'flee', stat:'agi', skill:'stealth', patterns:['убежать','бежать','сбежать','спрятаться','скрыться'] },
-  { action:'open', stat:'agi', skill:'stealth', patterns:['открыть','взломать','вскрыть','отпереть'] },
-  { action:'eat', stat:'wil', skill:'survival', patterns:['съесть','выпить','поесть','пожрать','поглотить'] },
-  { action:'build', stat:'int', skill:'craft', patterns:['построить','сделать','смастерить','создать','скрафтить'] },
-  { action:'smash', stat:'str', skill:'sword', patterns:['разбить','сломать','разрушить','расколоть'] },
-  { action:'give', stat:'cha', skill:'charm', patterns:['дать','подарить','отдать','вручить'] },
-  { action:'throw', stat:'agi', skill:'sword', patterns:['бросить','метнуть','кинуть','швырнуть'] },
+/* ================= ЛИЧНОСТЬ, ПРИЧУДЫ, РЕЧЬ, КУЛЬТУРА ================= */
+const QUIRKS = [
+  'постоянно чихает','говорит с набитым ртом','собирает пуговицы','боится кур',
+  'поёт в неподходящий момент','всегда в долгах','рассказывает одну и ту же историю',
+  'спит стоя','нюхает всё','верит в приметы','смеётся над своими шутками',
+  'заикается при волнении','коллекционирует камни','обожает кошек','ненавидит дождь',
+  'всегда торгуется','шепчет молитвы','рисует на полях','разговаривает с лошадьми',
+  'записывает всё в книжечку','грызёт ногти','носит одну серёжку','всегда опаздывает',
+  'приносит удачу','избегает зеркал','не смотрит в глаза','вечно голоден'
 ];
 
-const FREE_TARGETS = [
-  { patterns:['стражник','стражу','стражей','воин','солдат','гвардеец'], kind:'guard', noun:'стражника' },
-  { patterns:['таверн','трактир','кабак'], kind:'tavern', noun:'таверну' },
-  { patterns:['торговец','купца','купец','лавочник'], kind:'merchant', noun:'торговца' },
-  { patterns:['сундук','сундука','ларец'], kind:'chest', noun:'сундук' },
-  { patterns:['дверь','замок','ворота','ворота'], kind:'door', noun:'дверь' },
-  { patterns:['костёр','костер','огонь'], kind:'fire', noun:'костёр' },
-  { patterns:['алтарь','храм','святын'], kind:'altar', noun:'алтарь' },
-  { patterns:['женщин','девушк','мужчин','парень','парня'], kind:'person', noun:'прохожего' },
-  { patterns:['стена','забор'], kind:'wall', noun:'стену' },
-  { patterns:['лошадь','конь','коня'], kind:'horse', noun:'лошадь' },
-  { patterns:['король','королева','правитель','короля'], kind:'ruler', noun:'правителя' },
-  { patterns:['замок','крепость','дворец'], kind:'castle', noun:'замок' },
-  { patterns:['труп','мертвец','тело'], kind:'corpse', noun:'труп' },
-  { patterns:['дом','изба','здание'], kind:'house', noun:'дом' },
-  { patterns:['дерево','дуб','ель'], kind:'tree', noun:'дерево' },
-  { patterns:['дорога','тропа'], kind:'road', noun:'дорогу' },
+const BACKSTORIES = [
+  'двадцать лет рыбачил на озере','был подмастерьем у кузнеца','бежал из родной деревни после пожара',
+  'служил в армии, но дезертировал','торговал солью через горы','пережил мор в родном городе',
+  'вырос в приюте при храме','был личным слугой дворянина','ходил с караваном до пустыни',
+  'искал древнюю реликвию в руинах','сбежал от нелюбимого брака','служил на корабле матросом',
+  'был пастухом в горах','лечил травами в лесу','пел в таверне за еду','писал письма неграмотным',
+  'воровал на рынке в детстве','научился грамоте у монаха','видел дракона в молодости',
+  'хоронил всю семью во время войны','был шутом при дворе','копила на выкуп брата из плена'
 ];
 
-/* ============ ПРОЦЕДУРНЫЕ МОТИВАЦИИ NPC ============ */
-const MOTIVATIONS = [
-  { t:'ищет мести за убитую семью', k:'revenge' },
-  { t:'продаёт поддельные зелья', k:'fraud' },
-  { t:'влюблён без памяти', k:'love' },
-  { t:'бежит от закона', k:'fugitive' },
-  { t:'ищет пропавшего родственника', k:'search' },
-  { t:'собирает редкие травы', k:'herb' },
-  { t:'несёт важное письмо', k:'letter' },
-  { t:'хочет наняться в армию', k:'recruit' },
-  { t:'просит милостыню', k:'beggar' },
-  { t:'проповедует новую веру', k:'preacher' },
-  { t:'играет на лютне за монеты', k:'bard' },
-  { t:'торгует безделушками', k:'peddler' },
-  { t:'ищет свидетеля давнего преступления', k:'witness' },
-  { t:'плачет у дороги', k:'crying' },
-  { t:'громко хохочет', k:'laugh' },
-  { t:'спорит сам с собой', k:'mad' },
-];
+// Речь: по классу и настроению
+const SPEECH = {
+  peasant: {
+    greet: { calm:['Чаво тебе, путник?','Ох, дела...','Чего надо?','Здрав будь.'],
+             happy:['Ох, добрый день!','Рад тебя видеть!','Светлого дня!'],
+             angry:['Уходи подобру-поздорову!','Чего пристал?!','Не до тебя!'],
+             afraid:['Не трогай меня!','Я... я ничего не знаю...','Пощади!'] },
+    talk: { calm:['Да так, живём потихоньку.','Хлеб да вода — вот и вся еда.','Нынче урожай не тот.','Спина болит — работать не могу.'] }
+  },
+  noble: {
+    greet: { calm:['Сударь, чем могу быть полезен?','Вы изволите...','Позвольте представиться.'],
+             happy:['О, как приятно вас видеть!','Добро пожаловать!'],
+             angry:['Как вы смеете!','Удалитесь немедленно!'],
+             afraid:['Не приближайтесь! Я позову стражу!'] },
+    talk: { calm:['В последнее время при дворе неспокойно.','Мой род ведёт начало от древних королей.','Вы, я вижу, не из простых.'] }
+  },
+  ruler: {
+    greet: { calm:['Мы слушаем.','Говори, смертный.','Что привело тебя?'],
+             happy:['Мы рады тебя видеть.','Хорошо, что пришёл.'],
+             angry:['Как ты смеешь!','Стража!'],
+             afraid:['Ты... ты не посмеешь!','Я заплачу!'] },
+    talk: { calm:['Земли мои в порядке. Пока.','Война — дело королей.','Мы следим за тобой, путник.'] }
+  },
+  thief: {
+    greet: { calm:['Эй, шепоток.','Не гони волну.','Чего тебе?'],
+             happy:['О, брат!','Заходи-заходи.'],
+             angry:['Ты чё пристал?','Вали отсюда!'],
+             afraid:['Не убивай!','Я отдам всё!'] },
+    talk: { calm:['Слыхал, в порту новый контрабандист объявился.','Стража нынче злая.','Есть одна работёнка, если ты не дурак.'] }
+  },
+  mage: {
+    greet: { calm:['Адепт...','Ты чувствуешь Силы?','Слушаю.'],
+             happy:['О, редкий гость!','Приветствую, искатель.'],
+             angry:['Ты слишком много себе позволяешь.','Уйди, пока цел.'],
+             afraid:['Мои чары... не подведут!'] },
+    talk: { calm:['Силы стихий непредсказуемы.','Я изучал древние свитки.','Магия — не для всех.'] }
+  },
+  priest: {
+    greet: { calm:['Свет да пребудет с тобой.','Брат мой.','Говори, дитя моё.'],
+             happy:['Благословение тебе!','Рад видеть тебя.'],
+             angry:['Ты грешен!','Покайся, пока не поздно.'],
+             afraid:['Свет защитит меня...'] },
+    talk: { calm:['Молитва укрепляет дух.','Вера — опора в тёмные времена.','Свет видит всё.'] }
+  },
+  warrior: {
+    greet: { calm:['Здорово, путник.','Что, в бой?','Слушаю.'],
+             happy:['О, славный день!','Крепкой стали!'],
+             angry:['Провоцируешь?','Умри!'],
+             afraid:['Сдаюсь...'] },
+    talk: { calm:['Меч — мой хлеб.','Победы даются нелегко.','Война близко, чую.'] }
+  },
+  merchant: {
+    greet: { calm:['Здравствуй, дорогой друг!','Покупаешь или так?','Добрый день!'],
+             happy:['О, клиент!','Всегда рад покупателю!'],
+             angry:['Ты мне не заплатил!','Поди прочь!'],
+             afraid:['Не трогай товар!'] },
+    talk: { calm:['Цены растут, сами видите.','Караваны бояться ходить.','Товар из Лиги лучший.'] }
+  },
+  bard: {
+    greet: { calm:['О, дорогой слушатель!','Споём?','Приветствую!'],
+             happy:['Ах, какая встреча!','Сыграем!'],
+             angry:['Плохая публика.','Уйди со сцены!'],
+             afraid:['Не трогай лютню!'] },
+    talk: { calm:['Говорят, король в печали.','В тавернах новые песни.','Я знаю одну историю...'] }
+  },
+  soldier: {
+    greet: { calm:['Стой, кто идёт?','Что надо?','Приветствую.'],
+             happy:['О, живой человек!','Крепок дух!'],
+             angry:['Прочь с дороги!','Именем короля!'],
+             afraid:['Не убивай! Я сдаюсь.'] },
+    talk: { calm:['Служба — не сахар.','Платят мало, а бьют много.','Война — это смерть.'] }
+  },
+  guard: {
+    greet: { calm:['Стой! Кто идёт?','Именем закона!','Что надо?'],
+             happy:['Проходи, всё спокойно.','Добрый день.'],
+             angry:['Стой! Ты арестован!','Именем короля, сдавайся!'],
+             afraid:['Помогите!'] },
+    talk: { calm:['Порядок превыше всего.','Нынче спокойно, тьфу-тьфу.','Слышал, беглый каторжник объявился.'] }
+  },
+  beggar: {
+    greet: { calm:['Подайте, Христа ради.','Монетку, добрый человек...','Копеечку...'],
+             happy:['О, спасибо!','Благослови тебя Бог!'],
+             angry:['Пошёл ты!','Не твоего ума дело!'],
+             afraid:['Не бей меня!'] },
+    talk: { calm:['Видел я, как казначей крадёт.','У меня были деньги, были...','Война всех разорила.'] }
+  },
+  vampire: {
+    greet: { calm:['Смертный...','Ты забрёл не туда.','Кровь твоя пахнет сладко.'],
+             happy:['О, редкий гость!','Заходи, здесь уютно.'],
+             angry:['Ты пожалеешь!','Я выпью тебя до дна!'],
+             afraid:['Нееет!'] },
+    talk: { calm:['Века не меняют ничего.','Я помню времена до твоей прабабки.','Смерть — это скучно.'] }
+  },
+  default: {
+    greet: { calm:['Здравствуй.','Приветствую.','Что надо?'],
+             happy:['Рад тебя видеть.'],
+             angry:['Уходи!'],
+             afraid:['Не трогай!'] },
+    talk: { calm:['Так, ничего особенного.'] }
+  }
+};
 
-const ENCOUNTER_FINDS = [
-  { t:'Ты находишь кошель с золотом.', gold:'medium', type:'good' },
-  { t:'Труп с запиской в руке. В записке — предупреждение.', gold:'small', item:'lockpick', type:'event' },
-  { t:'Раненый путник просит помощи.', heal:'small', rep:true, type:'npc' },
-  { t:'Забытая святыня. Прикосновение даёт силы.', heal:'medium', type:'good' },
-  { t:'Странный знак на камне. Древний.', type:'event' },
-  { t:'Брошенный лагерь. Кто-то ушёл в спешке.', gold:'small', item:'bread', type:'info' },
-];
+const CULTURE = {
+  aldor:  { greet:'Слава королю!',       taboo:'оскорбить короля',     gift:'золото',      feast:'Праздник Урожая' },
+  league: { greet:'Мир дому твоему.',    taboo:'обмануть в торговле',  gift:'товар',       feast:'День Первой Монеты' },
+  clans:  { greet:'Крепкой стали!',      taboo:'нарушить клятву',      gift:'эль',         feast:'Праздник Горна' },
+  forest: { greet:'Лес помнит.',         taboo:'обидеть лес',          gift:'травы',       feast:'Ночь Долгого Листа' },
+  order:  { greet:'Свет в тебе.',        taboo:'солгать жрецу',        gift:'молитва',     feast:'День Первого Света' },
+  coven:  { greet:'Кровь вечна.',        taboo:'отказать в крови',     gift:'кровь',       feast:'Ночь Крови' },
+};
 
-/* ============ СОСТОЯНИЕ ============ */
+/* ================= СОСТОЯНИЕ ================= */
 let game = null;
 let NPC_ID = 1;
 let selGender = 'm', selRace = 'human', selClass = 'warrior', selOrigin = 'peasant', selDream = 'survive';
@@ -531,7 +541,7 @@ const $ = id => document.getElementById(id);
 const logEl = $('log');
 const actionsEl = $('actions');
 
-/* ============ ХЕЛПЕРЫ ============ */
+/* ================= ХЕЛПЕРЫ ================= */
 function currentLoc(){ return game.world.locations.find(l => l.id === game.player.locationId) || game.world.locations[0]; }
 function currentFaction(){ const l = currentLoc(); return game.world.factions.find(f => f.id === l.faction) || null; }
 function findLoc(id){ return game.world.locations.find(l => l.id === id); }
@@ -539,7 +549,8 @@ function roleName(r){
   return ({ peasant:'крестьянин', merchant:'купец', soldier:'солдат', noble:'дворянин',
     mage:'маг', priest:'жрец', thief:'вор', smith:'кузнец', bard:'бард',
     ruler:'правитель', vampire:'вампир', guard:'стражник', hunter:'охотник',
-    innkeeper:'трактирщик', farmer:'фермер', miner:'шахтёр', monk:'монах' })[r] || r;
+    innkeeper:'трактирщик', farmer:'фермер', miner:'шахтёр', monk:'монах',
+    beggar:'нищий', warrior:'воин' })[r] || r;
 }
 function showScreen(id){
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -548,7 +559,7 @@ function showScreen(id){
 function openGuide(from){ guideReturn = from || 'menu'; showScreen('guide'); }
 function closeGuide(){ if (guideReturn === 'game' && game) showScreen('game'); else showScreen('menu'); }
 
-/* ============ ЛОГ ============ */
+/* ================= ЛОГ ================= */
 function appendLogNode(e){
   const d = document.createElement('div');
   d.className = 'log-' + e.k;
@@ -569,7 +580,7 @@ function rebuildLogDOM(){
   logEl.scrollTop = logEl.scrollHeight;
 }
 
-/* ============ ПОГОДА ============ */
+/* ================= ПОГОДА ================= */
 function seasonOf(month){
   if (month === 12 || month <= 2) return 'winter';
   if (month <= 5) return 'spring';
@@ -578,23 +589,20 @@ function seasonOf(month){
 }
 function pickWeather(loc, month){
   const season = seasonOf(month);
-  const seasonTable = {
+  const table = {
     winter: { clear:2, cloudy:2, fog:1, snow:5, blizzard:2 },
     spring: { clear:3, cloudy:2, rain:4, storm:1, fog:1 },
     summer: { clear:4, cloudy:2, rain:2, storm:2, heat:4 },
     autumn: { clear:2, cloudy:3, rain:3, storm:1, fog:2 },
   }[season];
   const bias = {
-    desert: { heat:5, clear:3, rain:-3 },
-    wastes: { snow:4, blizzard:3, heat:-2 },
-    mountains: { snow:3, fog:2, blizzard:1 },
-    swamp: { fog:3, rain:2 },
-    ruins: { fog:2, storm:1 },
-    forest: { fog:2, rain:1 },
+    desert:{ heat:5, clear:3, rain:-3 }, wastes:{ snow:4, blizzard:3, heat:-2 },
+    mountains:{ snow:3, fog:2, blizzard:1 }, swamp:{ fog:3, rain:2 },
+    ruins:{ fog:2, storm:1 }, forest:{ fog:2, rain:1 },
   }[loc.kind] || {};
   const weights = {};
   for (const k of Object.keys(WEATHER)){
-    weights[k] = Math.max(0, (seasonTable[k] || 0) + (bias[k] || 0));
+    weights[k] = Math.max(0, (table[k] || 0) + (bias[k] || 0));
   }
   return weightedPick(weights);
 }
@@ -612,47 +620,99 @@ function tickWeather(){
     }
   }
 }
-function weatherEffects(){
-  const w = WEATHER[game.weather?.type] || WEATHER.clear;
-  return w;
-}
+function weatherEffects(){ return WEATHER[game.weather?.type] || WEATHER.clear; }
 
-/* ============ МИР ============ */
+/* ================= NPC ================= */
+function genPersonality(){
+  return { open:ri(1,10), cons:ri(1,10), extra:ri(1,10), agree:ri(1,10), neuro:ri(1,10) };
+}
 function makeNPC(opts = {}){
   const gender = opts.gender || (chance(0.5) ? 'm' : 'f');
   const first = opts.firstName || (gender === 'm' ? pick(M_NAMES) : pick(F_NAMES));
   const last = opts.lastName || pick(LAST);
   const raceId = opts.raceId || pick(RACES).id;
   const classId = opts.classId || pick(CLASSES).id;
+  const role = opts.role || 'peasant';
   const ageYears = opts.age != null ? opts.age : ri(18, 55);
-  return {
+  const npc = {
     id: NPC_ID++, name: first + ' ' + last, firstName: first, lastName: last,
     gender, raceId, classId, ageMonths: ageYears * 12,
-    role: opts.role || 'peasant', factionId: opts.factionId || null,
+    role, factionId: opts.factionId || null,
     locationId: opts.locationId || pick(LOCATIONS).id, alive: true,
     renown: opts.renown != null ? opts.renown : ri(0, 30),
     isRuler: !!opts.isRuler, isHero: !!opts.isHero,
-    spouseId: null, childrenIds: [], relation: 0, gold: ri(5, 50)
+    spouseId: null, childrenIds: [], gold: ri(5, 50),
+    // NEW: разум
+    personality: genPersonality(),
+    quirk: pick(QUIRKS),
+    backstory: pick(BACKSTORIES),
+    mood: { type:'calm', intensity:0 },
+    memory: [],
+    relation: 0,
   };
+  // класс = роль (для речи)
+  npc.speechClass = classIdToSpeech(role, classId);
+  return npc;
+}
+function classIdToSpeech(role, classId){
+  const map = {
+    ruler:'ruler', peasant:'peasant', farmer:'peasant', miner:'peasant',
+    noble:'noble', merchant:'merchant', innkeeper:'merchant',
+    soldier:'soldier', guard:'guard', hunter:'peasant',
+    mage:'mage', priest:'priest', monk:'priest',
+    thief:'thief', smith:'warrior', bard:'bard', vampire:'vampire',
+    beggar:'beggar'
+  };
+  if (map[role]) return map[role];
+  if (classId === 'mage' || classId === 'necromancer') return 'mage';
+  if (classId === 'priest') return 'priest';
+  if (classId === 'warrior' || classId === 'ranger') return 'warrior';
+  return 'default';
 }
 
+function setMood(npc, type, intensity){
+  npc.mood = { type, intensity: clamp(intensity, 0, 100) };
+}
+function remember(npc, kind, text){
+  if (!npc.memory) npc.memory = [];
+  npc.memory.push({ kind, text, turn: game.turn });
+  if (npc.memory.length > 20) npc.memory.shift();
+}
+function npcSay(npc, kind){
+  const s = SPEECH[npc.speechClass] || SPEECH.default;
+  const m = npc.mood?.type || 'calm';
+  const arr = (s[kind] && s[kind][m]) || (s[kind] && s[kind].calm) || ['...'];
+  return pick(arr);
+}
+function npcAttitude(npc, p){
+  let score = npc.relation || 0;
+  if (p.flags.king) score += 30;
+  if (p.flags.vampire) score -= 25;
+  const rep = (p.rep && p.rep[npc.factionId]) || 0;
+  score += Math.round(rep / 3);
+  if (npc.role === 'peasant' && p.originId === 'noble') score -= 8;
+  if (npc.role === 'noble' && p.originId === 'peasant') score -= 10;
+  if (p.originId === 'convict') score -= 5;
+  const b = (p.bounty && p.bounty[npc.factionId]) || 0;
+  if (b > 50) score -= 30;
+  return score;
+}
+
+/* ================= МИР ================= */
 function initWorld(){
   NPC_ID = 1;
   const npcs = [];
   for (const f of FACTIONS){
-    npcs.push(makeNPC({
-      factionId: f.id, locationId: f.capital, role: 'ruler', isRuler: true,
-      age: ri(35, 65), renown: ri(80, 160)
-    }));
+    npcs.push(makeNPC({ factionId: f.id, locationId: f.capital, role:'ruler', isRuler: true, age: ri(35, 65), renown: ri(80, 160) }));
   }
-  const roles = ['merchant','soldier','noble','mage','priest','thief','smith','bard','guard','hunter','innkeeper','farmer','miner','monk'];
+  const roles = ['merchant','soldier','noble','mage','priest','thief','smith','bard','guard','hunter','innkeeper','farmer','miner','monk','beggar'];
   for (const loc of LOCATIONS){
-    const count = Math.floor(loc.pop * 0.6);
+    const count = Math.floor(loc.pop * 0.55);
     for (let i = 0; i < count; i++){
       npcs.push(makeNPC({ locationId: loc.id, factionId: loc.faction, role: pick(roles), age: ri(18, 60) }));
     }
   }
-  const singles = npcs.filter(n => n.role !== 'ruler');
+  const singles = npcs.filter(n => n.role !== 'ruler' && n.role !== 'vampire');
   for (let i = 0; i < 12; i++){
     const m = pick(singles.filter(x => x.gender === 'm'));
     const f = pick(singles.filter(x => x.gender === 'f' && x.id !== (m && m.id)));
@@ -666,6 +726,7 @@ function initWorld(){
     const ruler = npcs.find(n => n.isRuler && n.factionId === f.id);
     return {
       id: f.id, name: f.name, capital: f.capital, color: f.color,
+      greet: f.greet, tone: f.tone,
       army: ri(40, 90), wealth: ri(40, 90), rulerId: ruler ? ruler.id : -1,
       relations: {}, atWarWith: []
     };
@@ -675,7 +736,7 @@ function initWorld(){
   return { npcs, factions, locations };
 }
 
-/* ============ ИГРОК ============ */
+/* ================= ИГРОК ================= */
 function makePlayer({ name, gender, raceId, classId, originId, dreamId }){
   const r = RACES.find(x => x.id === raceId);
   const c = CLASSES.find(x => x.id === classId);
@@ -694,8 +755,8 @@ function makePlayer({ name, gender, raceId, classId, originId, dreamId }){
     ageMonths: 18 * 12, stats, skills,
     hpMax, hp: hpMax, mpMax, mp: mpMax,
     gold: (o.gold || 0) + (d.gold || 0),
-    rep: {}, rank: 0,
-    flags: { vampire:false, king:false, courtesan:0, drunk:0, battles:0, kills:0 },
+    rep: {}, rank: 0, bounty: {},
+    flags: { vampire:false, king:false, courtesan:0, drunk:0, battles:0, kills:0, crimes:0 },
     locationId: o.loc || 'aldor',
     inventory: (c.startItems || []).slice(),
     equipment: { weapon: (c.startItems || [])[0] || null, armor: null },
@@ -720,14 +781,16 @@ function getTitles(p){
   if (p.skills.intrigue >= 60) t.push('Интриган');
   if (p.skills.trade >= 60) t.push('Купец');
   if (p.skills.healing >= 40) t.push('Целитель');
+  if (p.flags.crimes >= 5) t.push('Преступник');
   if (p.rep && Object.values(p.rep).some(v => v >= 100)) t.push('Герой');
   if (t.length === 0) t.push('Безымянный');
   return t;
 }
 function getRep(p, fid){ return p.rep[fid] || 0; }
-function addRep(p, fid, delta){ p.rep[fid] = clamp((p.rep[fid] || 0) + delta, -200, 200); }
+function addRep(p, fid, delta){ if (!fid) return; p.rep[fid] = clamp((p.rep[fid] || 0) + delta, -200, 200); }
+function addBounty(p, fid, delta){ if (!fid) return; p.bounty[fid] = clamp((p.bounty[fid] || 0) + delta, 0, 500); }
 
-/* ============ СОБЫТИЯ МИРА ============ */
+/* ================= СОБЫТИЯ МИРА ================= */
 function addWorldEvent(text){
   if (!game.history) game.history = [];
   game.history.unshift(text);
@@ -735,11 +798,71 @@ function addWorldEvent(text){
   addLog(text, 'event');
 }
 
+/* ================= ПРИЧИННО-СЛЕДСТВЕННЫЕ СВЯЗИ ================= */
+function tickCauseEffect(){
+  const w = game.world;
+  const p = game.player;
+  // Вдовы без денег → крестьянки/нищенки
+  for (const n of w.npcs){
+    if (!n.alive) continue;
+    if (n.gender === 'f' && n.spouseId){
+      const sp = w.npcs.find(x => x.id === n.spouseId);
+      if ((!sp || !sp.alive) && n.gold < 15 && chance(0.25)){
+        if (n.role === 'noble' || n.role === 'merchant'){
+          n.role = 'beggar';
+          n.speechClass = 'beggar';
+          addWorldEvent(`👤 ${n.name} осталась вдовой без средств и пошла по миру.`);
+        }
+      }
+    }
+    // Сироты 14–18 → воры/солдаты
+    if (n.ageMonths >= 14*12 && n.ageMonths <= 18*12 && chance(0.15)){
+      const parentsAlive = w.npcs.some(x => x.childrenIds.includes(n.id) && x.alive);
+      if (!parentsAlive && n.role === 'peasant'){
+        n.role = pick(['thief','soldier','beggar']);
+        n.speechClass = classIdToSpeech(n.role, n.classId);
+        n.gold = ri(0, 5);
+        addWorldEvent(`🕯 ${n.name} осиротел(а) и подал(а)сь в ${roleName(n.role)}.`);
+      }
+    }
+    // Жители военной зоны → беженцы
+    const loc = w.locations.find(l => l.id === n.locationId);
+    if (loc && loc.faction){
+      const fac = w.factions.find(f => f.id === loc.faction);
+      if (fac && fac.atWarWith.length && loc.kind === 'town' && chance(0.05)){
+        const safe = w.locations.find(l => l.kind === 'capital' && l.faction === loc.faction);
+        if (safe && safe.id !== loc.id){
+          n.locationId = safe.id;
+          if (chance(0.5)) addWorldEvent(`🏃 ${n.name} бежал(а) из ${loc.name} в ${safe.name} от войны.`);
+        }
+      }
+    }
+    // Богатый купец → дворянин
+    if (n.role === 'merchant' && n.gold > 500 && chance(0.05)){
+      n.role = 'noble'; n.speechClass = 'noble'; n.gold -= 300;
+      addWorldEvent(`💰 ${n.name} выкупил(а) дворянство.`);
+    }
+    // Бедный купец → вор
+    if (n.role === 'merchant' && n.gold < 10 && chance(0.1)){
+      n.role = 'thief'; n.speechClass = 'thief';
+      addWorldEvent(`🗡 ${n.name} разорился(ась) и подал(а)сь в воры.`);
+    }
+    // Малые армии → грабёж
+    if (fac && fac.army < 20 && chance(0.05)){
+      fac.wealth = Math.max(0, fac.wealth - ri(3, 8));
+    }
+  }
+  // Награда тает
+  for (const fid of Object.keys(p.bounty || {})){
+    p.bounty[fid] = Math.max(0, p.bounty[fid] - 1);
+  }
+}
+
+/* ================= СИМУЛЯЦИЯ МЕСЯЦА ================= */
 function tickWorld(){
   const w = game.world;
   const p = game.player;
 
-  // NPC старение и смерти
   for (const n of w.npcs){
     if (!n.alive) continue;
     n.ageMonths += 1;
@@ -756,7 +879,7 @@ function tickWorld(){
           if (cands.length){
             cands.sort((a, b) => b.renown - a.renown);
             const nr = cands[0];
-            nr.isRuler = true; nr.role = 'ruler'; f.rulerId = nr.id;
+            nr.isRuler = true; nr.role = 'ruler'; nr.speechClass = 'ruler'; f.rulerId = nr.id;
             addWorldEvent(`В ${f.name}: умер${n.gender === 'f' ? 'ла' : ''} ${n.name}. Новый правитель — ${nr.name}.`);
           }
         }
@@ -766,7 +889,6 @@ function tickWorld(){
     }
   }
 
-  // Рождения
   for (const n of w.npcs){
     if (!n.alive || n.gender !== 'f' || !n.spouseId) continue;
     const sp = w.npcs.find(x => x.id === n.spouseId);
@@ -780,11 +902,10 @@ function tickWorld(){
       });
       n.childrenIds.push(child.id); sp.childrenIds.push(child.id);
       w.npcs.push(child);
-      if (chance(0.3)) addWorldEvent(`Родился ребёнок: ${child.name} (у ${sp.name} и ${n.name}).`);
+      if (chance(0.3)) addWorldEvent(`👶 Родился ребёнок: ${child.name} (у ${sp.name} и ${n.name}).`);
     }
   }
 
-  // Свадьбы
   const singles = w.npcs.filter(n => n.alive && !n.spouseId && n.ageMonths >= 18*12 && n.ageMonths <= 50*12 && n.role !== 'vampire');
   if (singles.length > 4 && chance(0.08)){
     const a = pick(singles);
@@ -792,21 +913,25 @@ function tickWorld(){
     if (bs.length){
       const b = pick(bs);
       a.spouseId = b.id; b.spouseId = a.id;
-      if (chance(0.35)) addWorldEvent(`Свадьба: ${a.name} и ${b.name}.`);
+      if (chance(0.35)) addWorldEvent(`💍 Свадьба: ${a.name} и ${b.name}.`);
     }
   }
 
-  // Герои
   for (const n of w.npcs){
     if (!n.alive || n.isHero || n.role === 'vampire') continue;
     n.renown += rnd(3) - 1;
     if (n.renown >= 100 && chance(0.1)){
       n.isHero = true;
-      addWorldEvent(`Новый герой: ${n.name} (${roleName(n.role)}).`);
+      addWorldEvent(`⭐ Новый герой: ${n.name} (${roleName(n.role)}).`);
     }
+    // Доход от профессии
+    if (n.role === 'merchant') n.gold += ri(0, 20);
+    else if (n.role === 'noble') n.gold += ri(0, 15);
+    else if (n.role === 'peasant' || n.role === 'farmer') n.gold += ri(-2, 5);
+    else if (n.role === 'beggar') n.gold = Math.max(0, n.gold - 1);
+    else n.gold += ri(-1, 4);
   }
 
-  // Фракции
   for (const f of w.factions){
     f.army = clamp(f.army + ri(-2, 3), 10, 150);
     f.wealth = clamp(f.wealth + ri(-2, 3), 10, 150);
@@ -816,7 +941,6 @@ function tickWorld(){
     }
   }
 
-  // Войны
   for (let i = 0; i < w.factions.length; i++){
     for (let j = i + 1; j < w.factions.length; j++){
       const a = w.factions[i], b = w.factions[j];
@@ -838,18 +962,8 @@ function tickWorld(){
       f.army = Math.max(5, f.army - fLoss);
       e.army = Math.max(5, e.army - eLoss);
       if (chance(0.3)){
-        const flavor = pick([
-          `ожесточённое сражение`, `осада`, `стычка`, `стычка у переправы`,
-          `ночная атака`, `разорение деревень`, `битва за перевал`
-        ]);
+        const flavor = pick([`ожесточённое сражение`,`осада`,`стычка у переправы`,`ночная атака`,`разорение деревень`,`битва за перевал`]);
         addWorldEvent(`⚔ ${f.name} vs ${e.name}: ${flavor}. Потери: ${fLoss}/${eLoss}.`);
-      }
-      // Разрушение деревень в войне
-      if (chance(0.15)){
-        const victimLoc = w.locations.find(l => l.faction === f.id && l.kind === 'town');
-        if (victimLoc){
-          addWorldEvent(`Беженцы из ${victimLoc.name} бегут в крупные города.`);
-        }
       }
       if ((f.army < 15 || e.army < 15) && chance(0.4)){
         f.atWarWith = f.atWarWith.filter(x => x !== e.id);
@@ -860,10 +974,9 @@ function tickWorld(){
     }
   }
 
-  // Случайные события
   if (chance(0.35)) randomWorldEvent();
+  tickCauseEffect();
 
-  // Игрок
   p.ageMonths += 1;
   const wEffect = weatherEffects();
   p.hp = Math.min(p.hpMax, p.hp + Math.round(1 * wEffect.hpMod));
@@ -882,15 +995,12 @@ function randomWorldEvent(){
   const loc = pick(LOCATIONS);
   const here = p.locationId === loc.id;
   const kind = pick(['festival','plague','bandits','omen','discovery','storm','tournament','mystery']);
-
   if (kind === 'festival'){
-    addWorldEvent(`Праздник в ${loc.name}. Вино, песни, толпы.`);
+    addWorldEvent(`🎉 Праздник в ${loc.name}.`);
     if (here && chance(0.5)){ p.hp = Math.min(p.hpMax, p.hp + 6); addLog('Ты веселишься на празднике.', 'good'); }
   } else if (kind === 'plague'){
-    addWorldEvent(`Мор в ${loc.name}.`);
-    w.npcs.filter(n => n.alive && n.locationId === loc.id).slice(0, 3).forEach(n => {
-      if (chance(0.4)) n.alive = false;
-    });
+    addWorldEvent(`☠ Мор в ${loc.name}.`);
+    w.npcs.filter(n => n.alive && n.locationId === loc.id).slice(0, 3).forEach(n => { if (chance(0.4)) n.alive = false; });
     if (here && chance(0.35)){
       const dmg = ri(3, 8);
       p.hp = Math.max(0, p.hp - dmg);
@@ -898,7 +1008,7 @@ function randomWorldEvent(){
       if (p.hp <= 0) playerDie('болезнь');
     }
   } else if (kind === 'bandits'){
-    addWorldEvent(`Бандиты в окрестностях ${loc.name}.`);
+    addWorldEvent(`🗡 Бандиты в окрестностях ${loc.name}.`);
     if (here && chance(0.3)){
       if (p.gold > 0){
         const loss = Math.min(p.gold, ri(5, 25));
@@ -917,18 +1027,15 @@ function randomWorldEvent(){
   } else if (kind === 'discovery'){
     const f = pick(w.factions);
     f.wealth = clamp(f.wealth + ri(5, 15), 0, 200);
-    addWorldEvent(`${f.name} находит новый источник богатства.`);
+    addWorldEvent(`💰 ${f.name} находит новый источник богатства.`);
   } else if (kind === 'storm'){
-    addWorldEvent('Буря над землями.');
+    addWorldEvent('🌪 Буря над землями.');
     if (here) p.hp = Math.max(1, p.hp - ri(1, 3));
   } else if (kind === 'tournament'){
-    addWorldEvent(`Турнир в ${loc.name}.`);
+    addWorldEvent(`🏆 Турнир в ${loc.name}.`);
   } else if (kind === 'mystery'){
     addWorldEvent(pick([
-      'В небе — знамение.',
-      'По дорогам ходит странник в сером.',
-      'В тавернах говорят о чудовище.',
-      'Кто-то видел дракона над горами.'
+      'В небе — знамение.','По дорогам ходит странник в сером.','В тавернах говорят о чудовище.','Кто-то видел дракона над горами.'
     ]));
   }
 }
@@ -940,7 +1047,7 @@ function playerDie(reason){
   showDeath(reason);
 }
 
-/* ============ ВРЕМЯ ============ */
+/* ================= ВРЕМЯ ================= */
 function advanceTime(){
   game.day += 1;
   game.turn += 1;
@@ -953,7 +1060,7 @@ function advanceTime(){
   }
 }
 
-/* ============ ДЕЙСТВИЯ ============ */
+/* ================= ДЕЙСТВИЯ ================= */
 function doAction(fn){
   if (!game || !game.player.alive) return;
   fn();
@@ -970,17 +1077,14 @@ function actRest(){
   p.mp = Math.min(p.mpMax, p.mp + 4 + rnd(4));
   if (p.flags.drunk > 0) p.flags.drunk = Math.max(0, p.flags.drunk - 1);
   addLog(`Ты отдыхаешь. Силы возвращаются.`, 'info');
-  if (chance(0.2)) addLog(pick([
-    'Ветер гонит пыль.', 'Где-то лает собака.', 'Стража смотрит на прохожих.',
-    'Из таверны доносится песня.', 'Дым костра тянется к небу.'
-  ]), 'info');
+  if (chance(0.2)) addLog(pick(['Ветер гонит пыль.','Где-то лает собака.','Стража смотрит на прохожих.','Из таверны доносится песня.','Дым костра тянется к небу.']), 'info');
 }
 
 function actWork(){
   const p = game.player;
   const loc = currentLoc();
   let gold = 0, sk = 'craft', msg = 'Ты работаешь';
-  if (loc.kind === 'capital' || loc.kind === 'port'){ gold = ri(3, 9); sk = 'trade'; msg = 'Ты торгуешь и подрабатываешь'; }
+  if (loc.kind === 'capital' || loc.kind === 'port'){ gold = ri(3, 9); sk = 'trade'; msg = 'Ты торгуешь'; }
   else if (loc.kind === 'mine'){ gold = ri(4, 10); sk = 'craft'; msg = 'Ты работаешь в шахте'; }
   else if (loc.kind === 'town'){ gold = ri(3, 7); sk = 'craft'; msg = 'Ты работаешь в городке'; }
   else if (loc.kind === 'forest'){ gold = ri(2, 6); sk = 'survival'; msg = 'Ты работаешь в лесу'; }
@@ -1000,26 +1104,15 @@ function actExplore(){
   addLog(`Ты исследуешь ${loc.name}...`, 'info');
   const wEffect = weatherEffects();
   const dangerChance = loc.danger * 0.06 * wEffect.dangerMod;
-  if (chance(dangerChance)){
-    triggerEncounter();
-  } else if (chance(0.15)){
+  if (chance(dangerChance)) triggerEncounter();
+  else if (chance(0.15)){
     const gold = ri(3, 15) + loc.danger * 2;
     p.gold += gold;
     addLog(`Ты находишь ${gold} золота.`, 'good');
   } else if (chance(0.12)){
-    addLog(pick([
-      'Ты видишь старые следы на земле.',
-      'Ветер приносит запах дыма.',
-      'Ты замечаешь странную птицу.',
-      'На камне выбит древний знак.'
-    ]), 'info');
+    addLog(pick(['Ты видишь старые следы на земле.','Ветер приносит запах дыма.','Ты замечаешь странную птицу.','На камне выбит древний знак.']), 'info');
   } else {
-    addLog(pick([
-      'Тихо. Ничего интересного.',
-      'Ничего не происходит.',
-      'Ты бродишь без цели.',
-      'Место кажется пустым.'
-    ]), 'info');
+    addLog(pick(['Тихо. Ничего интересного.','Ничего не происходит.','Ты бродишь без цели.','Место кажется пустым.']), 'info');
   }
 }
 
@@ -1029,18 +1122,22 @@ function actLook(){
   const locals = game.world.npcs.filter(n => n.alive && n.locationId === loc.id && n.role !== 'ruler');
   if (locals.length){
     const n = pick(locals);
-    addLog(`Видишь ${n.name} (${roleName(n.role)}).`, 'npc');
+    addLog(`Видишь ${n.name} (${roleName(n.role)}). Ты замечаешь: ${n.quirk}.`, 'npc');
   }
-  const f = game.world.factions.find(x => x.id === loc.faction);
-  if (f && f.atWarWith.length){
-    const e = game.world.factions.find(x => x.id === f.atWarWith[0]);
-    addLog(`Ходят слухи: ${f.name} воюет с ${e ? e.name : 'кем-то'}.`, 'event');
+  const fac = game.world.factions.find(x => x.id === loc.faction);
+  if (fac){
+    // Greeting culture
+    const culture = CULTURE[fac.id] || null;
+    if (culture && chance(0.4)) addLog(`Местные приветствуют: «${culture.greet}»`, 'npc');
+    if (fac.atWarWith.length){
+      const e = game.world.factions.find(x => x.id === fac.atWarWith[0]);
+      addLog(`Ходят слухи: ${fac.name} воюет с ${e ? e.name : 'кем-то'}.`, 'event');
+    }
   }
   const w = weatherEffects();
   addLog(`[${w.icon} ${w.name}] ${pick(w.desc)}`, 'weather');
 }
 
-/* ============ ТАВЕРНА ============ */
 function actTavern(){
   const p = game.player;
   const loc = currentLoc();
@@ -1080,7 +1177,6 @@ function makeRumor(){
   ]);
 }
 
-/* ============ БОРДЕЛЬ ============ */
 function actBrothel(){
   const p = game.player;
   const loc = currentLoc();
@@ -1094,4 +1190,1269 @@ function actBrothel(){
   addLog(`Ты работаешь в борделе. +${gold} золота.`, 'good');
   if (chance(0.15)){
     const extra = ri(2, 8);
-    p.g
+    p.gold += extra;
+    addLog(`Клиент щедр: ещё +${extra} золота.`, 'good');
+  }
+}
+
+function actArmy(){
+  const p = game.player;
+  const loc = currentLoc();
+  if (!(loc.kind === 'capital' || loc.kind === 'mine' || loc.kind === 'town')){ addLog('Армия есть только в городах.', 'info'); return; }
+  const f = currentFaction();
+  if (f && f.atWarWith.length){
+    const win = chance(0.5 + p.skills.sword / 200);
+    if (win){
+      p.rank = Math.min(6, p.rank + 1);
+      addRep(p, f.id, ri(3, 8));
+      p.gold += ri(5, 15);
+      p.skills.sword = Math.min(100, p.skills.sword + ri(2, 4));
+      p.flags.battles += 1;
+      p.flags.kills += ri(1, 4);
+      addLog(`Бой в составе ${f.name}. Победа! +ранг, +репутация.`, 'good');
+    } else {
+      const dmg = ri(4, 10);
+      p.hp = Math.max(0, p.hp - dmg);
+      addLog(`Поражение в бою. Ты ранен(а) (−${dmg} HP).`, 'bad');
+      if (p.hp <= 0) playerDie('бой');
+    }
+  } else {
+    p.skills.sword = Math.min(100, p.skills.sword + ri(1, 3));
+    if (chance(0.3)) p.stats.str = Math.min(20, p.stats.str + 1);
+    p.gold += ri(2, 5);
+    addLog('Служба в армии: тренировки, патрули. +навык меча, +золото.', 'info');
+  }
+}
+
+function actCommand(){
+  const p = game.player;
+  const f = currentFaction();
+  if (!f || !f.atWarWith.length){ addLog('Мирное время. Войско скучает.', 'info'); return; }
+  const enemy = game.world.factions.find(x => x.id === f.atWarWith[0]);
+  if (!enemy) return;
+  const winChance = 0.4 + Math.min(0.4, f.army / 200) + p.skills.sword / 300;
+  if (chance(winChance)){
+    enemy.army = Math.max(5, enemy.army - ri(10, 25));
+    f.army = Math.min(150, f.army + ri(2, 5));
+    addRep(p, f.id, ri(10, 20));
+    p.gold += ri(20, 60);
+    p.flags.battles += 1;
+    addLog(`Ты командуешь войском ${f.name}. Победа над ${enemy.name}!`, 'good');
+  } else {
+    f.army = Math.max(5, f.army - ri(10, 20));
+    const dmg = ri(5, 12);
+    p.hp = Math.max(0, p.hp - dmg);
+    addLog(`Поражение в битве с ${enemy.name}.`, 'bad');
+    if (p.hp <= 0) playerDie('битва');
+  }
+}
+
+function actClaim(){
+  const p = game.player;
+  const f = currentFaction();
+  if (!f){ addLog('Нет фракции, чтобы претендовать на трон.', 'info'); return; }
+  if (p.flags.king){ addLog('Ты уже на троне.', 'info'); return; }
+  const score = getRep(p, f.id) + p.stats.cha * 5 + p.skills.intrigue + p.skills.charm;
+  if (score >= 120 && chance(0.6)){
+    p.flags.king = true;
+    const old = game.world.npcs.find(n => n.isRuler && n.factionId === f.id);
+    if (old){ old.isRuler = false; old.role = 'noble'; old.speechClass = 'noble'; }
+    f.rulerId = -1;
+    addRep(p, f.id, 50);
+    addWorldEvent(`👑 Ты взошёл(ла) на трон ${f.name}!`);
+  } else {
+    addRep(p, f.id, -10);
+    addLog('Попытка захватить трон провалилась. Репутация упала.', 'bad');
+  }
+}
+
+function actDecree(){
+  const p = game.player;
+  const f = currentFaction();
+  if (!p.flags.king){ addLog('Только король может издавать указы.', 'info'); return; }
+  const k = pick(['налог','праздник','казнь','помилование']);
+  if (k === 'налог'){ f.wealth += ri(10, 20); p.gold += ri(5, 15); addLog('Ты вводишь новый налог. Казна растёт.', 'good'); }
+  else if (k === 'праздник'){ f.wealth -= ri(5, 10); addRep(p, f.id, ri(5, 10)); addLog('Ты устраиваешь праздник. Народ ликует.', 'good'); }
+  else if (k === 'казнь'){ addRep(p, f.id, -ri(5, 15)); addLog('Ты казнишь врага. Страх правит.', 'bad'); }
+  else { addRep(p, f.id, ri(2, 6)); addLog('Ты милуешь заключённых.', 'good'); }
+}
+
+function actRuinsSearch(){
+  const p = game.player;
+  if (chance(0.4)){
+    const gold = ri(5, 25);
+    p.gold += gold;
+    addLog(`Ты находишь в руинах ${gold} золота.`, 'good');
+  } else if (chance(0.35)){
+    const dmg = ri(3, 10);
+    p.hp = Math.max(0, p.hp - dmg);
+    addLog(`Ловушка! Ты ранен(а) (−${dmg} HP).`, 'bad');
+    if (p.hp <= 0) playerDie('ловушка');
+  } else {
+    addLog('Только пыль и кости.', 'info');
+  }
+}
+
+function actRitual(){
+  const p = game.player;
+  if (p.flags.vampire){ addLog('Ты уже вампир.', 'info'); return; }
+  if (p.skills.magic < 20){ addLog('Недостаточно знаний для ритуала.', 'bad'); return; }
+  const cost = 50;
+  if (p.gold < cost){ addLog(`Нужно ${cost} золота.`, 'bad'); return; }
+  p.gold -= cost;
+  if (chance(0.5 + p.skills.magic / 200)){
+    p.flags.vampire = true;
+    p.hpMax += 20; p.hp = p.hpMax;
+    p.mpMax += 20; p.mp = p.mpMax;
+    p.stats.agi += 2;
+    addWorldEvent(`🩸 Ритуал Тьмы свершился. ${p.name} стал(а) вампиром!`);
+  } else {
+    const dmg = 20;
+    p.hp = Math.max(0, p.hp - dmg);
+    addLog('Ритуал провалился. Тьма отвергла тебя.', 'bad');
+    if (p.hp <= 0) playerDie('ритуал');
+  }
+}
+
+function actFeed(){
+  const p = game.player;
+  const alive = game.world.npcs.filter(n => n.alive && n.locationId === p.locationId && n.role !== 'vampire');
+  if (!alive.length){ addLog('Здесь некого укусить.', 'info'); return; }
+  const victim = pick(alive);
+  const success = chance(0.7 + p.stats.agi / 30);
+  if (success){
+    p.hp = Math.min(p.hpMax, p.hp + 10);
+    p.mp = Math.min(p.mpMax, p.mp + 10);
+    if (victim.factionId) addRep(p, victim.factionId, -ri(2, 6));
+    addBounty(p, victim.factionId, 10);
+    p.flags.crimes++;
+    remember(victim, 'bitten', 'Ты пил(а) его кровь.');
+    if (chance(0.2)){
+      victim.alive = false;
+      addLog(`${victim.name} погиб(ла) от твоих клыков.`, 'bad');
+    } else {
+      addLog(`Ты питаешься кровью ${victim.name}. +HP, +MP.`, 'good');
+    }
+  } else {
+    if (victim.factionId) addRep(p, victim.factionId, -5);
+    addLog('Жертва вырвалась. Слухи поползли.', 'bad');
+  }
+}
+
+function actPray(){ const p = game.player; p.mp = Math.min(p.mpMax, p.mp + ri(5, 15)); if (chance(0.3)) p.stats.wil = Math.min(20, p.stats.wil + 1); p.hp = Math.min(p.hpMax, p.hp + ri(2, 6)); addLog('Ты молишься. Внутренний свет крепнет.', 'good'); }
+function actForage(){ const p = game.player; p.gold += ri(1, 4); p.skills.survival = Math.min(100, p.skills.survival + ri(1, 2)); addLog('Ты собираешь травы и ягоды.', 'good'); if (chance(0.15)){ p.hp = Math.min(p.hpMax, p.hp + ri(3, 8)); addLog('Ты находишь целебную траву.', 'good'); } }
+function actDig(){ const p = game.player; p.gold += ri(3, 9); if (chance(0.2)) p.stats.str = Math.min(20, p.stats.str + 1); p.skills.craft = Math.min(100, p.skills.craft + ri(1, 2)); addLog('Ты копаешь руду.', 'info'); if (chance(0.1)){ p.gold += ri(10, 20); addLog('Найден самоцвет!', 'good'); } }
+
+/* ================= ДИАЛОГ С NPC ================= */
+function openDialogue(npc){
+  const p = game.player;
+  const lines = [];
+  const greet = npcSay(npc, 'greet');
+  const att = npcAttitude(npc, p);
+  let extra = '';
+  if (npc.memory && npc.memory.length){
+    const lastM = npc.memory[npc.memory.length - 1];
+    if (lastM.kind === 'stolen') extra = '— Я помню, что ты обокрал меня!';
+    else if (lastM.kind === 'insulted') extra = '— Я помню твои слова.';
+    else if (lastM.kind === 'gifted') extra = '— Я помню твою щедрость.';
+    else if (lastM.kind === 'bitten') extra = '— Ты кусал меня!';
+  }
+  // greeting depends on attitude
+  let greeting = greet;
+  if (att > 50 && chance(0.5)) greeting = pick(['О, друг мой!', 'Рад тебя видеть снова!']);
+  if (att < -40 && chance(0.5)) greeting = pick(['Уходи, пока цел.', 'Ты ещё здесь?', 'Я не желаю тебя видеть.']);
+
+  lines.push({ who: npc.name + ' (' + roleName(npc.role) + ')', text: greeting + (extra ? ' ' + extra : ''), quirk: 'Ты замечаешь: ' + npc.quirk });
+
+  $('modal-title').textContent = npc.name + ' — ' + roleName(npc.role);
+  const body = $('modal-body');
+  body.innerHTML = '';
+  for (const ln of lines){
+    const d = document.createElement('div');
+    d.className = 'modal-say';
+    d.innerHTML = `<span class="who">${esc(ln.who)}:</span> «${esc(ln.text)}»` +
+      (ln.quirk ? `<br><span class="quirk">${esc(ln.quirk)}</span>` : '');
+    body.appendChild(d);
+  }
+
+  // Options
+  const opts = [];
+  opts.push({ label: '💬 Спросить о слухах', fn: () => dialogueAction(npc, 'rumor') });
+  opts.push({ label: '📜 Спросить о жизни', fn: () => dialogueAction(npc, 'life') });
+  opts.push({ label: '😊 Похвалить', fn: () => dialogueAction(npc, 'praise') });
+  opts.push({ label: '😠 Оскорбить', fn: () => dialogueAction(npc, 'insult') });
+  opts.push({ label: '💕 Флиртовать', fn: () => dialogueAction(npc, 'flirt') });
+  opts.push({ label: '🪙 Дать 5 золота', fn: () => dialogueAction(npc, 'gift') });
+  if (npc.role === 'merchant') opts.push({ label: '🛒 Торговать', fn: () => dialogueAction(npc, 'trade') });
+  if (npc.personality.agree <= 4) opts.push({ label: '🔪 Пригрозить', fn: () => dialogueAction(npc, 'threaten') });
+  opts.push({ label: '⚔ Напасть', fn: () => dialogueAction(npc, 'attack') });
+  opts.push({ label: '🚪 Уйти', fn: () => closeModal() });
+
+  for (const o of opts){
+    const b = document.createElement('button');
+    b.className = 'modal-opt';
+    b.textContent = o.label;
+    b.onclick = () => {
+      closeModal();
+      // Run dialogue action directly, NOT through doAction since it does its own turn logic
+      o.fn();
+    };
+    body.appendChild(b);
+  }
+  $('modal').classList.add('show');
+}
+
+function dialogueAction(npc, kind){
+  const p = game.player;
+  const say = (text) => {
+    addLog(`${npc.name}: «${text}»`, 'npc');
+  };
+  const announce = (text) => addLog(text, 'action');
+
+  if (kind === 'rumor'){
+    const rumor = makeRumor();
+    say(pick(['Слыхал я...', 'Говорят...', 'Люди болтают...']) + ' ' + rumor);
+    if (npc.personality.agree > 5) { npc.relation = clamp(npc.relation + 3, -100, 100); }
+    // Распространение слуха
+    if (chance(0.3)){
+      const other = pick(game.world.npcs.filter(n => n.alive && n.id !== npc.id && n.locationId === npc.locationId));
+      if (other) addLog(`Слух разносится по ${currentLoc().name}...`, 'event');
+    }
+    npc.relation = clamp(npc.relation + 1, -100, 100);
+  }
+  else if (kind === 'life'){
+    say('Что ж, слушай. Я ' + npc.backstory + '.');
+    if (chance(0.3)) say(pick(['А теперь вот — живу как могу.','А ты, видать, не из наших.','Много воды утекло с тех пор.']));
+    npc.relation = clamp(npc.relation + 5, -100, 100);
+    if (npc.personality.extra > 6) npc.relation = clamp(npc.relation + 3, -100, 100);
+  }
+  else if (kind === 'praise'){
+    const successChance = 0.5 + (npc.personality.agree > 5 ? 0.3 : 0) - (npc.personality.neuro > 7 ? 0.2 : 0);
+    if (chance(successChance)){
+      say(pick(['О, благодарю!','Приятно слышать.','Ты умеешь говорить.']));
+      npc.relation = clamp(npc.relation + ri(3, 8), -100, 100);
+      setMood(npc, 'happy', 30);
+    } else {
+      say(pick(['Хм. Не льсти мне.','Подозрительно это.','Что тебе надо?']));
+      npc.relation = clamp(npc.relation - 2, -100, 100);
+    }
+  }
+  else if (kind === 'insult'){
+    say(pick(['Как ты смеешь!','Пошёл прочь!','Ты за это ответишь!']));
+    npc.relation = clamp(npc.relation - ri(10, 25), -100, 100);
+    setMood(npc, 'angry', 70);
+    remember(npc, 'insulted', 'Ты оскорбил его.');
+    if (npc.factionId){ addRep(p, npc.factionId, -ri(2, 8)); addBounty(p, npc.factionId, 5); }
+    p.flags.crimes++;
+    if (chance(0.3 + (10 - npc.personality.agree) * 0.03)){
+      addLog(`${npc.name} бросается на тебя!`, 'bad');
+      startCombat(pick(ENEMIES.filter(e => e.kind === 'human')));
+    }
+  }
+  else if (kind === 'flirt'){
+    const score = p.stats.cha + p.skills.charm / 2 + rnd(10) - (npc.personality.neuro > 7 ? 3 : 0);
+    if (score > 12){
+      say(pick(['О, ты смел(а).','Ты мне нравишься.','Продолжай.']));
+      npc.relation = clamp(npc.relation + ri(5, 10), -100, 100);
+      setMood(npc, 'happy', 40);
+      if (npc.relation > 50 && !npc.spouseId && !p.spouseId && npc.gender !== p.gender && chance(0.4)){
+        // начало романа
+        npc.spouseId = p.id; p.spouseId = npc.id;
+        addWorldEvent(`💕 ${p.name} и ${npc.name} стали близки.`);
+      }
+    } else {
+      say(pick(['Не сейчас.','Ты не в моём вкусе.','Отойди.']));
+      npc.relation = clamp(npc.relation - 3, -100, 100);
+    }
+  }
+  else if (kind === 'gift'){
+    if (p.gold < 5){ addLog('Мало золота.', 'bad'); return; }
+    p.gold -= 5;
+    say(pick(['О, спасибо!','Благодарю.','Ты щедр(а).']));
+    npc.relation = clamp(npc.relation + ri(8, 15), -100, 100);
+    setMood(npc, 'happy', 50);
+    remember(npc, 'gifted', 'Ты дал(а) ему золото.');
+  }
+  else if (kind === 'trade'){
+    // Простая торговля: продажа и покупка
+    const opts = [
+      { label: `Купить зелье лечения (15 зол.)`, fn: () => { if (p.gold >= 15){ p.gold -= 15; p.inventory.push('potion_heal'); addLog('Куплено зелье.', 'good'); } else addLog('Мало золота.', 'bad'); } },
+      { label: `Купить хлеб (2 зол.)`, fn: () => { if (p.gold >= 2){ p.gold -= 2; p.inventory.push('bread'); addLog('Куплен хлеб.', 'good'); } else addLog('Мало золота.', 'bad'); } },
+      { label: `Продать зелье (7 зол.)`, fn: () => { const idx = p.inventory.indexOf('potion_heal'); if (idx >= 0){ p.inventory.splice(idx,1); p.gold += 7; addLog('Продано зелье.', 'good'); } else addLog('Нет зелий.', 'bad'); } },
+    ];
+    $('modal-title').textContent = 'Торговля с ' + npc.name;
+    const body = $('modal-body');
+    body.innerHTML = '';
+    for (const o of opts){
+      const b = document.createElement('button');
+      b.className = 'modal-opt';
+      b.textContent = o.label;
+      b.onclick = () => { o.fn(); closeModal(); };
+      body.appendChild(b);
+    }
+    $('modal').classList.add('show');
+    return;
+  }
+  else if (kind === 'threaten'){
+    const power = p.stats.str + p.skills.sword / 3 + p.stats.cha / 3;
+    const resist = npc.personality.neuro * 2 + (npc.role === 'guard' ? 10 : 0) + (npc.role === 'soldier' ? 8 : 0);
+    if (power > resist + rnd(10)){
+      say(pick(['Ладно, ладно! Только не бей!','Что тебе нужно?','Я сделаю, как скажешь.']));
+      npc.relation = clamp(npc.relation - ri(10, 20), -100, 100);
+      setMood(npc, 'afraid', 70);
+      if (npc.gold > 5){ const g = Math.min(npc.gold, ri(5, 20)); npc.gold -= g; p.gold += g; addLog(`Ты забрал ${g} золота.`, 'good'); }
+      if (npc.factionId) addBounty(p, npc.factionId, 15);
+      p.flags.crimes++;
+    } else {
+      say(pick(['Ты мне не страшен!','Стража! Сюда!','Попробуй!']));
+      setMood(npc, 'angry', 80);
+      npc.relation = clamp(npc.relation - 20, -100, 100);
+      if (npc.factionId) addBounty(p, npc.factionId, 20);
+      if (chance(0.5)){
+        addLog(`${npc.name} зовёт стражу!`, 'bad');
+        startCombat(pick(ENEMIES.filter(e => e.kind === 'human')));
+      }
+    }
+  }
+  else if (kind === 'attack'){
+    addLog(`Ты нападаешь на ${npc.name}!`, 'combat');
+    if (npc.factionId) addBounty(p, npc.factionId, 30);
+    p.flags.crimes++;
+    remember(npc, 'attacked', 'Ты напал на него.');
+    startCombat(pick(ENEMIES.filter(e => e.kind === 'human')));
+  }
+  // Each dialogue action is one day
+  advanceTime();
+  renderAll();
+  saveGame();
+}
+
+function actTalkNearby(){
+  const p = game.player;
+  const loc = currentLoc();
+  const locals = game.world.npcs.filter(n => n.alive && n.locationId === loc.id);
+  if (!locals.length){ addLog('Здесь никого нет.', 'info'); return; }
+  const shown = shuffle(locals).slice(0, 10);
+  $('modal-title').textContent = 'С кем поговорить?';
+  const body = $('modal-body');
+  body.innerHTML = '';
+  for (const n of shown){
+    const b = document.createElement('button');
+    b.className = 'modal-opt';
+    const att = npcAttitude(n, p);
+    const attStr = att > 20 ? '😊' : att < -20 ? '😠' : '😐';
+    b.textContent = `${attStr} ${n.name} — ${roleName(n.role)}`;
+    b.onclick = () => { closeModal(); openDialogue(n); };
+    body.appendChild(b);
+  }
+  $('modal').classList.add('show');
+}
+
+/* ================= ТРЕНИРОВКА ================= */
+function openTrainModal(){
+  const options = [
+    { label:'Меч — +Сил, +навык меча', run: trainFn('sword') },
+    { label:'Магия — +Инт, +навык магии', run: trainFn('magic') },
+    { label:'Красноречие — +Хар, +обаяние', run: trainFn('charm') },
+    { label:'Торговля — +Инт, +торговля', run: trainFn('trade') },
+    { label:'Интриги — +Воля, +интриги', run: trainFn('intrigue') },
+    { label:'Скрытность — +Лов, +скрытность', run: trainFn('stealth') },
+    { label:'Целительство — +Воля, +целительство', run: trainFn('healing') },
+    { label:'Ремесло — +Сил, +ремесло', run: trainFn('craft') },
+  ];
+  openModal('Тренировка (1 день)', options);
+}
+function trainFn(sk){
+  return () => {
+    const p = game.player;
+    const gain = ri(1, 3);
+    p.skills[sk] = Math.min(100, p.skills[sk] + gain);
+    if (sk === 'sword' && chance(0.5)) p.stats.str = Math.min(20, p.stats.str + 1);
+    if (sk === 'magic' && chance(0.5)) p.stats.int = Math.min(20, p.stats.int + 1);
+    if (sk === 'charm' && chance(0.5)) p.stats.cha = Math.min(20, p.stats.cha + 1);
+    if (sk === 'trade' && chance(0.3)) p.stats.int = Math.min(20, p.stats.int + 1);
+    if (sk === 'intrigue' && chance(0.4)) p.stats.wil = Math.min(20, p.stats.wil + 1);
+    if (sk === 'stealth' && chance(0.4)) p.stats.agi = Math.min(20, p.stats.agi + 1);
+    if (sk === 'healing' && chance(0.3)) p.stats.wil = Math.min(20, p.stats.wil + 1);
+    if (sk === 'craft' && chance(0.3)) p.stats.str = Math.min(20, p.stats.str + 1);
+    p.hp = Math.max(1, p.hp - ri(0, 2));
+    const cls = CLASSES.find(c => c.id === p.classId);
+    p.hpMax = Math.round((20 + p.stats.str * 2 + p.stats.wil * 2) * (cls.hpMult || 1));
+    p.mpMax = Math.round((10 + p.stats.int * 3) * (cls.mpMult || 1));
+    p.hp = Math.min(p.hpMax, p.hp);
+    p.mp = Math.min(p.mpMax, p.mp);
+    addLog(`Тренировка: +${gain} к навыку ${sk}.`, 'good');
+  };
+}
+
+/* ================= ПУТЕШЕСТВИЕ ================= */
+function openTravelModal(){
+  const p = game.player;
+  const loc = currentLoc();
+  const connections = loc.connections || loc.links || [];
+  if (!connections.length){ addLog('Неоткуда идти.', 'info'); return; }
+  const options = connections.map(id => {
+    const target = findLoc(id);
+    if (!target) return null;
+    return {
+      label: `${target.name} (${dangerLabel(target.danger)}) — ${target.desc.slice(0, 45)}...`,
+      run: () => travelTo(id)
+    };
+  }).filter(Boolean);
+  openModal('Куда направиться?', options);
+}
+function dangerLabel(d){ return ['безопасно','спокойно','неспокойно','опасно','очень опасно','смертельно','кошмар'][Math.min(d, 6)]; }
+function travelTo(id){
+  const p = game.player;
+  const target = findLoc(id);
+  if (!target){ addLog('Нет такой дороги.', 'bad'); return; }
+  p.locationId = id;
+  addLog(`Ты прибыл(а) в ${target.name}. ${target.desc}`, 'info');
+  // Greeting culture
+  const fac = game.world.factions.find(f => f.id === target.faction);
+  if (fac){
+    const culture = CULTURE[fac.id];
+    if (culture && chance(0.5)) addLog(`Местные приветствуют: «${culture.greet}»`, 'npc');
+  }
+  // Проверка награды — стража
+  const b = (p.bounty[target.faction] || 0);
+  if (b > 50 && target.kind === 'capital'){
+    addLog(`⚠ Награда за твою голову в ${fac.name}: ${b} золота. Стража настороже!`, 'bad');
+    if (chance(0.4)){
+      addLog('Стража замечает тебя!', 'bad');
+      startCombat(pick(ENEMIES.filter(e => e.id === 'knight' || e.id === 'bandit_chief')));
+      return;
+    }
+  }
+  const danger = target.danger * 0.08 * weatherEffects().dangerMod;
+  if (chance(danger)) triggerEncounter();
+  else if (chance(0.2)) addLog(pick(['По дороге ты встречаешь торговца — он кланяется и идёт дальше.','Ветер приносит запах дыма.','Ты видишь следы на земле.','Птица пролетает над головой.']), 'info');
+}
+
+/* ================= МАГАЗИН ================= */
+function openShopModal(){
+  const loc = currentLoc();
+  if (!(loc.kind === 'capital' || loc.kind === 'port' || loc.kind === 'town' || loc.kind === 'mine')){ addLog('Магазинов здесь нет.', 'info'); return; }
+  const basePrices = { potion_heal: 15, potion_mana: 20, bread: 2, iron_sword: 50, dagger: 30, leather_armor: 40, chain_mail: 100, steel_sword: 150, battle_axe: 120 };
+  const fac = currentFaction();
+  const warMult = fac && fac.atWarWith.length ? 1.4 : 1.0;
+  const options = [];
+  for (const [id, price] of Object.entries(basePrices)){
+    const it = ITEMS[id];
+    if (!it) continue;
+    const priceLoc = Math.round(price * warMult) + rnd(Math.floor(price * 0.2));
+    options.push({
+      label: `${it.name} — ${priceLoc} зол. ${it.desc || ''}${warMult > 1 ? ' (война: дороже)' : ''}`,
+      run: () => {
+        const p = game.player;
+        if (p.gold < priceLoc){ addLog('Мало золота.', 'bad'); return; }
+        p.gold -= priceLoc;
+        p.inventory.push(id);
+        addLog(`Ты купил ${it.name}.`, 'good');
+      }
+    });
+  }
+  openModal('Магазин', options);
+}
+
+/* ================= ИНВЕНТАРЬ ================= */
+function openInventoryModal(){
+  const p = game.player;
+  const options = [];
+  for (const itId of p.inventory){
+    const it = ITEMS[itId];
+    if (!it) continue;
+    let label = it.name;
+    if (it.type === 'consumable'){
+      label += ' — использовать';
+      options.push({ label, run: () => useItem(itId) });
+    } else if (it.type === 'weapon' || it.type === 'armor'){
+      label += ` (${it.atk ? 'атк ' + it.atk : ''}${it.def ? ' защ ' + it.def : ''})`;
+      options.push({ label, run: () => equipItem(itId) });
+    } else {
+      options.push({ label, run: () => addLog(`Это ${it.name}. ${it.desc || ''}`, 'info') });
+    }
+  }
+  if (!options.length){ addLog('Инвентарь пуст.', 'info'); return; }
+  openModal('Инвентарь', options);
+}
+function useItem(itId){
+  const p = game.player;
+  const it = ITEMS[itId];
+  if (!it || it.type !== 'consumable') return;
+  if (it.heal){ p.hp = Math.min(p.hpMax, p.hp + it.heal); addLog(`+${it.heal} HP`, 'good'); }
+  if (it.mana){ p.mp = Math.min(p.mpMax, p.mp + it.mana); addLog(`+${it.mana} MP`, 'good'); }
+  p.inventory.splice(p.inventory.indexOf(itId), 1);
+}
+function equipItem(itId){
+  const p = game.player;
+  const it = ITEMS[itId];
+  if (it.type === 'weapon'){
+    if (p.equipment.weapon && p.equipment.weapon !== itId) p.inventory.push(p.equipment.weapon);
+    p.equipment.weapon = itId;
+    addLog(`Ты берёшь ${it.name}.`, 'good');
+  } else if (it.type === 'armor'){
+    if (p.equipment.armor && p.equipment.armor !== itId) p.inventory.push(p.equipment.armor);
+    p.equipment.armor = itId;
+    addLog(`Ты надеваешь ${it.name}.`, 'good');
+  }
+}
+
+/* ================= ХРОНИКИ ================= */
+function openHistoryModal(){
+  const items = (game.history || []).slice(0, 60);
+  $('modal-title').textContent = 'Хроники мира';
+  const body = $('modal-body');
+  body.innerHTML = '';
+  if (!items.length){
+    const d = document.createElement('div');
+    d.className = 'hist-item';
+    d.textContent = 'Пока ничего важного не произошло.';
+    body.appendChild(d);
+  } else {
+    for (const t of items){
+      const d = document.createElement('div');
+      d.className = 'hist-item';
+      d.textContent = t;
+      body.appendChild(d);
+    }
+  }
+  $('modal').classList.add('show');
+}
+
+/* ================= ВСТРЕЧИ И БОЙ ================= */
+function triggerEncounter(){
+  const p = game.player;
+  const loc = currentLoc();
+  const roll = Math.random();
+  if (roll < 0.4){
+    const pool = pickEnemyPool(loc);
+    const e = pick(pool);
+    addLog(`${e.name} преграждает тебе путь!`, 'combat');
+    startCombat(e);
+  } else if (roll < 0.55){
+    const gold = ri(5, 20) + loc.danger * 3;
+    p.gold += gold;
+    addLog(`Ты находишь кошель с ${gold} золотом.`, 'good');
+  } else if (roll < 0.75){
+    // Процедурный NPC с мотивацией
+    const npc = makeNPC({
+      locationId: loc.id, factionId: loc.faction, age: ri(20, 60)
+    });
+    npc.role = pick(['peasant','merchant','soldier','thief','mage','priest','noble']);
+    npc.speechClass = classIdToSpeech(npc.role, npc.classId);
+    npc.motivation = pick(['ищет мести','продаёт поддельные зелья','влюблён без памяти','бежит от закона','ищет пропавшего родственника','несёт важное письмо','хочет наняться в армию','просит милостыню','проповедует новую веру']);
+    game.world.npcs.push(npc);
+    addLog(`Навстречу идёт ${npc.name} (${roleName(npc.role)}). Он ${npc.motivation}.`, 'npc');
+    if (chance(0.4)) openDialogue(npc);
+  } else if (roll < 0.85){
+    // Находка/событие
+    addLog(pick(['Труп с запиской в руке. В записке — предупреждение.','Раненый путник просит помощи.','Забытая святыня. Прикосновение даёт силы.','Брошенный лагерь. Кто-то ушёл в спешке.']), 'event');
+    if (chance(0.3)) p.hp = Math.min(p.hpMax, p.hp + 5);
+  } else {
+    addLog('Ты находишь маленькую святыню. Прикосновение даёт +5 HP.', 'good');
+    p.hp = Math.min(p.hpMax, p.hp + 5);
+  }
+}
+
+function pickEnemyPool(loc){
+  const danger = loc.danger;
+  const pool = [];
+  if (danger <= 2){ pool.push(ENEMIES.find(e => e.id === 'wolf'), ENEMIES.find(e => e.id === 'bandit')); }
+  if (danger >= 3 && danger <= 4){ pool.push(ENEMIES.find(e => e.id === 'bandit'), ENEMIES.find(e => e.id === 'bandit_chief'), ENEMIES.find(e => e.id === 'wolf'), ENEMIES.find(e => e.id === 'ogre')); }
+  if (danger >= 5){ pool.push(ENEMIES.find(e => e.id === 'skeleton'), ENEMIES.find(e => e.id === 'ghoul'), ENEMIES.find(e => e.id === 'assassin'), ENEMIES.find(e => e.id === 'knight')); }
+  if (danger >= 6){ pool.push(ENEMIES.find(e => e.id === 'vamp_spawn'), ENEMIES.find(e => e.id === 'cultist')); }
+  if (danger >= 7 && chance(0.3)) pool.push(ENEMIES.find(e => e.id === 'dragon'));
+  return pool.filter(Boolean);
+}
+
+function startCombat(enemy){
+  const p = game.player;
+  const scale = 1 + Math.floor(p.ageMonths / 12 / 15) * 0.5;
+  combat = {
+    enemy: {
+      ...enemy,
+      hp: Math.round(enemy.hp * scale),
+      hpMax: Math.round(enemy.hp * scale),
+      atk: Math.round(enemy.atk * (0.8 + scale * 0.2)),
+      def: enemy.def,
+      xp: Math.round(enemy.xp * scale),
+      gold: Math.round(enemy.gold * scale),
+    },
+    turn: 1,
+    playerTurn: true
+  };
+  $('combat-title').textContent = 'Бой: ' + combat.enemy.name;
+  $('combat-log').innerHTML = '';
+  cLog(`На тебя нападает ${combat.enemy.name}!`, 'info');
+  drawEnemyPortrait(combat.enemy);
+  updateEnemyInfo();
+  updateCombatUI();
+  $('combat').classList.add('show');
+}
+function cLog(msg, type){
+  const d = document.createElement('div');
+  d.className = 'c-' + (type || 'info');
+  d.textContent = msg;
+  $('combat-log').appendChild(d);
+  $('combat-log').scrollTop = $('combat-log').scrollHeight;
+}
+function updateEnemyInfo(){
+  const e = combat.enemy;
+  $('enemy-info').innerHTML =
+    `<div class="name">${esc(e.name)}</div>` +
+    `<div class="desc">${e.kind === 'beast' ? 'Зверь' : e.kind === 'undead' ? 'Нежить' : e.kind === 'vampire' ? 'Вампир' : e.kind === 'dragon' ? 'Дракон' : 'Человек'}</div>` +
+    `<div class="bar hp" style="margin-top:6px"><div class="f" style="width:${clamp(e.hp/e.hpMax*100,0,100)}%"></div><span>${e.hp}/${e.hpMax}</span></div>`;
+}
+function updateCombatUI(){
+  const p = game.player;
+  $('combat-turn').textContent = 'Ход ' + combat.turn;
+  const actions = $('combat-actions');
+  actions.innerHTML = '';
+  const addBtn = (label, fn, disabled) => {
+    const b = document.createElement('button');
+    b.className = 'c-btn';
+    b.textContent = label;
+    if (disabled) b.disabled = true;
+    b.onclick = fn;
+    actions.appendChild(b);
+  };
+  if (!combat.playerTurn) return;
+  addBtn('⚔ Атака', () => combatAttack());
+  addBtn('🔥 Заклинание (5 MP)', () => combatSpell(), p.mp < 5);
+  if (p.inventory.some(i => ITEMS[i]?.type === 'consumable')) addBtn('🧪 Зелье', () => combatPotion());
+  addBtn('🏃 Побег', () => combatFlee());
+}
+function playerAtk(){ return 4 + game.player.stats.str + (ITEMS[game.player.equipment.weapon]?.atk || 0) + Math.floor(game.player.skills.sword / 15); }
+function playerDef(){ return 2 + game.player.stats.agi + (ITEMS[game.player.equipment.armor]?.def || 0); }
+
+function combatAttack(){
+  const e = combat.enemy;
+  const dmg = Math.max(1, playerAtk() + rnd(4) - e.def);
+  e.hp = Math.max(0, e.hp - dmg);
+  cLog(`Ты бьёшь ${e.name}: −${dmg} HP.`, 'good');
+  updateEnemyInfo();
+  if (e.hp <= 0){ combatWin(); return; }
+  endPlayerTurn();
+}
+function combatSpell(){
+  const p = game.player;
+  const e = combat.enemy;
+  if (p.mp < 5){ cLog('Мало маны.', 'bad'); return; }
+  p.mp -= 5;
+  const dmg = Math.max(1, 6 + p.stats.int + Math.floor(p.skills.magic / 10) + rnd(6) - Math.floor(e.def / 2));
+  e.hp = Math.max(0, e.hp - dmg);
+  cLog(`Ты бросаешь огненный шар в ${e.name}: −${dmg} HP.`, 'good');
+  updateEnemyInfo();
+  if (e.hp <= 0){ combatWin(); return; }
+  endPlayerTurn();
+}
+function combatPotion(){
+  const p = game.player;
+  const idx = p.inventory.findIndex(i => ITEMS[i]?.type === 'consumable');
+  if (idx < 0){ cLog('Нет зелий.', 'bad'); return; }
+  const itId = p.inventory.splice(idx, 1)[0];
+  const it = ITEMS[itId];
+  if (it.heal) p.hp = Math.min(p.hpMax, p.hp + it.heal);
+  if (it.mana) p.mp = Math.min(p.mpMax, p.mp + it.mana);
+  cLog(`Ты используешь ${it.name}.`, 'good');
+  endPlayerTurn();
+}
+function combatFlee(){
+  const p = game.player;
+  const ok = chance(0.4 + p.stats.agi / 40);
+  if (ok){ cLog('Ты убегаешь!', 'info'); endCombat(false); }
+  else { cLog('Побег не удался.', 'bad'); endPlayerTurn(); }
+}
+function endPlayerTurn(){
+  combat.playerTurn = false;
+  updateCombatUI();
+  setTimeout(() => { if (!combat) return; enemyTurn(); }, 500);
+}
+function enemyTurn(){
+  if (!combat) return;
+  const p = game.player;
+  const e = combat.enemy;
+  const dmg = Math.max(1, e.atk + rnd(4) - playerDef());
+  p.hp = Math.max(0, p.hp - dmg);
+  cLog(`${e.name} бьёт тебя: −${dmg} HP.`, 'bad');
+  if (p.hp <= 0){ cLog('Ты падаешь без сил...', 'bad'); setTimeout(() => { endCombat(true, true); }, 800); return; }
+  combat.turn += 1;
+  combat.playerTurn = true;
+  updateCombatUI();
+}
+function combatWin(){
+  const p = game.player;
+  const e = combat.enemy;
+  p.gold += e.gold;
+  p.skills.sword = Math.min(100, p.skills.sword + ri(1, 3));
+  p.flags.kills += 1;
+  cLog(`Победа! +${e.gold} золота, +${e.xp} опыта.`, 'good');
+  addLog(`Ты победил(а) ${e.name}. +${e.gold} золота.`, 'good');
+  gainXP(e.xp);
+  setTimeout(() => endCombat(false), 800);
+}
+function gainXP(amount){
+  const p = game.player;
+  p.xp = (p.xp || 0) + amount;
+  const needed = (p.level || 1) * 30;
+  if (p.xp >= needed){
+    p.xp -= needed;
+    p.level = (p.level || 1) + 1;
+    p.hpMax += 8; p.mpMax += 4;
+    p.hp = Math.min(p.hpMax, p.hp + 8);
+    p.mp = Math.min(p.mpMax, p.mp + 4);
+    addLog(`Уровень ${p.level}! +HP, +MP.`, 'good');
+  }
+}
+function endCombat(lost, died){
+  $('combat').classList.remove('show');
+  combat = null;
+  if (died){ playerDie('бой'); return; }
+  if (lost){ addLog('Ты сбежал(а) с поля боя.', 'info'); }
+  renderAll();
+}
+
+/* ================= МОДАЛЬНЫЕ ================= */
+function openModal(title, options){
+  $('modal-title').textContent = title;
+  const body = $('modal-body');
+  body.innerHTML = '';
+  for (const o of options){
+    const b = document.createElement('button');
+    b.className = 'modal-opt';
+    b.textContent = o.label;
+    b.onclick = () => {
+      closeModal();
+      if (o.onClick) o.onClick();
+      else if (o.run) doAction(o.run);
+    };
+    body.appendChild(b);
+  }
+  $('modal').classList.add('show');
+}
+function closeModal(){ $('modal').classList.remove('show'); }
+
+/* ================= СВОБОДНЫЕ ДЕЙСТВИЯ ================= */
+const FREE_VERBS = [
+  { action:'steal', stat:'agi', skill:'stealth', patterns:['украсть','украду','красть','стащить','спиздить','обокрасть','обчистить'] },
+  { action:'attack', stat:'str', skill:'sword', patterns:['убить','убиваю','зарезать','прикончить','напасть','атакую','ударить','бью','рублю','колю','стреляю'] },
+  { action:'seduce', stat:'cha', skill:'charm', patterns:['соблазнить','соблазняю','флиртовать','поцеловать','обнять','раздеть','приласкать'] },
+  { action:'talk', stat:'cha', skill:'charm', patterns:['поговорить','спросить','сказать','рассказать','говорить','беседовать','окликнуть'] },
+  { action:'burn', stat:'int', skill:'magic', patterns:['поджечь','сжечь','поджигаю','зажечь','подпалить'] },
+  { action:'pray', stat:'wil', skill:'healing', patterns:['помолиться','молиться','вознести','поклониться'] },
+  { action:'perform', stat:'cha', skill:'charm', patterns:['спеть','станцевать','сыграть','выступить'] },
+  { action:'flee', stat:'agi', skill:'stealth', patterns:['убежать','бежать','сбежать','спрятаться','скрыться'] },
+  { action:'open', stat:'agi', skill:'stealth', patterns:['открыть','взломать','вскрыть','отпереть'] },
+  { action:'eat', stat:'wil', skill:'survival', patterns:['съесть','выпить','поесть','пожрать','поглотить'] },
+  { action:'build', stat:'int', skill:'craft', patterns:['построить','сделать','смастерить','создать','скрафтить'] },
+  { action:'smash', stat:'str', skill:'sword', patterns:['разбить','сломать','разрушить','расколоть'] },
+  { action:'give', stat:'cha', skill:'charm', patterns:['дать','подарить','отдать','вручить'] },
+  { action:'throw', stat:'agi', skill:'sword', patterns:['бросить','метнуть','кинуть','швырнуть'] },
+];
+const FREE_TARGETS = [
+  { patterns:['стражник','стражу','стражей','воин','солдат','гвардеец'], kind:'guard', noun:'стражника' },
+  { patterns:['таверн','трактир','кабак'], kind:'tavern', noun:'таверну' },
+  { patterns:['торговец','купца','купец','лавочник'], kind:'merchant', noun:'торговца' },
+  { patterns:['сундук','сундука','ларец'], kind:'chest', noun:'сундук' },
+  { patterns:['дверь','замок','ворота'], kind:'door', noun:'дверь' },
+  { patterns:['костёр','костер','огонь'], kind:'fire', noun:'костёр' },
+  { patterns:['алтарь','храм','святын'], kind:'altar', noun:'алтарь' },
+  { patterns:['женщин','девушк','мужчин','парень','парня'], kind:'person', noun:'прохожего' },
+  { patterns:['стена','забор'], kind:'wall', noun:'стену' },
+  { patterns:['лошадь','конь','коня'], kind:'horse', noun:'лошадь' },
+  { patterns:['король','королева','правитель','короля'], kind:'ruler', noun:'правителя' },
+  { patterns:['замок','крепость','дворец'], kind:'castle', noun:'замок' },
+  { patterns:['труп','мертвец','тело'], kind:'corpse', noun:'труп' },
+  { patterns:['дом','изба','здание'], kind:'house', noun:'дом' },
+  { patterns:['дерево','дуб','ель'], kind:'tree', noun:'дерево' },
+  { patterns:['дорога','тропа'], kind:'road', noun:'дорогу' },
+];
+
+function parseFreeAction(text){
+  const lower = text.toLowerCase();
+  let verb = null, target = null;
+  for (const v of FREE_VERBS){
+    if (v.patterns.some(p => lower.includes(p))){ verb = v; break; }
+  }
+  for (const t of FREE_TARGETS){
+    if (t.patterns.some(p => lower.includes(p))){ target = t; break; }
+  }
+  if (!verb && !target) return { verb:null, target:null };
+  return { verb, target };
+}
+
+function executeFreeAction(text){
+  if (!game || !game.player.alive) return;
+  const p = game.player;
+  const loc = currentLoc();
+  addLog(`*${text}*`, 'action');
+  const { verb, target } = parseFreeAction(text);
+
+  if (!verb){
+    // Только цель — попробуем понять как разговор/осмотр
+    if (target){
+      addLog(`Ты обращаешь внимание на ${target.noun}, но не совсем понимаешь, что делать.`, 'info');
+    } else {
+      addLog('Ты делаешь что-то странное. Мир не понимает.', 'info');
+    }
+    advanceTime(); renderAll(); saveGame();
+    return;
+  }
+
+  const statMod = p.stats[verb.stat] || 5;
+  const skillMod = (p.skills[verb.skill] || 0) / 5;
+  const luck = p.stats.lck / 3;
+  const total = statMod + skillMod + luck + rnd(10);
+  const difficulty = (loc.danger || 2) * 3 + 5;
+  const success = total >= difficulty;
+
+  const fail = (msg) => { addLog(msg, 'bad'); };
+  const good = (msg) => { addLog(msg, 'good'); };
+
+  if (verb.action === 'steal'){
+    if (success){
+      const gold = ri(5, 25) + loc.danger * 3;
+      p.gold += gold;
+      p.skills.stealth = Math.min(100, p.skills.stealth + ri(1, 3));
+      p.flags.crimes++;
+      if (loc.faction) addBounty(p, loc.faction, 5);
+      good(`Ты незаметно крадёшь ${gold} золота.`);
+      // Память NPC
+      const local = pick(game.world.npcs.filter(n => n.alive && n.locationId === loc.id));
+      if (local) remember(local, 'stolen', 'Ты украл(а) у него.');
+    } else {
+      fail('Тебя заметили! Провал.');
+      p.flags.crimes++;
+      if (loc.faction) addBounty(p, loc.faction, 15);
+      if (chance(0.5)) startCombat(pick(ENEMIES.filter(e => e.kind === 'human')));
+    }
+  }
+  else if (verb.action === 'attack'){
+    addLog(`Ты нападаешь на ${target ? target.noun : 'кого-то'}!`, 'combat');
+    p.flags.crimes++;
+    if (loc.faction) addBounty(p, loc.faction, 30);
+    const pool = pickEnemyPool(loc);
+    startCombat(pick(pool));
+  }
+  else if (verb.action === 'seduce'){
+    if (success){
+      good('Ты очаровываешь собеседника. +Харизма.');
+      p.skills.charm = Math.min(100, p.skills.charm + ri(1, 3));
+      if (chance(0.3)) p.stats.cha = Math.min(20, p.stats.cha + 1);
+    } else {
+      fail('Ничего не вышло. Ты выглядишь глупо.');
+    }
+  }
+  else if (verb.action === 'talk'){
+    const local = pick(game.world.npcs.filter(n => n.alive && n.locationId === loc.id));
+    if (local){
+      // Greeting by speech
+      const line = npcSay(local, 'talk');
+      addLog(`${local.name}: «${line}»`, 'npc');
+      if (chance(0.3)) addLog(`Ты замечаешь: ${local.quirk}.`, 'npc');
+      local.relation = clamp(local.relation + ri(1, 4), -100, 100);
+    } else {
+      addLog('Ты говоришь в пустоту. Никто не отвечает.', 'info');
+    }
+  }
+  else if (verb.action === 'burn'){
+    if (success){
+      good('Ты поджигаешь — пламя разгорается.');
+      p.flags.crimes++;
+      if (loc.faction) addBounty(p, loc.faction, 40);
+      // Ожог
+      p.hp = Math.max(1, p.hp - ri(2, 8));
+      // Пожар распространяется (упрощённо)
+      addLog('Огонь перекидывается на соседние постройки!', 'event');
+      if (chance(0.4)) startCombat(pick(ENEMIES.filter(e => e.kind === 'human')));
+    } else {
+      fail('Огонь не разгорается.');
+    }
+  }
+  else if (verb.action === 'pray'){
+    if (success){
+      p.mp = Math.min(p.mpMax, p.mp + ri(10, 20));
+      p.hp = Math.min(p.hpMax, p.hp + ri(3, 8));
+      good('Ты чувствуешь прилив сил.');
+    } else {
+      addLog('Молитва не услышана.', 'info');
+    }
+  }
+  else if (verb.action === 'perform'){
+    if (success){
+      const gold = ri(1, 8);
+      p.gold += gold;
+      good(`Ты выступаешь. +${gold} золота.`);
+    } else {
+      fail('Публика не в восторге.');
+    }
+  }
+  else if (verb.action === 'flee'){
+    if (success){ good('Ты скрываешься в тенях.'); p.skills.stealth = Math.min(100, p.skills.stealth + 1); }
+    else { fail('Тебя заметили.'); }
+  }
+  else if (verb.action === 'open'){
+    if (success){ good('Замок поддаётся.'); if (loc.faction) addBounty(p, loc.faction, 5); }
+    else { fail('Не поддаётся.'); }
+  }
+  else if (verb.action === 'eat'){
+    if (p.gold >= 2){ p.gold -= 2; p.hp = Math.min(p.hpMax, p.hp + 5); good('Ты ешь. +5 HP.'); }
+    else { fail('Нечего есть.'); }
+  }
+  else if (verb.action === 'build'){
+    if (success){ good('Ты что-то мастеришь. +ремесло.'); p.skills.craft = Math.min(100, p.skills.craft + 2); }
+    else { fail('Ничего не получается.'); }
+  }
+  else if (verb.action === 'smash'){
+    if (success){ good('Ты ломаешь — щепки летят.'); if (loc.faction) addBounty(p, loc.faction, 10); p.flags.crimes++; }
+    else { fail('Не поддаётся.'); }
+  }
+  else if (verb.action === 'give'){
+    if (p.gold >= 5){ p.gold -= 5; good('Ты даёшь 5 золота. +репутация.'); if (loc.faction) addRep(p, loc.faction, 2); }
+    else { fail('Мало золота.'); }
+  }
+  else if (verb.action === 'throw'){
+    if (success){ good('Бросок точен.'); if (loc.faction) addBounty(p, loc.faction, 3); }
+    else { fail('Мимо.'); }
+  }
+
+  advanceTime();
+  renderAll();
+  saveGame();
+}
+
+/* ================= КНОПКИ ДЕЙСТВИЙ ================= */
+function getActions(){
+  const p = game.player;
+  const loc = currentLoc();
+  const acts = [];
+  acts.push({ label:'🔍 Исследовать', run: actExplore });
+  acts.push({ label:'⚒ Работать', run: actWork });
+  acts.push({ label:'🎯 Тренироваться', modal:true, run: openTrainModal });
+  acts.push({ label:'💤 Отдохнуть', run: actRest });
+  acts.push({ label:'👁 Осмотреться', run: actLook });
+  acts.push({ label:'💬 Поговорить', modal:true, run: actTalkNearby });
+  acts.push({ label:'🚶 В путь', modal:true, run: openTravelModal });
+  acts.push({ label:'🎒 Инвентарь', modal:true, run: openInventoryModal });
+  if (loc.kind === 'capital' || loc.kind === 'port' || loc.kind === 'town' || loc.kind === 'mine')
+    acts.push({ label:'🛒 Магазин', modal:true, run: openShopModal });
+  if (['capital','port','town','mine'].includes(loc.kind))
+    acts.push({ label:'🍺 Таверна', run: actTavern });
+  if (loc.kind === 'capital' || loc.kind === 'port')
+    acts.push({ label:'💋 Бордель', run: actBrothel, cls:'warn' });
+  if (loc.kind === 'capital' || loc.kind === 'mine' || loc.kind === 'town')
+    acts.push({ label:'⚔ Служба в армии', run: actArmy });
+  if (loc.kind === 'temple') acts.push({ label:'🙏 Молиться', run: actPray });
+  if (loc.kind === 'forest') acts.push({ label:'🌿 Собирать травы', run: actForage });
+  if (loc.kind === 'mine') acts.push({ label:'⛏ Копать', run: actDig });
+  if (loc.kind === 'ruins') acts.push({ label:'🔦 Обыскать руины', run: actRuinsSearch });
+  if (p.flags.vampire) acts.push({ label:'🩸 Охота (кровь)', run: actFeed, cls:'warn' });
+  if (p.rank >= 5 && currentFaction()?.atWarWith.length) acts.push({ label:'🎖 Командовать войском', run: actCommand, cls:'special' });
+  if (!p.flags.king && currentFaction() && getRep(p, currentFaction().id) >= 80) acts.push({ label:'👑 Заявить права на трон', run: actClaim, cls:'special' });
+  if (p.flags.king) acts.push({ label:'📜 Издать указ', run: actDecree, cls:'special' });
+  if (!p.flags.vampire && loc.kind === 'ruins' && p.skills.magic >= 20) acts.push({ label:'🕯 Ритуал Тьмы', run: actRitual, cls:'warn' });
+  acts.push({ label:'📖 Хроники', modal:true, run: openHistoryModal });
+  acts.push({ label:'❓ Справка', modal:true, run: () => openGuide('game') });
+  return acts;
+}
+function renderActions(){
+  actionsEl.innerHTML = '';
+  for (const a of getActions()){
+    const b = document.createElement('button');
+    b.className = 'action-btn' + (a.cls ? ' ' + a.cls : '');
+    b.textContent = a.label;
+    b.onclick = () => {
+      if (a.modal) a.run();
+      else doAction(a.run);
+    };
+    actionsEl.appendChild(b);
+  }
+}
+
+/* ================= РЕНДЕР ================= */
+function renderTopbar(){
+  const loc = currentLoc();
+  const w = weatherEffects();
+  $('topbar').innerHTML =
+    `<div>Год <b>${game.year}</b> · ${MONTHS[game.month-1]} · д.${game.day}</div>` +
+    `<div class="wth">${w.icon} ${w.name}</div>` +
+    `<div>${esc(loc.name)}</div>`;
+}
+function renderCharInfo(){
+  const p = game.player;
+  const titles = getTitles(p);
+  const age = Math.floor(p.ageMonths / 12);
+  const el = $('charinfo');
+  el.innerHTML =
+    `<div class="name">${esc(p.name)} <span style="color:#888;font-weight:400">· ${age} лет</span></div>` +
+    `<div class="titles">${titles.map(esc).join(' · ')}</div>` +
+    `<div class="bars">` +
+      `<div class="bar hp"><div class="f" style="width:${clamp(p.hp/p.hpMax*100,0,100)}%"></div><span>${Math.round(p.hp)}/${p.hpMax}</span></div>` +
+      `<div class="bar mp"><div class="f" style="width:${clamp(p.mp/p.mpMax*100,0,100)}%"></div><span>${Math.round(p.mp)}/${p.mpMax}</span></div>` +
+    `</div>` +
+    `<div class="stats">` +
+      `<span>Сил <b>${p.stats.str}</b></span>` +
+      `<span>Лов <b>${p.stats.agi}</b></span>` +
+      `<span>Инт <b>${p.stats.int}</b></span>` +
+      `<span>Хар <b>${p.stats.cha}</b></span>` +
+      `<span>Воля <b>${p.stats.wil}</b></span>` +
+      `<span>Уд <b>${p.stats.lck}</b></span>` +
+      `<span>Зол <b>${p.gold}</b></span>` +
+      `<span>Ур <b>${p.level || 1}</b></span>` +
+    `</div>`;
+}
+function renderAll(){
+  if (!game) return;
+  renderTopbar();
+  renderCharInfo();
+  drawPortrait($('portrait'), game.player);
+  drawScene($('scene'), currentLoc().kind);
+  renderActions();
+}
+
+/* ================= ПИКСЕЛЬ-АРТ ================= */
+function px(ctx, x, y, w, h, color){ ctx.fillStyle = color; ctx.fillRect(x, y, w, h); }
+
+function drawPortrait(canvas, p){
+  const ctx = canvas.getContext('2d');
+  const W = 32, H = 32;
+  canvas.width = W; canvas.height = H;
+  ctx.imageSmoothingEnabled = false;
+  const race = RACES.find(r => r.id === p.raceId) || RACES[0];
+  const cls = CLASSES.find(c => c.id === p.classId) || CLASSES[0];
+  const sky = p.flags.vampire ? '#1a0a2a' : p.flags.king ? '#2a1a0a' : '#101820';
+  px(ctx, 0, 0, W, H, sky);
+  px(ctx, 0, 26, W, 6, '#0a0a0a');
+  const skin = race.skin || '#d8b090';
+  const hair = hpick(p.name, race.hair || ['#2a1a0a']);
+  let body;
+  if (p.flags.king) body = '#c9a227';
+  else if (p.flags.vampire) body = '#2a1030';
+  else if (cls.id === 'warrior') body = '#8a3a2a';
+  else if (cls.id === 'mage') body = '#3a2a8a';
+  else if (cls.id === 'rogue') body = '#2a2a2a';
+  else if (cls.id === 'priest') body = '#d8d0c0';
+  else if (cls.id === 'bard') body = '#6a2a6a';
+  else if (cls.id === 'ranger') body = '#3a5a2a';
+  else if (cls.id === 'merchant') body = '#6a5a2a';
+  else if (cls.id === 'necromancer') body = '#2a2a3a';
+  else body = '#3a4a5a';
+  px(ctx, 9, 4, 14, 4, hair);
+  px(ctx, 10, 6, 12, 10, skin);
+  px(ctx, 8, 8, 2, 6, hair);
+  px(ctx, 22, 8, 2, 6, hair);
+  if (race.id === 'elf'){ px(ctx, 7, 10, 1, 3, skin); px(ctx, 24, 10, 1, 3, skin); }
+  if (race.id === 'orc'){ px(ctx, 13, 13, 1, 2, '#fff'); px(ctx, 18, 13, 1, 2, '#fff'); }
+  if (race.id === 'demon'){ px(ctx, 9, 2, 2, 3, '#4a1a1a'); px(ctx, 21, 2, 2, 3, '#4a1a1a'); }
+  if (race.id === 'beast'){ px(ctx, 8, 3, 3, 4, hair); px(ctx, 21, 3, 3, 4, hair); }
+  px(ctx, 12, 10, 2, 2, '#111');
+  px(ctx, 18, 10, 2, 2, '#111');
+  px(ctx, 14, 14, 4, 1, '#a05050');
+  px(ctx, 14, 16, 4, 2, skin);
+  px(ctx, 8, 18, 16, 8, body);
+  px(ctx, 6, 18, 2, 8, body);
+  px(ctx, 24, 18, 2, 8, body);
+  px(ctx, 8, 22, 16, 1, '#111');
+  if (p.flags.king){ px(ctx, 9, 2, 14, 2, '#c9a227'); px(ctx, 10, 1, 2, 1, '#c9a227'); px(ctx, 15, 1, 2, 1, '#c9a227'); px(ctx, 20, 1, 2, 1, '#c9a227'); }
+  else if (p.flags.vampire){ px(ctx, 12, 10, 2, 2, '#c00'); px(ctx, 18, 10, 2, 2, '#c00'); px(ctx, 13, 15, 1, 1, '#fff'); px(ctx, 18, 15, 1, 1, '#fff'); }
+  else if (p.skills.magic >= 40){ px(ctx, 11, 0, 10, 3, '#2a4a8a'); px(ctx, 10, 3, 12, 2, '#2a4a8a'); }
+  else if (p.flags.courtesan >= 5){ px(ctx, 14, 14, 4, 2, '#c00'); px(ctx, 22, 11, 1, 1, '#c9a227'); }
+  else if (p.rank >= 5){ px(ctx, 10, 4, 12, 4, '#888'); px(ctx, 15, 2, 2, 2, '#c00'); }
+  if (p.skills.sword >= 20){ px(ctx, 26, 12, 1, 14, '#d8d8d8'); px(ctx, 25, 24, 3, 1, '#6a4a1a'); }
+  else if (p.skills.magic >= 20){ px(ctx, 26, 8, 1, 18, '#6a4a1a'); px(ctx, 25, 6, 3, 3, '#8ad8ff'); }
+  else if (p.flags.drunk >= 10){ px(ctx, 26, 20, 2, 6, '#3a6a3a'); px(ctx, 26, 18, 2, 2, '#8a5a2a'); }
+}
+function drawScene(canvas, kind){
+  const ctx = canvas.getContext('2d');
+  const W = 32, H = 32;
+  canvas.width = W; canvas.height = H;
+  ctx.imageSmoothingEnabled = false;
+  let sky = '#102030';
+  if (kind === 'ruins') sky = '#1a0a2a';
+  else if (kind === 'forest') sky = '#0a1a0a';
+  else if (kind === 'temple') sky = '#1a2a3a';
+  else if (kind === 'desert') sky = '#3a1a0a';
+  else if (kind === 'swamp') sky = '#1a1a0a';
+  else if (kind === 'wastes') sky = '#1a2030';
+  else if (kind === 'mountains') sky = '#0a1a2a';
+  px(ctx, 0, 0, W, 20, sky);
+  px(ctx, 0, 20, W, 12, '#2a1a0a');
+  if (kind === 'capital'){ px(ctx, 6, 10, 6, 10, '#6a6a6a'); px(ctx, 16, 8, 8, 12, '#888'); px(ctx, 20, 4, 4, 4, '#888'); px(ctx, 13, 16, 4, 4, '#1a1a1a'); px(ctx, 8, 6, 2, 4, '#6a6a6a'); px(ctx, 14, 2, 2, 4, '#c9a227'); }
+  else if (kind === 'port'){ px(ctx, 0, 20, 32, 4, '#1a4a8a'); px(ctx, 8, 12, 16, 4, '#5a3a1a'); px(ctx, 14, 6, 2, 6, '#5a3a1a'); px(ctx, 16, 6, 8, 6, '#d8d0b0'); }
+  else if (kind === 'mine'){ px(ctx, 4, 8, 24, 12, '#5a5a5a'); px(ctx, 8, 14, 6, 6, '#111'); px(ctx, 18, 18, 4, 2, '#a06b3a'); }
+  else if (kind === 'forest'){ for (let i = 0; i < 4; i++){ const x = 2 + i * 7; px(ctx, x + 2, 14, 2, 6, '#3a2a1a'); px(ctx, x, 8, 6, 6, '#2a6a2a'); } }
+  else if (kind === 'temple'){ px(ctx, 6, 10, 20, 10, '#d8d0b0'); px(ctx, 14, 4, 4, 6, '#d8d0b0'); px(ctx, 15, 0, 2, 4, '#c9a227'); px(ctx, 14, 16, 4, 4, '#5a4a2a'); }
+  else if (kind === 'ruins'){ px(ctx, 4, 14, 4, 6, '#4a4a4a'); px(ctx, 12, 10, 4, 10, '#4a4a4a'); px(ctx, 22, 12, 4, 8, '#4a4a4a'); px(ctx, 26, 4, 2, 2, '#c9c9c9'); }
+  else if (kind === 'town'){ px(ctx, 4, 14, 8, 8, '#8a6a4a'); px(ctx, 14, 12, 10, 10, '#9a7a5a'); px(ctx, 18, 8, 2, 4, '#6a5a4a'); }
+  else if (kind === 'mountains'){ px(ctx, 0, 20, 32, 4, '#5a5a7a'); px(ctx, 4, 8, 10, 12, '#8a8a9a'); px(ctx, 18, 6, 12, 14, '#7a7a8a'); px(ctx, 22, 2, 4, 4, '#d8d8e8'); }
+  else if (kind === 'swamp'){ px(ctx, 0, 18, 32, 6, '#2a3a1a'); px(ctx, 4, 12, 6, 6, '#4a5a2a'); px(ctx, 14, 14, 8, 4, '#3a4a1a'); px(ctx, 24, 10, 4, 8, '#5a5a2a'); }
+  else if (kind === 'wastes'){ px(ctx, 0, 20, 32, 4, '#a0a0b0'); px(ctx, 8, 14, 6, 6, '#8a9aa8'); px(ctx, 20, 16, 8, 4, '#8a9aa8'); px(ctx, 14, 6, 2, 4, '#d8d8e8'); }
+  else if (kind === 'desert'){ px(ctx, 0, 18, 32, 6, '#c9a878'); px(ctx, 4, 12, 8, 6, '#b89060'); px(ctx, 16, 10, 10, 8, '#d8b888'); px(ctx, 22, 6, 2, 4, '#6a5a4a'); }
+}
+function drawEnemyPortrait(enemy){
+  const canvas = $('enemy-portrait');
+  const ctx = canvas.getContext('2d');
+  const W = 32, H = 32;
+  canvas.width = W; canvas.height = H;
+  ctx.imageSmoothingEnabled = false;
+  px(ctx, 0, 0, W, H, '#1a0808');
+  const k = enemy.kind;
+  if (k === 'beast'){ px(ctx, 6, 10, 20, 14, '#6a5a3a'); px(ctx, 8, 8, 4, 4, '#6a5a3a'); px(ctx, 20, 8, 4, 4, '#6a5a3a'); px(ctx, 12, 14, 2, 2, '#c00'); px(ctx, 18, 14, 2, 2, '#c00'); px(ctx, 14, 18, 4, 2, '#3a2a1a'); }
+  else if (k === 'undead'){ px(ctx, 10, 8, 12, 14, '#d8d0c0'); px(ctx, 12, 12, 2, 2, '#111'); px(ctx, 18, 12, 2, 2, '#111'); px(ctx, 14, 18, 4, 1, '#111'); px(ctx, 12, 22, 8, 6, '#3a3a2a'); }
+  else if (k === 'vampire'){ px(ctx, 10, 8, 12, 12, '#e8d8d0'); px(ctx, 8, 4, 16, 4, '#1a0a1a'); px(ctx, 12, 12, 2, 2, '#c00'); px(ctx, 18, 12, 2, 2, '#c00'); px(ctx, 13, 16, 1, 2, '#fff'); px(ctx, 18, 16, 1, 2, '#fff'); px(ctx, 8, 20, 16, 8, '#4a1a4a'); }
+  else if (k === 'dragon'){ px(ctx, 6, 10, 20, 14, '#8a2a2a'); px(ctx, 4, 6, 6, 6, '#8a2a2a'); px(ctx, 22, 6, 6, 6, '#8a2a2a'); px(ctx, 10, 14, 3, 3, '#f0d040'); px(ctx, 19, 14, 3, 3, '#f0d040'); px(ctx, 12, 20, 8, 2, '#c9a227'); }
+  else if (k === 'monster'){ px(ctx, 6, 8, 20, 18, '#7a6a4a'); px(ctx, 10, 12, 4, 4, '#c00'); px(ctx, 18, 12, 4, 4, '#c00'); px(ctx, 12, 20, 8, 2, '#1a1a1a'); }
+  else { px(ctx, 10, 8, 12, 12, '#d8b090'); px(ctx, 8, 6, 16, 4, '#3a2a1a'); px(ctx, 12, 14, 2, 2, '#111'); px(ctx, 18, 14, 2, 2, '#111'); px(ctx, 8, 20, 16, 8, '#5a3a2a'); px(ctx, 4, 20, 4, 6, '#5a3a2a'); px(ctx, 24, 20, 4, 6, '#5a3a2a'); }
+}
+
+/* ================= СОХРАНЕНИЕ ================= */
+function saveGame(){
+  if (!game) return;
+  try { localStorage.setItem('ami_open_save_v2', JSON.stringify(game)); } catch (e) {}
+}
+function loadSave(){
+  try {
+    const s = localStorage.getItem('ami_open_save_v2');
+    if (!s) return false;
+    const g = JSON.parse(s);
+    if (!g || !g.player || !g.world) return false;
+    game = g;
+    if (!game.log) game.log = [];
+    if (!game.history) game.history = [];
+    if (!game.player.bounty) game.player.bounty = {};
+    if (!game.player.flags) game.player.flags = { vampire:false, king:false, courtesan:0, drunk:0, battles:0, kills:0, crimes:0 };
+    if (game.world.locations) game.world.locations.forEach(l => { l.connections = l.connections || (l.links || []).slice(); });
+    rebuildLogDOM();
+    showScreen('game');
+    renderAll();
+    return true;
+  } catch (e) { return false; }
+}
+function updateContinueBtn(){
+  try {
+    const has = !!localStorage.getItem('ami_open_save_v2');
+    $('btn-continue').classList.toggle('hidden', !has);
+  } catch (e) { $('btn-continue').classList.add('hidden'); }
+}
+
+/* ================= СОЗДАНИЕ ================= */
+function buildCreateUI(){
+  const gc = $('gender-chips');
+  gc.innerHTML = '';
+  [['m','Мужчина'], ['f','Женщина']].forEach(([id, label]) => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (id === selGender ? ' selected' : '');
+    b.textContent = label;
+    b.onclick = () => { selGender = id; buildCreateUI(); };
+    gc.appendChild(b);
+  });
+  const makeCards = (container, list, getSel, setSel) => {
+    container.innerHTML = '';
+    list.forEach(item => {
+      const c = document.createElement('div');
+      c.className = 'card' + (item.id === getSel() ? ' selected' : '');
+      c.innerHTML = `<div class="card-title">${esc(item.name)}</div><div class="card-desc">${esc(item.desc)}</div>`;
+      c.onclick = () => { setSel(item.id); buildCreateUI(); };
+      container.appendChild(c);
+    });
+  };
+  makeCards($('race-cards'), RACES, () => selRace, id => selRace = id);
+  makeCards($('class-cards'), CLASSES, () => selClass, id => selClass = id);
+  makeCards($('origin-cards'), ORIGINS, () => selOrigin, id => selOrigin = id);
+  makeCards($('dream-cards'), DREAMS, () => selDream, id => selDream = id);
+  updateCreatePreview();
+}
+function updateCreatePreview(){
+  const r = RACES.find(x => x.id === selRace);
+  const c = CLASSES.find(x => x.id === selClass);
+  const o = ORIGINS.find(x => x.id === selOrigin);
+  const d = DREAMS.find(x => x.id === selDream);
+  if (!r || !c || !o || !d) return;
+  const stats = { str:4, agi:4, int:4, cha:4, wil:4, lck:4 };
+  const add = obj => Object.keys(obj || {}).forEach(k => { if (stats[k] != null) stats[k] = Math.max(1, stats[k] + obj[k]); });
+  add(r.stats); add(c.stats); add(o.stats); add(d.stats);
+  const hpMax = Math.round((20 + stats.str * 2 + stats.wil * 2) * (c.hpMult || 1));
+  const mpMax = Math.round((10 + stats.int * 3) * (c.mpMult || 1));
+  $('create-preview').innerHTML =
+    `${esc(r.name)} · ${esc(c.name)}<br>` +
+    `${esc(o.name)} · Мечта: ${esc(d.name)}<br>` +
+    `Сил <b>${stats.str}</b> · Лов <b>${stats.agi}</b> · Инт <b>${stats.int}</b> · Хар <b>${stats.cha}</b> · Воля <b>${stats.wil}</b> · Уд <b>${stats.lck}</b><br>` +
+    `HP <b>${hpMax}</b> · MP <b>${mpMax}</b> · Золото <b>${(o.gold||0)+(d.gold||0)}</b>`;
+}
+
+/* ================= СТАРТ / СМЕРТЬ ================= */
+function startNewGame(opts){
+  const player = makePlayer(opts);
+  const world = initWorld();
+  game = {
+    turn: 0, day: 1, month: 1, year: 1000,
+    player, world, log: [], history: [],
+    weather: { type:'clear', daysLeft:3 }
+  };
+  logEl.innerHTML = '';
+  hideDeath();
+  addLog(`${player.name} отправляется в путь. Год 1000.`, 'event');
+  const oName = ORIGINS.find(o => o.id === opts.originId).name;
+  const dName = DREAMS.find(d => d.id === opts.dreamId).name;
+  const rName = RACES.find(r => r.id === opts.raceId).name;
+  const cName = CLASSES.find(c => c.id === opts.classId).name;
+  addLog(`Ты — ${rName}, ${cName}, ${oName}. Мечта: ${dName}.`, 'info');
+  addWorldEvent(`Летопись начинается. ${player.name} выходит на дорогу.`);
+  saveGame();
+  showScreen('game');
+  renderAll();
+  doAction(() => {
+    const loc = currentLoc();
+    addLog(`${loc.desc}`, 'info');
+    const fac = game.world.factions.find(f => f.id === loc.faction);
+    if (fac) {
+      const culture = CULTURE[fac.id];
+      if (culture) addLog(`Местные приветствуют: «${culture.greet}»`, 'npc');
+    }
+  });
+}
+function showDeath(reason){
+  $('death-reason').textContent = reason ? ('Причина: ' + reason) : '';
+  $('death').classList.add('show');
+}
+function hideDeath(){ $('death').classList.remove('show'); }
+
+/* ================= ИНИЦИАЛИЗАЦИЯ ================= */
+function init(){
+  $('btn-new').onclick = () => { buildCreateUI(); showScreen('create'); };
+  $('btn-continue').onclick = () => { if (!loadSave()) {} };
+  $('btn-guide').onclick = () => openGuide('menu');
+  $('btn-back-create').onclick = () => showScreen('menu');
+  $('btn-start').onclick = () => {
+    const name = ($('inp-name').value || 'Странник').trim().slice(0, 20) || 'Странник';
+    startNewGame({ name, gender: selGender, raceId: selRace, classId: selClass, originId: selOrigin, dreamId: selDream });
+  };
+  $('inp-name').addEventListener('input', updateCreatePreview);
+  $('btn-back-guide').onclick = closeGuide;
+  $('modal-close').onclick = closeModal;
+  $('modal').addEventListener('click', e => { if (e.target === $('modal')) closeModal(); });
+  $('death-restart').onclick = () => {
+    hideDeath();
+    try { localStorage.removeItem('ami_open_save_v2'); } catch (e) {}
+    updateContinueBtn();
+    showScreen('menu');
+  };
+  // Свободные действия
+  $('free-go').onclick = () => {
+    const txt = $('free-input').value.trim();
+    if (!txt) return;
+    $('free-input').value = '';
+    executeFreeAction(txt);
+  };
+  $('free-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter'){ e.preventDefault(); $('free-go').click(); }
+  });
+  updateContinueBtn();
+}
+init();
+
+})();
+</script>
+</body>
+</html>
