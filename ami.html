@@ -3,61 +3,374 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Ами — Песочница</title>
+<title>Ами</title>
 <style>
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0a0a0a;color:#eee;
-    font:12px/1.2 system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
-  #app{position:fixed;inset:0;display:flex;flex-direction:column}
-  #bar{display:flex;flex-wrap:wrap;gap:3px;padding:4px;background:#121212}
-  #bar button{flex:1 0 auto;min-width:44px;padding:6px 4px;background:#1e1e1e;border:1px solid #333;
-    color:#ddd;border-radius:5px;font:11px system-ui,sans-serif;cursor:pointer}
-  #bar button.active{background:#c9a227;color:#000;border-color:#c9a227}
-  #view{flex:1;position:relative;min-height:0;background:#000;overflow:hidden}
-  #cvs{position:absolute;image-rendering:pixelated;image-rendering:crisp-edges}
-  #hud{position:absolute;right:6px;top:6px;background:rgba(0,0,0,.55);padding:3px 8px;
-    border-radius:4px;font-size:11px;pointer-events:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0a0a0a;color:#eee;
+  font:13px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  -webkit-user-select:none;user-select:none;touch-action:none}
+#root{position:fixed;inset:0;overflow:hidden}
+
+.screen{position:absolute;inset:0;display:none;flex-direction:column;background:#0c0f16;z-index:1}
+.screen.active{display:flex}
+
+/* ===== Главное меню ===== */
+#screen-menu{align-items:center;justify-content:center;padding:20px}
+#screen-menu .logo{font-size:54px;font-weight:800;letter-spacing:.14em;color:#c9a227;
+  text-shadow:0 0 30px rgba(201,162,39,.35);margin-bottom:4px}
+#screen-menu .sub{color:#888;font-size:13px;letter-spacing:.25em;text-transform:uppercase;margin-bottom:38px}
+.menu-btn{width:min(320px,86vw);padding:14px;margin-bottom:10px;background:#1a1d25;border:1px solid #333;
+  color:#eee;border-radius:10px;font:15px system-ui,sans-serif;cursor:pointer;transition:.15s}
+.menu-btn:active{background:#252a35}
+.menu-btn.primary{background:#c9a227;color:#000;border-color:#c9a227;font-weight:700}
+.menu-btn.primary:active{background:#b8921f}
+.menu-btn.hidden{display:none}
+
+/* ===== Создание персонажа ===== */
+#screen-create{overflow:hidden}
+.create-header{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #222;
+  background:#11141a;flex:0 0 auto}
+.create-header h2{margin:0;font-size:16px;font-weight:600}
+.back-btn{padding:7px 14px;background:#1e1e1e;border:1px solid #333;color:#ddd;border-radius:6px;
+  font-size:13px;cursor:pointer}
+.create-body{flex:1;overflow-y:auto;padding:14px;-webkit-overflow-scrolling:touch}
+.section-label{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#888;margin:16px 0 8px}
+.section-label:first-child{margin-top:0}
+#input-name{width:100%;padding:12px;background:#1a1d25;border:1px solid #333;color:#eee;border-radius:8px;
+  font:15px system-ui,sans-serif;outline:none}
+#input-name:focus{border-color:#c9a227}
+
+.cards-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:600px){.cards-grid{grid-template-columns:repeat(3,1fr)}}
+.card{padding:10px;background:#1a1d25;border:1px solid #333;border-radius:8px;cursor:pointer;transition:.15s}
+.card:active{background:#252a35}
+.card.selected{background:#2a2410;border-color:#c9a227}
+.card-title{font-weight:600;font-size:13px;color:#fff;margin-bottom:3px}
+.card-desc{font-size:11px;color:#888;line-height:1.3}
+.card.selected .card-desc{color:#c9a227}
+
+.preview{background:#1a1d25;border:1px solid #333;border-radius:8px;padding:12px;font-size:12px;line-height:1.7}
+.preview b{color:#c9a227}
+.preview .row{display:flex;justify-content:space-between;border-bottom:1px dashed #2a2a2a;padding:2px 0}
+.preview .row:last-child{border-bottom:0}
+
+.create-footer{padding:10px 14px;border-top:1px solid #222;background:#11141a;flex:0 0 auto;display:flex;
+  justify-content:center}
+.create-footer .menu-btn{margin-bottom:0;width:min(320px,86vw)}
+
+/* ===== Инструкция ===== */
+#screen-guide .create-body h3{margin:14px 0 6px;font-size:14px;color:#c9a227}
+#screen-guide .create-body p,#screen-guide .create-body li{font-size:12.5px;color:#ccc;margin:4px 0}
+#screen-guide .create-body ul{padding-left:20px;margin:6px 0}
+#screen-guide .create-body code{background:#1a1d25;padding:1px 5px;border-radius:3px;color:#c9a227;
+  font-family:ui-monospace,monospace;font-size:11.5px}
+
+/* ===== Игра ===== */
+#screen-game{flex-direction:column}
+#hud{display:flex;align-items:center;gap:10px;padding:6px 10px;background:#11141a;
+  border-bottom:1px solid #222;flex:0 0 auto;font-size:11px}
+#hud-name{font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+#hud-class{color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
+.hud-bars{display:flex;flex-direction:column;gap:3px;flex:1;min-width:80px}
+.bar{position:relative;height:14px;background:#0a0a0a;border:1px solid #333;border-radius:3px;overflow:hidden}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;transition:width .15s}
+.bar.hp .fill{background:linear-gradient(90deg,#c04040,#e06060)}
+.bar.mp .fill{background:linear-gradient(90deg,#4060c0,#6080e0)}
+.bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:10px;text-shadow:0 1px 2px #000;font-weight:600}
+#hud-level{color:#c9a227;font-weight:700;white-space:nowrap;font-size:11px}
+
+#elements{display:flex;gap:3px;padding:4px 6px;background:#121212;overflow-x:auto;
+  scrollbar-width:none;flex:0 0 auto}
+#elements::-webkit-scrollbar{display:none}
+.el-btn{flex:0 0 auto;white-space:nowrap;padding:5px 9px;background:#1e1e1e;border:1px solid #333;
+  color:#ddd;border-radius:5px;font:11px system-ui,sans-serif;cursor:pointer}
+.el-btn.active{background:#c9a227;color:#000;border-color:#c9a227;font-weight:700}
+.el-btn.cheap{border-color:#2a5a2a}
+.el-btn.medium{border-color:#5a5a2a}
+.el-btn.expensive{border-color:#5a2a2a}
+
+#view{flex:1;position:relative;min-height:0;background:#0d1118;overflow:hidden}
+#cvs{position:absolute;left:0;top:0;width:100%;height:100%;display:block;
+  image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none}
+
+#controls{display:flex;gap:6px;padding:6px 8px;background:#11141a;border-top:1px solid #222;flex:0 0 auto}
+.ctrl-group{display:flex;gap:4px}
+.ctrl-btn{flex:1;min-width:46px;padding:10px 6px;background:#1e2530;border:1px solid #333;color:#ddd;
+  border-radius:8px;font:13px system-ui,sans-serif;cursor:pointer;font-weight:600}
+.ctrl-btn:active,.ctrl-btn.pressed{background:#c9a227;color:#000;border-color:#c9a227}
+.ctrl-btn.ability{background:#2a1e30;border-color:#5a2a5a;flex:2}
+.ctrl-btn.ability.ready{background:#3a2a50;border-color:#a060a0;color:#fff}
+.ctrl-btn.ability.cooldown{opacity:.55}
+.ctrl-btn.pause{flex:0 0 auto;min-width:56px}
+
+/* ===== Модальное окно паузы ===== */
+.modal{position:absolute;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;
+  justify-content:center;z-index:100;padding:20px}
+.modal.show{display:flex}
+.modal-content{background:#1a1d25;border:1px solid #333;border-radius:12px;padding:20px;
+  width:min(340px,90vw);display:flex;flex-direction:column;gap:8px}
+.modal-content h3{margin:0 0 8px;font-size:17px;text-align:center;color:#c9a227}
+.modal-content button{padding:12px;background:#252a35;border:1px solid #333;color:#eee;border-radius:8px;
+  font:14px system-ui,sans-serif;cursor:pointer}
+.modal-content button:active{background:#c9a227;color:#000}
+
+/* ===== Тост ===== */
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);
+  background:rgba(20,20,20,.95);border:1px solid #c9a227;color:#fff;padding:8px 16px;border-radius:8px;
+  font-size:12.5px;opacity:0;pointer-events:none;transition:.25s;z-index:200;white-space:nowrap;
+  max-width:90vw;overflow:hidden;text-overflow:ellipsis}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
-<div id="app">
-  <div id="bar"></div>
-  <div id="view">
-    <canvas id="cvs"></canvas>
-    <div id="hud">FPS: --</div>
+<div id="root">
+
+  <!-- МЕНЮ -->
+  <div id="screen-menu" class="screen active">
+    <div class="logo">АМИ</div>
+    <div class="sub">Песочница стихий</div>
+    <button class="menu-btn primary" id="btn-new">Новая игра</button>
+    <button class="menu-btn hidden" id="btn-continue">Продолжить</button>
+    <button class="menu-btn" id="btn-guide">Инструкция</button>
   </div>
+
+  <!-- СОЗДАНИЕ ПЕРСОНАЖА -->
+  <div id="screen-create" class="screen">
+    <div class="create-header">
+      <button class="back-btn" id="btn-back-menu">← Назад</button>
+      <h2>Создание персонажа</h2>
+    </div>
+    <div class="create-body">
+      <div class="section-label">Имя</div>
+      <input type="text" id="input-name" maxlength="20" value="Странник" placeholder="Введи имя">
+
+      <div class="section-label">Раса</div>
+      <div id="races-grid" class="cards-grid"></div>
+
+      <div class="section-label">Класс</div>
+      <div id="classes-grid" class="cards-grid"></div>
+
+      <div class="section-label">Характеристики</div>
+      <div id="preview" class="preview"></div>
+    </div>
+    <div class="create-footer">
+      <button class="menu-btn primary" id="btn-create">Начать игру</button>
+    </div>
+  </div>
+
+  <!-- ИНСТРУКЦИЯ -->
+  <div id="screen-guide" class="screen">
+    <div class="create-header">
+      <button class="back-btn" id="btn-back-guide">← Назад</button>
+      <h2>Инструкция</h2>
+    </div>
+    <div class="create-body">
+      <h3>Управление</h3>
+      <ul>
+        <li><b>◀ ▶</b> — идти влево / вправо</li>
+        <li><b>▲</b> — прыжок (если стоишь на твёрдом)</li>
+        <li><b>Касание экрана</b> — рисовать выбранным элементом</li>
+        <li><b>Кнопка «Способность»</b> — классовое умение (кулдаун 2 сек)</li>
+        <li><b>Пауза</b> — меню (респаун, инструкция, выход)</li>
+      </ul>
+
+      <h3>Персонаж</h3>
+      <ul>
+        <li>У тебя есть <b>HP</b> (здоровье) и <b>MP</b> (мана).</li>
+        <li>Мана тратится на рисование и восстанавливается ~15/сек.</li>
+        <li>Огонь, лава и кислота наносят урон, если стоишь в них.</li>
+        <li>Если HP = 0 — персонаж возродится в центре мира.</li>
+        <li>Опыт даётся за рисование. С уровнем растут HP и MP.</li>
+      </ul>
+
+      <h3>Элементы и реакции</h3>
+      <ul>
+        <li><b>Песок</b> — падает, тонет в воде, из лавы получается стекло</li>
+        <li><b>Вода</b> — тушит огонь (→ пар), лава + вода → камень</li>
+        <li><b>Огонь</b> — сжигает дерево, нефть, траву, порох</li>
+        <li><b>Лава</b> — плавит песок в стекло, поджигает всё горючее</li>
+        <li><b>Кислота</b> — растворяет песок, камень, дерево, лёд, траву, стекло</li>
+        <li><b>Нефть</b> — плавает на воде, вспыхивает от огня</li>
+        <li><b>Трава</b> — пьёт воду и растёт вверх</li>
+        <li><b>Порох</b> — взрывается от огня или лавы</li>
+        <li><b>Пар</b> — поднимается вверх, через время конденсируется в воду</li>
+      </ul>
+
+      <h3>Способности классов</h3>
+      <ul>
+        <li><b>Воин</b> — Удар: разрушает всё вокруг персонажа (бесплатно)</li>
+        <li><b>Маг</b> — Волна: создаёт воду перед собой (15 маны)</li>
+        <li><b>Алхимик</b> — Трансмутация: превращает песок рядом в стекло (30 маны)</li>
+        <li><b>Друид</b> — Рост: мгновенно выращивает траву вокруг (20 маны)</li>
+        <li><b>Инженер</b> — Башня: возводит каменный столб (25 маны)</li>
+        <li><b>Некромант</b> — Тлен: распыляет кислоту вокруг (25 маны)</li>
+      </ul>
+
+      <h3>Расы</h3>
+      <ul>
+        <li><b>Человек</b> — универсал, все элементы −10%</li>
+        <li><b>Эльф</b> — вода и трава −40%, мана +20%</li>
+        <li><b>Гном</b> — камень и стена −40%, HP +30%</li>
+        <li><b>Орк</b> — огонь и лава −40%, мана −20%</li>
+        <li><b>Демон</b> — огонь и лава −40%, огонь не ранит</li>
+        <li><b>Ангел</b> — лёд и пар −40%, мана +40%</li>
+        <li><b>Элементаль</b> — все элементы −20%, мана +10%</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ИГРА -->
+  <div id="screen-game" class="screen">
+    <div id="hud">
+      <div id="hud-name">Странник</div>
+      <div id="hud-class"></div>
+      <div class="hud-bars">
+        <div class="bar hp"><div class="fill" id="hud-hp-fill"></div><span id="hud-hp-text">100/100</span></div>
+        <div class="bar mp"><div class="fill" id="hud-mp-fill"></div><span id="hud-mp-text">100/100</span></div>
+      </div>
+      <div id="hud-level">Lv.1</div>
+    </div>
+
+    <div id="elements"></div>
+
+    <div id="view">
+      <canvas id="cvs"></canvas>
+    </div>
+
+    <div id="controls">
+      <div class="ctrl-group" style="flex:1.6">
+        <button class="ctrl-btn" id="btn-left">◀</button>
+        <button class="ctrl-btn" id="btn-right">▶</button>
+        <button class="ctrl-btn" id="btn-jump">▲</button>
+      </div>
+      <div class="ctrl-group" style="flex:1.4">
+        <button class="ctrl-btn ability ready" id="btn-ability">Способность</button>
+        <button class="ctrl-btn pause" id="btn-pause">⏸</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛКА ПАУЗЫ -->
+  <div class="modal" id="pause-modal">
+    <div class="modal-content">
+      <h3>Пауза</h3>
+      <button id="btn-resume">Продолжить</button>
+      <button id="btn-respawn">Возродить персонажа</button>
+      <button id="btn-instr-pause">Инструкция</button>
+      <button id="btn-exit-menu">Выйти в меню</button>
+    </div>
+  </div>
+
+  <div id="toast"></div>
 </div>
+
 <script>
 (() => {
 'use strict';
 
-const W = 180, H = 140;
-const grid = new Uint8Array(W * H);
-const life = new Uint8Array(W * H);
-
+/* ================= КОНСТАНТЫ ================= */
 const EMPTY=0, SAND=1, WATER=2, STONE=3, WOOD=4, FIRE=5,
-      LAVA=6, ACID=7, STEAM=8, ICE=9, WALL=10;
+      LAVA=6, ACID=7, STEAM=8, ICE=9, WALL=10,
+      OIL=11, PLANT=12, TNT=13, GLASS=14;
 
 const COLORS = [
-  [16,16,16],[194,178,128],[48,96,192],[128,128,128],
-  [112,64,16],[255,96,32],[255,48,0],[128,255,32],
-  [224,224,255],[160,224,255],[64,64,64]
+  [14,18,28],[194,178,128],[48,96,192],[128,128,128],[112,64,16],
+  [255,96,32],[255,48,0],[128,255,32],[224,224,255],[160,224,255],
+  [64,64,64],[58,42,20],[34,140,48],[180,40,40],[180,220,235]
 ];
-const NAMES = ['Ластик','Песок','Вода','Камень','Дерево',
-               'Огонь','Лава','Кислота','Пар','Лёд','Стена'];
+const NAMES = ['Ластик','Песок','Вода','Камень','Дерево','Огонь','Лава',
+               'Кислота','Пар','Лёд','Стена','Нефть','Трава','Порох','Стекло'];
+const BASE_COST = {
+  [EMPTY]:0, [SAND]:1, [WATER]:2, [STONE]:3, [WOOD]:3, [FIRE]:2,
+  [LAVA]:8, [ACID]:6, [STEAM]:2, [ICE]:5, [WALL]:4, [OIL]:3,
+  [PLANT]:2, [TNT]:6, [GLASS]:5
+};
+const SOLID = new Set([SAND, STONE, WOOD, WALL, ICE, GLASS, PLANT, TNT]);
 
-const view = document.getElementById('view');
-const cvs = document.getElementById('cvs');
-const ctx = cvs.getContext('2d');
+const RACES = [
+  { id:'human', name:'Человек', desc:'Универсал. Все стихии −10%.',
+    color:'#d4a574', head:'#e8bc8a', hpMult:1, mpMult:1, costMult:0.9, affinity:[] },
+  { id:'elf', name:'Эльф', desc:'Вода и трава −40%. Мана +20%.',
+    color:'#7ba86b', head:'#a8d98e', hpMult:0.9, mpMult:1.2, costMult:1, affinity:['water','plant'] },
+  { id:'dwarf', name:'Гном', desc:'Камень и стена −40%. HP +30%.',
+    color:'#a06b3a', head:'#c9884a', hpMult:1.3, mpMult:0.9, costMult:1, affinity:['stone','wall'] },
+  { id:'orc', name:'Орк', desc:'Огонь и лава −40%. Мана −20%.',
+    color:'#5a8a2c', head:'#7a9c3c', hpMult:1.2, mpMult:0.8, costMult:1, affinity:['fire','lava'] },
+  { id:'demon', name:'Демон', desc:'Огонь и лава −40%. Огонь не ранит.',
+    color:'#a02a2a', head:'#c04040', hpMult:1.1, mpMult:1, costMult:1, affinity:['fire','lava'], fireImmune:true },
+  { id:'angel', name:'Ангел', desc:'Лёд и пар −40%. Мана +40%.',
+    color:'#8ab8d8', head:'#c0d8f0', hpMult:0.9, mpMult:1.4, costMult:1, affinity:['ice','steam'] },
+  { id:'elemental', name:'Элементаль', desc:'Все стихии −20%. Мана +10%.',
+    color:'#c9a227', head:'#e8c957', hpMult:1, mpMult:1.1, costMult:0.8, affinity:['fire','water','ice','steam','lava','acid'] }
+];
+
+const CLASSES = [
+  { id:'warrior', name:'Воин', desc:'Удар — разрушает блоки вокруг. HP +40%.',
+    hpMult:1.4, mpMult:0.8, costMult:1, affinity:[], ability:'punch', abilityCost:0, abilityCd:2000 },
+  { id:'mage', name:'Маг', desc:'Волна — создаёт воду. Все элементы −15%.',
+    hpMult:0.8, mpMult:1.4, costMult:0.85, affinity:[], ability:'wave', abilityCost:15, abilityCd:1500 },
+  { id:'alchemist', name:'Алхимик', desc:'Трансмутация — песок в стекло рядом.',
+    hpMult:1, mpMult:1, costMult:1, affinity:['glass'], ability:'transmute', abilityCost:30, abilityCd:3000 },
+  { id:'druid', name:'Друид', desc:'Рост — трава вокруг. Вода и трава −30%.',
+    hpMult:0.9, mpMult:1.2, costMult:1, affinity:['water','plant'], ability:'grow', abilityCost:20, abilityCd:2500 },
+  { id:'engineer', name:'Инженер', desc:'Башня — каменный столб. Камень/стена −25%.',
+    hpMult:1.1, mpMult:1, costMult:1, affinity:['stone','wall'], ability:'build', abilityCost:25, abilityCd:2500 },
+  { id:'necromancer', name:'Некромант', desc:'Тлен — кислота вокруг. Кислота −30%.',
+    hpMult:0.9, mpMult:1.3, costMult:1, affinity:['acid'], ability:'decay', abilityCost:25, abilityCd:2500 }
+];
+
+/* ================= СОСТОЯНИЕ ================= */
+let W = 0, H = 0, grid = null, life = null, img = null;
+let frame = 0;
+let paused = false;
+let currentScreen = 'menu';
+let sim = null;
+
+const CHAR_W = 3, CHAR_H = 4;
+const char = {
+  name:'Странник', race:'human', class:'warrior',
+  cx:0, cy:0, onGround:false,
+  hp:100, hpMax:100, mp:100, mpMax:100,
+  level:1, xp:0,
+  alive:true, jumpLeft:0,
+  abilityReadyAt:0
+};
+const input = { left:false, right:false, jump:false };
+
+const SOLID_BLOCK = SOLID;
+
+/* ================= DOM ================= */
+const $ = id => document.getElementById(id);
+const canvas = $('cvs');
+const ctx = canvas.getContext('2d', { alpha:false });
 const off = document.createElement('canvas');
-off.width = W; off.height = H;
 const octx = off.getContext('2d');
-const img = octx.createImageData(W, H);
+const toastEl = $('toast');
+let toastTimer = null;
 
-let drawX=0, drawY=0, drawW=W, drawH=H;
-let running=true, speed=1, brush=5, curMat=SAND;
-let frame=0, lastFps=performance.now(), fpsCount=0, fps=60;
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1600);
+}
 
+/* ================= ЭКРАНЫ ================= */
+function showScreen(id) {
+  currentScreen = id;
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $('screen-' + id).classList.add('active');
+  if (id === 'game') {
+    paused = false;
+    resizeWorld(false);
+    updateHUD();
+    buildElements();
+    updateAbilityBtn();
+  }
+}
+
+/* ================= КООРДИНАТЫ ================= */
 const ix  = (x,y) => y*W + x;
 const inb = (x,y) => x>=0 && y>=0 && x<W && y<H;
 const swp = (a,b) => {
@@ -65,7 +378,22 @@ const swp = (a,b) => {
   const l=life[a]; life[a]=life[b]; life[b]=l;
 };
 
-function step(){
+function isSolidAt(x, y) {
+  if (x < 0 || y < 0 || x >= W || y >= H) return true;
+  return SOLID_BLOCK.has(grid[y*W + x]);
+}
+
+function boxFree(cx, cy) {
+  for (let dy = 0; dy < CHAR_H; dy++) {
+    for (let dx = 0; dx < CHAR_W; dx++) {
+      if (isSolidAt(cx + dx, cy + dy)) return false;
+    }
+  }
+  return true;
+}
+
+/* ================= ФИЗИКА МИРА ================= */
+function step() {
   const alt = (frame & 1) === 0;
   for (let y = H-1; y >= 0; y--) {
     for (let k = 0; k < W; k++) {
@@ -73,10 +401,13 @@ function step(){
       const p = ix(x,y), m = grid[p];
       if      (m === SAND)  sand(x,y,p);
       else if (m === WATER) water(x,y,p);
+      else if (m === OIL)   oil(x,y,p);
       else if (m === ACID)  acid(x,y,p);
       else if (m === LAVA)  lava(x,y,p);
       else if (m === FIRE)  fire(x,y,p);
       else if (m === ICE)   ice(x,y,p);
+      else if (m === PLANT) plant(x,y,p);
+      else if (m === TNT)   tnt(x,y,p);
     }
   }
   for (let y = 0; y < H; y++) {
@@ -91,65 +422,87 @@ function step(){
 
 function sand(x,y,p){
   if (y+1 >= H) return;
-  const b = ix(x,y+1);
-  if (grid[b] === EMPTY || grid[b] === WATER || grid[b] === FIRE || grid[b] === STEAM) { swp(p,b); return; }
+  const b = ix(x,y+1), mb = grid[b];
+  if (mb===EMPTY || mb===WATER || mb===FIRE || mb===STEAM || mb===ACID || mb===OIL) { swp(p,b); return; }
   const dx = Math.random() < 0.5 ? -1 : 1;
   for (const d of [dx, -dx]) {
     if (inb(x+d, y+1)) {
-      const q = ix(x+d, y+1);
-      if (grid[q] === EMPTY || grid[q] === WATER || grid[q] === FIRE) { swp(p,q); return; }
+      const q = ix(x+d, y+1), mq = grid[q];
+      if (mq===EMPTY || mq===WATER || mq===FIRE || mq===OIL) { swp(p,q); return; }
     }
   }
 }
 
 function water(x,y,p){
+  for (const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1]]) {
+    if (!inb(x+dx,y+dy)) continue;
+    const q = ix(x+dx,y+dy);
+    if (grid[q] === LAVA) { grid[q] = STONE; grid[p] = STEAM; life[p]=0; return; }
+    if (grid[q] === FIRE) { grid[q] = EMPTY; grid[p] = STEAM; life[p]=0; return; }
+  }
   if (y+1 < H) {
-    const b = ix(x,y+1);
-    if (grid[b] === EMPTY || grid[b] === STEAM) { swp(p,b); return; }
+    const b = ix(x,y+1), mb = grid[b];
+    if (mb===EMPTY || mb===STEAM || mb===OIL) { swp(p,b); return; }
   }
   const dx = Math.random() < 0.5 ? -1 : 1;
   if (inb(x+dx,y) && grid[ix(x+dx,y)] === EMPTY) { swp(p, ix(x+dx,y)); return; }
   if (inb(x-dx,y) && grid[ix(x-dx,y)] === EMPTY) { swp(p, ix(x-dx,y)); return; }
-  if (inb(x+dx,y+1) && grid[ix(x+dx,y+1)] === EMPTY) { swp(p, ix(x+dx,y+1)); return; }
-  if (inb(x-dx,y+1) && grid[ix(x-dx,y+1)] === EMPTY) { swp(p, ix(x-dx,y+1)); return; }
+  if (inb(x+dx,y+1) && (grid[ix(x+dx,y+1)]===EMPTY || grid[ix(x+dx,y+1)]===OIL)) { swp(p, ix(x+dx,y+1)); return; }
+  if (inb(x-dx,y+1) && (grid[ix(x-dx,y+1)]===EMPTY || grid[ix(x-dx,y+1)]===OIL)) { swp(p, ix(x-dx,y+1)); return; }
+}
+
+function oil(x,y,p){
+  if (y > 0 && grid[ix(x,y-1)] === WATER) { swp(p, ix(x,y-1)); return; }
+  for (const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1]]) {
+    if (!inb(x+dx,y+dy)) continue;
+    const q = ix(x+dx,y+dy);
+    if (grid[q] === FIRE || grid[q] === LAVA) { grid[p] = FIRE; life[p]=0; return; }
+  }
+  if (y+1 < H && (grid[ix(x,y+1)]===EMPTY || grid[ix(x,y+1)]===STEAM)) { swp(p, ix(x,y+1)); return; }
+  const dx = Math.random() < 0.5 ? -1 : 1;
+  if (inb(x+dx,y) && grid[ix(x+dx,y)] === EMPTY) { swp(p, ix(x+dx,y)); return; }
+  if (inb(x-dx,y) && grid[ix(x-dx,y)] === EMPTY) { swp(p, ix(x-dx,y)); return; }
 }
 
 function acid(x,y,p){
   for (const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1]]) {
     if (!inb(x+dx, y+dy)) continue;
-    const q = ix(x+dx, y+dy);
-    const m = grid[q];
-    if ((m===SAND||m===STONE||m===WOOD||m===ICE) && Math.random() < 0.15) {
+    const q = ix(x+dx, y+dy), m = grid[q];
+    if ((m===SAND||m===STONE||m===WOOD||m===ICE||m===PLANT||m===GLASS) && Math.random() < 0.18) {
       grid[q] = EMPTY; grid[p] = EMPTY; return;
     }
+    if (m===WATER && Math.random() < 0.05) { grid[p]=WATER; return; }
   }
   water(x,y,p);
 }
 
 function lava(x,y,p){
-  if (frame & 1) return;
+  if (frame % 2) return;
   for (const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1]]) {
     if (!inb(x+dx, y+dy)) continue;
-    const q = ix(x+dx, y+dy);
-    if (grid[q] === WOOD) { grid[q] = FIRE; life[q] = 0; }
-    if (grid[q] === WATER) { grid[q] = STONE; grid[p] = EMPTY; return; }
+    const q = ix(x+dx, y+dy), m = grid[q];
+    if (m===WOOD || m===OIL || m===PLANT) { grid[q] = FIRE; life[q] = 0; }
+    else if (m===WATER) { grid[q] = STEAM; life[q]=0; grid[p] = STONE; return; }
+    else if (m===SAND && Math.random() < 0.03) { grid[q] = GLASS; }
+    else if (m===TNT) { explode(x+dx, y+dy, 4); return; }
   }
-  if (y+1 < H && grid[ix(x,y+1)] === EMPTY) { swp(p, ix(x,y+1)); return; }
+  if (y+1 < H && (grid[ix(x,y+1)]===EMPTY || grid[ix(x,y+1)]===STEAM)) { swp(p, ix(x,y+1)); return; }
   const dx = Math.random() < 0.5 ? -1 : 1;
   if (inb(x+dx,y) && grid[ix(x+dx,y)] === EMPTY) { swp(p, ix(x+dx,y)); return; }
 }
 
 function fire(x,y,p){
   life[p]++;
-  if (life[p] > 40) { grid[p] = EMPTY; life[p] = 0; return; }
-  for (const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1]]) {
+  if (life[p] > 45) { grid[p] = EMPTY; life[p] = 0; return; }
+  for (const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1],[0,-2]]) {
     if (!inb(x+dx, y+dy)) continue;
-    const q = ix(x+dx, y+dy);
-    if (grid[q] === WOOD && Math.random() < 0.08) { grid[q] = FIRE; life[q] = 0; }
-    if (grid[q] === WATER) { grid[p] = EMPTY; life[p] = 0; return; }
-    if (grid[q] === ICE) { grid[q] = WATER; }
+    const q = ix(x+dx, y+dy), m = grid[q];
+    if ((m===WOOD || m===OIL || m===PLANT) && Math.random() < 0.08) { grid[q] = FIRE; life[q]=0; }
+    else if (m===WATER) { grid[p]=STEAM; life[p]=0; return; }
+    else if (m===ICE) { grid[q] = WATER; }
+    else if (m===TNT) { explode(x+dx, y+dy, 5); return; }
   }
-  if (y > 0 && grid[ix(x,y-1)] === EMPTY && Math.random() < 0.25) swp(p, ix(x,y-1));
+  if (y > 0 && grid[ix(x,y-1)]===EMPTY && Math.random() < 0.3) swp(p, ix(x,y-1));
 }
 
 function ice(x,y,p){
@@ -160,201 +513,935 @@ function ice(x,y,p){
   }
 }
 
+function plant(x,y,p){
+  if (Math.random() < 0.06) {
+    for (const [dx,dy] of [[0,1],[0,-1],[1,0],[-1,0]]) {
+      if (!inb(x+dx,y+dy)) continue;
+      const q = ix(x+dx,y+dy);
+      if (grid[q] === WATER) { grid[q] = PLANT; life[q]=0; return; }
+    }
+  }
+  if (y > 0 && grid[ix(x,y-1)]===EMPTY && Math.random() < 0.012) {
+    grid[ix(x,y-1)] = PLANT; life[ix(x,y-1)] = 0;
+  }
+}
+
+function tnt(x,y,p){
+  for (const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1]]) {
+    if (!inb(x+dx,y+dy)) continue;
+    const q = ix(x+dx,y+dy);
+    if (grid[q] === FIRE || grid[q] === LAVA) { explode(x,y,5); return; }
+  }
+}
+
+function explode(cx, cy, r){
+  for (let dy=-r; dy<=r; dy++){
+    for (let dx=-r; dx<=r; dx++){
+      if (dx*dx+dy*dy > r*r) continue;
+      const x=cx+dx, y=cy+dy;
+      if (!inb(x,y)) continue;
+      const p = ix(x,y);
+      if (grid[p] === WALL) continue;
+      grid[p] = Math.random() < 0.5 ? FIRE : EMPTY;
+      life[p] = 0;
+    }
+  }
+}
+
 function steam(x,y,p){
   life[p]++;
-  if (life[p] > 250) { grid[p] = WATER; life[p] = 0; return; }
+  if (life[p] > 260) { grid[p] = WATER; life[p] = 0; return; }
   if (y > 0 && grid[ix(x,y-1)] === EMPTY) { swp(p, ix(x,y-1)); return; }
   const dx = Math.random() < 0.5 ? -1 : 1;
   if (inb(x+dx,y) && grid[ix(x+dx,y)] === EMPTY) { swp(p, ix(x+dx,y)); return; }
 }
 
-function render(){
+/* ================= ПЕРСОНАЖ ================= */
+const raceById = id => RACES.find(r => r.id === id);
+const classById = id => CLASSES.find(c => c.id === id);
+
+function elementCost(mat) {
+  const r = raceById(char.race);
+  const c = classById(char.class);
+  let cost = BASE_COST[mat] ?? 1;
+  cost *= (r.costMult || 1);
+  cost *= (c.costMult || 1);
+  if (r.affinity && r.affinity.includes(matName(mat))) cost *= 0.6;
+  if (c.affinity && c.affinity.includes(matName(mat))) cost *= 0.6;
+  return cost;
+}
+
+function matName(m) {
+  return {[WATER]:'water',[PLANT]:'plant',[STONE]:'stone',[WALL]:'wall',
+          [FIRE]:'fire',[LAVA]:'lava',[ICE]:'ice',[STEAM]:'steam',
+          [ACID]:'acid',[GLASS]:'glass'}[m] || '';
+}
+
+function createCharacter(name, raceId, classId) {
+  const r = raceById(raceId);
+  const c = classById(classId);
+  char.name = name || 'Странник';
+  char.race = raceId;
+  char.class = classId;
+  char.hpMax = Math.round(100 * r.hpMult * c.hpMult);
+  char.mpMax = Math.round(100 * r.mpMult * c.mpMult);
+  char.hp = char.hpMax;
+  char.mp = char.mpMax;
+  char.level = 1;
+  char.xp = 0;
+  char.alive = true;
+  char.jumpLeft = 0;
+  char.abilityReadyAt = 0;
+}
+
+function spawnCharacter() {
+  const cx = Math.floor(W / 2) - Math.floor(CHAR_W / 2);
+  for (let y = H - CHAR_H - 2; y >= 1; y--) {
+    if (boxFree(cx, y)) {
+      char.cx = cx;
+      char.cy = y;
+      char.onGround = false;
+      return;
+    }
+  }
+  char.cx = cx;
+  char.cy = 1;
+  char.onGround = false;
+}
+
+function respawnCharacter() {
+  char.hp = char.hpMax;
+  char.mp = char.mpMax;
+  char.alive = true;
+  spawnCharacter();
+  showToast('Возрождён!');
+}
+
+function tickCharacter() {
+  if (!char.alive) return;
+
+  // Горизонтальное движение
+  let move = 0;
+  if (input.left) move -= 1;
+  if (input.right) move += 1;
+  if (move !== 0) {
+    const nx = char.cx + move;
+    if (boxFree(nx, char.cy)) {
+      char.cx = nx;
+    } else if (char.onGround && boxFree(nx, char.cy - 1)) {
+      char.cx = nx; char.cy -= 1;
+    }
+  }
+
+  // Прыжок
+  if (input.jump && char.onGround) {
+    char.jumpLeft = 5;
+    char.onGround = false;
+    input.jump = false;
+  }
+  if (char.jumpLeft > 0) {
+    if (boxFree(char.cx, char.cy - 1)) {
+      char.cy -= 1;
+      char.jumpLeft -= 1;
+    } else {
+      char.jumpLeft = 0;
+    }
+  }
+
+  // Гравитация
+  if (char.jumpLeft === 0) {
+    if (boxFree(char.cx, char.cy + 1)) {
+      char.cy += 1;
+      char.onGround = false;
+    } else {
+      char.onGround = true;
+    }
+  }
+
+  // Урон от стихий
+  const r = raceById(char.race);
+  let dmg = 0;
+  for (let dy = 0; dy < CHAR_H; dy++) {
+    for (let dx = 0; dx < CHAR_W; dx++) {
+      const x = char.cx + dx, y = char.cy + dy;
+      if (!inb(x, y)) continue;
+      const m = grid[y*W + x];
+      if (m === LAVA) dmg += 2;
+      else if (m === FIRE && !r.fireImmune) dmg += 0.4;
+      else if (m === ACID) dmg += 1;
+    }
+  }
+  if (dmg > 0) {
+    char.hp -= dmg;
+    if (char.hp <= 0) {
+      char.hp = 0;
+      char.alive = false;
+      showToast('Персонаж погиб!');
+      setTimeout(() => { if (currentScreen === 'game') respawnCharacter(); }, 1500);
+    }
+  }
+
+  // Реген маны
+  if (char.mp < char.mpMax) {
+    char.mp = Math.min(char.mpMax, char.mp + 0.35);
+  }
+}
+
+function gainXP(amount) {
+  char.xp += amount;
+  const needed = char.level * 30;
+  if (char.xp >= needed) {
+    char.xp -= needed;
+    char.level += 1;
+    char.hpMax += 8;
+    char.mpMax += 4;
+    char.hp = Math.min(char.hpMax, char.hp + 8);
+    char.mp = Math.min(char.mpMax, char.mp + 4);
+    showToast('Уровень ' + char.level + '!');
+  }
+}
+
+/* ================= СПОСОБНОСТИ ================= */
+function useAbility() {
+  const c = classById(char.class);
+  const now = performance.now();
+  if (now < char.abilityReadyAt) {
+    showToast('Способность перезаряжается');
+    return;
+  }
+  if (char.mp < c.abilityCost) {
+    showToast('Мало маны (' + Math.floor(char.mp) + '/' + c.abilityCost + ')');
+    return;
+  }
+  char.mp -= c.abilityCost;
+
+  const cx = char.cx, cy = char.cy;
+  const cxCenter = cx + Math.floor(CHAR_W / 2);
+  const cyCenter = cy + Math.floor(CHAR_H / 2);
+
+  if (c.ability === 'punch') {
+    for (let dy = -4; dy <= 4; dy++) {
+      for (let dx = -4; dx <= 4; dx++) {
+        if (dx*dx + dy*dy > 16) continue;
+        const x = cxCenter + dx, y = cyCenter + dy;
+        if (!inb(x,y)) continue;
+        const p = ix(x,y);
+        if (grid[p] !== WALL) { grid[p] = EMPTY; life[p] = 0; }
+      }
+    }
+    showToast('Удар!');
+  } else if (c.ability === 'wave') {
+    const dir = (input.left ? -1 : 1);
+    for (let i = 1; i <= 8; i++) {
+      const x = cxCenter + dir * i;
+      for (let dy = -2; dy <= 2; dy++) {
+        const y = cyCenter + dy;
+        if (inb(x,y) && grid[ix(x,y)] === EMPTY) grid[ix(x,y)] = WATER;
+      }
+    }
+    showToast('Волна!');
+  } else if (c.ability === 'transmute') {
+    let n = 0;
+    for (let dy = -6; dy <= 6; dy++) {
+      for (let dx = -6; dx <= 6; dx++) {
+        const x = cxCenter + dx, y = cyCenter + dy;
+        if (!inb(x,y)) continue;
+        if (grid[ix(x,y)] === SAND) { grid[ix(x,y)] = GLASS; n++; }
+      }
+    }
+    showToast('Трансмутация: ' + n + ' клеток');
+  } else if (c.ability === 'grow') {
+    for (let dy = -6; dy <= 0; dy++) {
+      for (let dx = -6; dx <= 6; dx++) {
+        const x = cxCenter + dx, y = cyCenter + dy;
+        if (!inb(x,y)) continue;
+        const p = ix(x,y);
+        if (grid[p] === EMPTY && grid[ix(x, y+1)] !== EMPTY) {
+          grid[p] = PLANT; life[p] = 0;
+        }
+      }
+    }
+    showToast('Рост!');
+  } else if (c.ability === 'build') {
+    for (let dy = 0; dy < 6; dy++) {
+      for (let dx = 0; dx < CHAR_W; dx++) {
+        const x = cx + dx, y = cy - dy;
+        if (inb(x,y) && grid[ix(x,y)] === EMPTY) grid[ix(x,y)] = STONE;
+      }
+    }
+    char.cy = Math.max(1, char.cy - 6);
+    showToast('Башня!');
+  } else if (c.ability === 'decay') {
+    for (let dy = -4; dy <= 4; dy++) {
+      for (let dx = -4; dx <= 4; dx++) {
+        if (dx*dx + dy*dy > 16) continue;
+        const x = cxCenter + dx, y = cyCenter + dy;
+        if (!inb(x,y)) continue;
+        if (grid[ix(x,y)] === EMPTY) grid[ix(x,y)] = ACID;
+      }
+    }
+    showToast('Тлен!');
+  }
+
+  char.abilityReadyAt = now + c.abilityCd;
+  updateAbilityBtn();
+}
+
+function updateAbilityBtn() {
+  const btn = $('btn-ability');
+  if (!btn) return;
+  const c = classById(char.class);
+  const now = performance.now();
+  const cd = char.abilityReadyAt - now;
+  btn.classList.remove('ready','cooldown');
+  if (cd > 0) {
+    btn.classList.add('cooldown');
+    btn.textContent = '⌛ ' + (cd/1000).toFixed(1) + 'с';
+  } else {
+    btn.classList.add('ready');
+    const names = {punch:'Удар', wave:'Волна', transmute:'Трансмут.', grow:'Рост', build:'Башня', decay:'Тлен'};
+    btn.textContent = names[c.ability] || 'Способность';
+  }
+}
+
+/* ================= РИСОВАНИЕ КИСТЬЮ ================= */
+let curMat = SAND;
+let brush = 3;
+let drawing = false, lastX = 0, lastY = 0, activePointer = null;
+
+function getGridXY(clientX, clientY) {
+  const r = canvas.getBoundingClientRect();
+  return [
+    Math.floor((clientX - r.left) / r.width  * W),
+    Math.floor((clientY - r.top ) / r.height * H)
+  ];
+}
+
+function stamp(gx, gy, mat) {
+  const r2 = brush * brush;
+  let count = 0;
+  for (let dy = -brush; dy <= brush; dy++) {
+    const y = gy + dy;
+    if (y < 0 || y >= H) continue;
+    for (let dx = -brush; dx <= brush; dx++) {
+      if (dx*dx + dy*dy > r2) continue;
+      const x = gx + dx;
+      if (x < 0 || x >= W) continue;
+      const p = y * W + x;
+      if (grid[p] !== mat) {
+        grid[p] = mat;
+        life[p] = 0;
+        count++;
+      }
+    }
+  }
+  return count;
+}
+
+function paintCell(clientX, clientY) {
+  if (!char.alive) return;
+  const [gx, gy] = getGridXY(clientX, clientY);
+  const cost = elementCost(curMat);
+  const before = countCellsAround(gx, gy);
+  // Посчитать, сколько маны нужно (по количеству изменённых клеток)
+  // Проще: считаем по количеству клеток в круге кисти
+  const cells = Math.min(before, brush * brush * 3);
+  const drain = cells * cost * 0.01;
+  if (char.mp < 0.1 && cost > 0) {
+    showToast('Нет маны');
+    return;
+  }
+  const painted = stamp(gx, gy, curMat);
+  if (painted > 0) {
+    char.mp = Math.max(0, char.mp - drain);
+    gainXP(painted * 0.02);
+  }
+}
+
+function countCellsAround(gx, gy) {
+  let n = 0;
+  const r2 = brush * brush;
+  for (let dy = -brush; dy <= brush; dy++) {
+    for (let dx = -brush; dx <= brush; dx++) {
+      if (dx*dx + dy*dy <= r2) n++;
+    }
+  }
+  return n;
+}
+
+function paintLine(x0, y0, x1, y1) {
+  const [gx0, gy0] = getGridXY(x0, y0);
+  const [gx1, gy1] = getGridXY(x1, y1);
+  const dx = gx1 - gx0, dy = gy1 - gy0;
+  const steps = Math.max(Math.abs(dx), Math.abs(dy), 1);
+  for (let i = 0; i <= steps; i++) {
+    const gx = gx0 + Math.round(dx * i / steps);
+    const gy = gy0 + Math.round(dy * i / steps);
+    paintCell(x0 + (x1-x0)*i/steps, y0 + (y1-y0)*i/steps);
+  }
+}
+
+function attachPaintEvents() {
+  if (window.PointerEvent) {
+    canvas.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      drawing = true;
+      activePointer = e.pointerId;
+      lastX = e.clientX; lastY = e.clientY;
+      paintCell(lastX, lastY);
+    });
+    window.addEventListener('pointermove', e => {
+      if (!drawing) return;
+      if (activePointer !== null && e.pointerId !== activePointer && e.pointerType !== 'mouse') return;
+      e.preventDefault();
+      paintLine(lastX, lastY, e.clientX, e.clientY);
+      lastX = e.clientX; lastY = e.clientY;
+    });
+    window.addEventListener('pointerup', e => {
+      if (activePointer === null || e.pointerId === activePointer || e.pointerType === 'mouse') {
+        drawing = false; activePointer = null;
+      }
+    });
+    window.addEventListener('pointercancel', () => {
+      drawing = false; activePointer = null;
+    });
+  } else {
+    canvas.addEventListener('touchstart', e => {
+      e.preventDefault();
+      const t = e.touches[0];
+      drawing = true; lastX = t.clientX; lastY = t.clientY;
+      paintCell(lastX, lastY);
+    }, { passive:false });
+    canvas.addEventListener('touchmove', e => {
+      e.preventDefault();
+      if (!drawing) return;
+      const t = e.touches[0];
+      paintLine(lastX, lastY, t.clientX, t.clientY);
+      lastX = t.clientX; lastY = t.clientY;
+    }, { passive:false });
+    window.addEventListener('touchend', () => { drawing = false; });
+  }
+  canvas.addEventListener('contextmenu', e => e.preventDefault());
+  canvas.addEventListener('touchstart', e => e.preventDefault(), { passive:false });
+  canvas.addEventListener('touchmove',  e => e.preventDefault(), { passive:false });
+}
+
+/* ================= РЕНДЕР ================= */
+function render() {
   const data = img.data;
   for (let y = 0; y < H; y++) {
+    const skyT = y / H;
     for (let x = 0; x < W; x++) {
-      const p = ix(x,y), m = grid[p], c = COLORS[m];
-      let r=c[0], g=c[1], b=c[2];
-      if (m === FIRE) {
-        const t = life[p] / 40;
-        r = 255;
-        g = 96 + Math.floor(Math.sin(frame*0.4 + x*0.3) * 40) * (1-t);
-        b = Math.floor(40 * (1-t));
-      } else if (m === LAVA) {
-        const t = Math.sin(frame*0.08 + x*0.4 + y*0.2) * 0.5 + 0.5;
-        g = 48 + Math.floor(t * 96);
-        b = Math.floor(t * 24);
-      } else if (m === SAND) {
-        g = c[1] - ((x*7 + y*13) & 15);
+      const p = ix(x,y), m = grid[p];
+      let r, g, b;
+      if (m === EMPTY) {
+        r = 12 + Math.floor(skyT * 10);
+        g = 16 + Math.floor(skyT * 14);
+        b = 26 + Math.floor(skyT * 22);
+      } else {
+        const c = COLORS[m];
+        r=c[0]; g=c[1]; b=c[2];
+        if (m === FIRE) {
+          const t = life[p] / 45;
+          r = 255;
+          g = 96 + Math.floor(Math.sin(frame*0.4 + x*0.3) * 45) * (1-t);
+          b = Math.floor(35 * (1-t));
+        } else if (m === LAVA) {
+          const t = Math.sin(frame*0.08 + x*0.4 + y*0.2) * 0.5 + 0.5;
+          g = 48 + Math.floor(t * 110);
+          b = Math.floor(t * 26);
+        } else if (m === SAND) {
+          g = c[1] - ((x*7 + y*13) & 15);
+        } else if (m === WATER) {
+          b = 192 + ((x*3 + y*5 + frame) & 15);
+        } else if (m === PLANT) {
+          g = 140 + ((x + y + frame) & 15);
+        }
       }
       const i = (y*W + x) * 4;
       data[i]=r; data[i+1]=g; data[i+2]=b; data[i+3]=255;
     }
   }
   octx.putImageData(img, 0, 0);
-  ctx.fillStyle = '#000';
-  ctx.fillRect(0, 0, cvs.width, cvs.height);
   ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(off, drawX, drawY, drawW, drawH);
+  ctx.drawImage(off, 0, 0, canvas.width, canvas.height);
+
+  // Персонаж
+  if (char.alive) {
+    drawCharacter();
+  }
 }
 
-function resize(){
-  const r = view.getBoundingClientRect();
+function drawCharacter() {
+  const cellW = canvas.width / W;
+  const cellH = canvas.height / H;
+  const x = char.cx * cellW;
+  const y = char.cy * cellH;
+  const w = CHAR_W * cellW;
+  const h = CHAR_H * cellH;
+
+  const r = raceById(char.race);
+
+  // Тело
+  ctx.fillStyle = r.color;
+  ctx.fillRect(x + w*0.15, y + h*0.35, w*0.7, h*0.55);
+
+  // Голова
+  ctx.fillStyle = r.head;
+  ctx.fillRect(x + w*0.2, y + h*0.05, w*0.6, h*0.35);
+
+  // Глаза
+  ctx.fillStyle = '#111';
+  const eyeY = y + h*0.18;
+  const eyeSize = Math.max(1, cellW * 0.3);
+  ctx.fillRect(x + w*0.32, eyeY, eyeSize, eyeSize);
+  ctx.fillRect(x + w*0.55, eyeY, eyeSize, eyeSize);
+
+  // Маленькая HP-полоска над головой
+  const barW = w * 1.2;
+  const barH = Math.max(2, cellH * 0.25);
+  const barX = x + (w - barW) / 2;
+  const barY = y - barH - 2;
+  ctx.fillStyle = 'rgba(0,0,0,.6)';
+  ctx.fillRect(barX, barY, barW, barH);
+  ctx.fillStyle = '#c04040';
+  ctx.fillRect(barX, barY, barW * Math.max(0, char.hp / char.hpMax), barH);
+}
+
+/* ================= HUD ================= */
+function updateHUD() {
+  $('hud-name').textContent = char.name;
+  const r = raceById(char.race);
+  const c = classById(char.class);
+  $('hud-class').textContent = r.name + ' · ' + c.name;
+  $('hud-hp-fill').style.width = Math.max(0, char.hp / char.hpMax * 100) + '%';
+  $('hud-hp-text').textContent = Math.round(char.hp) + '/' + char.hpMax;
+  $('hud-mp-fill').style.width = Math.max(0, char.mp / char.mpMax * 100) + '%';
+  $('hud-mp-text').textContent = Math.round(char.mp) + '/' + char.mpMax;
+  $('hud-level').textContent = 'Lv.' + char.level;
+}
+
+/* ================= РАЗМЕР МИРА ================= */
+let lastAspect = 0;
+
+function resizeWorld(regenerate) {
+  const viewEl = $('view');
+  const r = viewEl.getBoundingClientRect();
+  if (r.width < 10 || r.height < 10) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  cvs.width  = Math.max(1, Math.floor(r.width  * dpr));
-  cvs.height = Math.max(1, Math.floor(r.height * dpr));
-  cvs.style.width  = r.width  + 'px';
-  cvs.style.height = r.height + 'px';
-  cvs.style.left = '0';
-  cvs.style.top  = '0';
-  const s = Math.min(cvs.width / W, cvs.height / H);
-  drawW = Math.floor(W * s);
-  drawH = Math.floor(H * s);
-  drawX = Math.floor((cvs.width  - drawW) / 2);
-  drawY = Math.floor((cvs.height - drawH) / 2);
+  canvas.width = Math.max(1, Math.floor(r.width * dpr));
+  canvas.height = Math.max(1, Math.floor(r.height * dpr));
+  canvas.style.width = r.width + 'px';
+  canvas.style.height = r.height + 'px';
+
+  const aspect = r.width / r.height;
+  const aspectChanged = Math.abs(aspect - lastAspect) / (lastAspect || 1) > 0.3;
+
+  if (regenerate || !W || aspectChanged) {
+    const base = 90;
+    if (aspect >= 1) { H = base; W = Math.round(base * aspect); }
+    else             { W = base; H = Math.round(base / aspect); }
+    W = Math.max(60, Math.min(220, W));
+    H = Math.max(60, Math.min(260, H));
+    lastAspect = aspect;
+
+    grid = new Uint8Array(W * H);
+    life = new Uint8Array(W * H);
+    off.width = W; off.height = H;
+    img = octx.createImageData(W, H);
+    if (regenerate) {
+      genWorld();
+      spawnCharacter();
+    }
+  }
 }
 
-function toGrid(clientX, clientY){
-  const r = cvs.getBoundingClientRect();
-  const dpr = cvs.width / r.width;
-  const cx = (clientX - r.left) * dpr;
-  const cy = (clientY - r.top)  * dpr;
-  return [
-    Math.floor((cx - drawX) / drawW * W),
-    Math.floor((cy - drawY) / drawH * H)
+/* ================= ГЕНЕРАЦИЯ МИРА ================= */
+function genWorld() {
+  grid.fill(EMPTY);
+  life.fill(0);
+  const ground = Math.floor(H * 0.70);
+
+  for (let x = 0; x < W; x++) {
+    const h = ground + Math.floor(
+      Math.sin(x * 0.08) * 5 +
+      Math.cos(x * 0.031 + 1.7) * 7 +
+      Math.sin(x * 0.19) * 2
+    );
+    for (let y = h; y < H; y++) {
+      const p = ix(x, y);
+      if (y >= H - 3) grid[p] = WALL;
+      else if (y >= h + 5) grid[p] = STONE;
+      else grid[p] = SAND;
+    }
+  }
+
+  // Озёра
+  const lakes = [
+    { cx: Math.floor(W * 0.25), rw: Math.max(5, Math.floor(W * 0.13)), depth: Math.max(3, Math.floor(H * 0.05)) },
+    { cx: Math.floor(W * 0.75), rw: Math.max(4, Math.floor(W * 0.11)), depth: Math.max(3, Math.floor(H * 0.04)) }
   ];
-}
+  for (const lk of lakes) {
+    for (let dx = -lk.rw; dx <= lk.rw; dx++) {
+      const x = lk.cx + dx;
+      if (x < 2 || x >= W-2) continue;
+      const t = 1 - Math.abs(dx) / lk.rw;
+      const d = Math.floor(t * lk.depth);
+      if (d <= 0) continue;
+      let top = 0;
+      while (top < H && grid[ix(x, top)] === EMPTY) top++;
+      for (let y = top; y < top + d && y < H - 3; y++) {
+        grid[ix(x, y)] = WATER;
+      }
+    }
+  }
 
-function paintAt(cx, cy, mat){
-  const [gx, gy] = toGrid(cx, cy);
-  const r2 = brush * brush;
-  for (let dy = -brush; dy <= brush; dy++) {
-    for (let dx = -brush; dx <= brush; dx++) {
-      if (dx*dx + dy*dy <= r2) {
-        const x = gx + dx, y = gy + dy;
-        if (inb(x, y)) { grid[ix(x,y)] = mat; life[ix(x,y)] = 0; }
+  // Деревья
+  const treeCount = Math.max(2, Math.floor(W / 22));
+  for (let i = 0; i < treeCount; i++) {
+    const tx = 6 + Math.floor(Math.random() * (W - 12));
+    let ty = 0;
+    while (ty < H && grid[ix(tx, ty)] === EMPTY) ty++;
+    if (ty >= H - 5 || ty < 5) continue;
+    if (grid[ix(tx, ty)] !== SAND && grid[ix(tx, ty)] !== STONE) continue;
+    const th = 5 + Math.floor(Math.random() * 5);
+    for (let k = 1; k <= th; k++) {
+      if (ty - k >= 0) grid[ix(tx, ty - k)] = WOOD;
+    }
+    for (let dy = -2; dy <= 1; dy++) {
+      for (let dx = -2; dx <= 2; dx++) {
+        if (dx*dx + dy*dy <= 5) {
+          const x = tx + dx, y = ty - th + dy;
+          if (inb(x,y) && grid[ix(x,y)] === EMPTY) grid[ix(x,y)] = PLANT;
+        }
       }
     }
   }
 }
 
-let drawing = false, pointerId = null;
-cvs.addEventListener('pointerdown', e => {
-  cvs.setPointerCapture(e.pointerId);
-  drawing = true; pointerId = e.pointerId;
-  const mat = (e.pointerType === 'mouse' && e.button === 2) ? EMPTY : curMat;
-  paintAt(e.clientX, e.clientY, mat);
-  e.preventDefault();
-});
-cvs.addEventListener('pointermove', e => {
-  if (!drawing || e.pointerId !== pointerId) return;
-  const mat = (e.pointerType === 'mouse' && (e.buttons & 2)) ? EMPTY : curMat;
-  paintAt(e.clientX, e.clientY, mat);
-  e.preventDefault();
-});
-cvs.addEventListener('pointerup', () => { drawing = false; pointerId = null; });
-cvs.addEventListener('pointercancel', () => { drawing = false; pointerId = null; });
-cvs.addEventListener('contextmenu', e => e.preventDefault());
+/* ================= UI: МЕНЮ ================= */
+function updateContinueBtn() {
+  try {
+    const hasSave = !!localStorage.getItem('ami_save_v3');
+    $('btn-continue').classList.toggle('hidden', !hasSave);
+  } catch(e) {
+    $('btn-continue').classList.add('hidden');
+  }
+}
 
-function buildUI(){
-  const bar = document.getElementById('bar');
+/* ================= UI: СОЗДАНИЕ ================= */
+let selectedRace = 'human';
+let selectedClass = 'warrior';
+
+function buildCreateUI() {
+  const rg = $('races-grid');
+  rg.innerHTML = '';
+  RACES.forEach(r => {
+    const card = document.createElement('div');
+    card.className = 'card' + (r.id === selectedRace ? ' selected' : '');
+    card.dataset.id = r.id;
+    card.innerHTML = '<div class="card-title">' + r.name + '</div><div class="card-desc">' + r.desc + '</div>';
+    card.onclick = () => {
+      selectedRace = r.id;
+      [...rg.children].forEach(c => c.classList.toggle('selected', c.dataset.id === r.id));
+      updatePreview();
+    };
+    rg.appendChild(card);
+  });
+
+  const cg = $('classes-grid');
+  cg.innerHTML = '';
+  CLASSES.forEach(c => {
+    const card = document.createElement('div');
+    card.className = 'card' + (c.id === selectedClass ? ' selected' : '');
+    card.dataset.id = c.id;
+    card.innerHTML = '<div class="card-title">' + c.name + '</div><div class="card-desc">' + c.desc + '</div>';
+    card.onclick = () => {
+      selectedClass = c.id;
+      [...cg.children].forEach(x => x.classList.toggle('selected', x.dataset.id === c.id));
+      updatePreview();
+    };
+    cg.appendChild(card);
+  });
+
+  updatePreview();
+}
+
+function updatePreview() {
+  const r = raceById(selectedRace);
+  const c = classById(selectedClass);
+  const hp = Math.round(100 * r.hpMult * c.hpMult);
+  const mp = Math.round(100 * r.mpMult * c.mpMult);
+  const name = ($('input-name').value || 'Странник').trim();
+
+  const el = $('preview');
+  el.innerHTML =
+    '<div class="row"><span>Имя</span><b>' + escapeHtml(name) + '</b></div>' +
+    '<div class="row"><span>Раса / Класс</span><b>' + r.name + ' · ' + c.name + '</b></div>' +
+    '<div class="row"><span>HP</span><b>' + hp + '</b></div>' +
+    '<div class="row"><span>MP</span><b>' + mp + '</b></div>' +
+    '<div class="row"><span>Способность</span><b>' + abilityLabel(c.ability) + ' (' + c.abilityCost + ' маны)</b></div>' +
+    '<div class="row"><span>Скидка на стихии</span><b>' + discountSummary(r, c) + '</b></div>';
+}
+
+function abilityLabel(a) {
+  return {punch:'Удар', wave:'Волна', transmute:'Трансмутация', grow:'Рост', build:'Башня', decay:'Тлен'}[a] || a;
+}
+
+function discountSummary(r, c) {
+  const aff = new Set([...(r.affinity||[]), ...(c.affinity||[])]);
+  if (aff.size === 0 && r.costMult === 1 && c.costMult === 1) return '—';
+  const parts = [];
+  if (r.costMult < 1) parts.push('раса −' + Math.round((1-r.costMult)*100) + '%');
+  if (c.costMult < 1) parts.push('класс −' + Math.round((1-c.costMult)*100) + '%');
+  if (aff.size > 0) parts.push([...aff].join(', ') + ' −40%');
+  return parts.join(' · ') || '—';
+}
+
+function escapeHtml(s) {
+  return s.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+
+/* ================= UI: ПАНЕЛЬ ЭЛЕМЕНТОВ ================= */
+function buildElements() {
+  const bar = $('elements');
   bar.innerHTML = '';
-  for (let m = 0; m <= WALL; m++) {
+  NAMES.forEach((name, m) => {
     const b = document.createElement('button');
-    b.textContent = NAMES[m];
-    b.className = m === curMat ? 'active' : '';
+    b.className = 'el-btn';
+    b.dataset.mat = m;
+    const cost = m === EMPTY ? 0 : elementCost(m);
+    const costStr = cost === 0 ? '' : ' ' + (Math.round(cost * 10) / 10);
+    b.textContent = name + costStr;
+    if (cost > 0 && cost <= 2) b.classList.add('cheap');
+    else if (cost > 2 && cost <= 5) b.classList.add('medium');
+    else if (cost > 5) b.classList.add('expensive');
+    if (m === curMat) b.classList.add('active');
     b.onclick = () => {
       curMat = m;
-      [...bar.children].forEach((c,i) => { if (i <= WALL) c.className = i === m ? 'active' : ''; });
+      [...bar.children].forEach(x => x.classList.toggle('active', +x.dataset.mat === m));
     };
     bar.appendChild(b);
-  }
-  const sep = document.createElement('span');
-  sep.style.cssText = 'flex-basis:100%;height:0';
-  bar.appendChild(sep);
+  });
+}
 
-  const add = (label, onClick) => {
-    const b = document.createElement('button');
-    b.textContent = label;
-    b.onclick = onClick;
-    bar.appendChild(b);
-    return b;
+/* ================= СОХРАНЕНИЕ / ЗАГРУЗКА ================= */
+function saveGame() {
+  if (!grid) return;
+  try {
+    localStorage.setItem('ami_save_v3', JSON.stringify({
+      v: 3,
+      char: {
+        name: char.name, race: char.race, class: char.class,
+        hp: char.hp, mp: char.mp, level: char.level, xp: char.xp,
+        cx: char.cx, cy: char.cy
+      },
+      world: {
+        W: W, H: H,
+        grid: Array.from(grid),
+        life: Array.from(life)
+      }
+    }));
+    showToast('Сохранено');
+  } catch(e) {
+    showToast('Ошибка сохранения');
+  }
+}
+
+function loadGame() {
+  try {
+    const s = localStorage.getItem('ami_save_v3');
+    if (!s) { showToast('Нет сохранения'); return false; }
+    const d = JSON.parse(s);
+    if (!d || d.v !== 3) { showToast('Некорректное сохранение'); return false; }
+
+    // Восстановить персонажа
+    char.name = d.char.name;
+    char.race = d.char.race;
+    char.class = d.char.class;
+    char.level = d.char.level || 1;
+    char.xp = d.char.xp || 0;
+    const r = raceById(char.race);
+    const c = classById(char.class);
+    char.hpMax = Math.round(100 * r.hpMult * c.hpMult) + (char.level - 1) * 8;
+    char.mpMax = Math.round(100 * r.mpMult * c.mpMult) + (char.level - 1) * 4;
+    char.hp = Math.min(char.hpMax, d.char.hp);
+    char.mp = Math.min(char.mpMax, d.char.mp);
+    char.alive = true;
+    char.jumpLeft = 0;
+
+    // Восстановить мир
+    W = d.world.W;
+    H = d.world.H;
+    grid = new Uint8Array(d.world.grid);
+    life = new Uint8Array(d.world.life);
+    off.width = W; off.height = H;
+    img = octx.createImageData(W, H);
+
+    // Адаптировать канвас под экран, но сохранить соотношение мира
+    const viewEl = $('view');
+    const rect = viewEl.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    canvas.style.width = rect.width + 'px';
+    canvas.style.height = rect.height + 'px';
+    lastAspect = W / H; // чтобы не пересоздавало мир
+
+    // Позиция персонажа
+    char.cx = d.char.cx;
+    char.cy = d.char.cy;
+    if (!boxFree(char.cx, char.cy)) spawnCharacter();
+
+    curMat = SAND;
+    showScreen('game');
+    return true;
+  } catch(e) {
+    showToast('Ошибка загрузки: ' + e.message);
+    return false;
+  }
+}
+
+/* ================= ЦИКЛ ================= */
+let lastTick = performance.now();
+
+function loop() {
+  const now = performance.now();
+  const dt = Math.min(0.1, (now - lastTick) / 1000);
+  lastTick = now;
+
+  if (currentScreen === 'game' && !paused) {
+    // Симуляция (2 шага в секунду за кадр для плавности)
+    step();
+    step();
+
+    // Персонаж
+    tickCharacter();
+
+    // Мана / XP / HUD
+    updateHUD();
+    updateAbilityBtn();
+
+    // Рендер
+    if (grid) render();
+  }
+
+  requestAnimationFrame(loop);
+}
+
+/* ================= ВВОД С КНОПОК ================= */
+function bindButtonHold(el, onDown, onUp) {
+  const set = v => { if (v) onDown(); else onUp(); };
+  el.addEventListener('pointerdown', e => { e.preventDefault(); set(true); el.classList.add('pressed'); });
+  el.addEventListener('pointerup',   e => { e.preventDefault(); set(false); el.classList.remove('pressed'); });
+  el.addEventListener('pointercancel', () => { set(false); el.classList.remove('pressed'); });
+  el.addEventListener('pointerleave', () => { set(false); el.classList.remove('pressed'); });
+}
+
+/* ================= СТАРТ ================= */
+function startGame() {
+  const name = ($('input-name').value || 'Странник').trim().slice(0, 20) || 'Странник';
+  createCharacter(name, selectedRace, selectedClass);
+  // resize с пересозданием мира
+  lastAspect = 0; // заставим пересоздать
+  const viewEl = $('view');
+  showScreen('game');
+  // форсируем генерацию мира после того, как экран стал активным
+  setTimeout(() => {
+    resizeWorld(true);
+    spawnCharacter();
+    curMat = SAND;
+    buildElements();
+    updateHUD();
+  }, 30);
+}
+
+function init() {
+  // Меню
+  $('btn-new').onclick = () => {
+    buildCreateUI();
+    showScreen('create');
+  };
+  $('btn-continue').onclick = () => {
+    loadGame();
+  };
+  $('btn-guide').onclick = () => {
+    showScreen('guide');
+  };
+  $('btn-back-menu').onclick = () => {
+    showScreen('menu');
+  };
+  $('btn-back-guide').onclick = () => {
+    // вернуться туда, откуда пришли
+    if (char.name && grid) showScreen('game');
+    else showScreen('menu');
+  };
+  $('btn-create').onclick = () => {
+    startGame();
   };
 
-  add('Пауза', function(){
-    running = !running;
-    this.textContent = running ? 'Пауза' : 'Пуск';
+  // Имя → обновление превью
+  $('input-name').addEventListener('input', updatePreview);
+
+  // Игровые кнопки
+  bindButtonHold($('btn-left'),  () => { input.left = true;  }, () => { input.left = false;  });
+  bindButtonHold($('btn-right'), () => { input.right = true; }, () => { input.right = false; });
+  bindButtonHold($('btn-jump'),  () => { input.jump = true;  }, () => { input.jump = false;  });
+
+  $('btn-ability').onclick = useAbility;
+  $('btn-pause').onclick = () => {
+    paused = true;
+    $('pause-modal').classList.add('show');
+  };
+  $('btn-resume').onclick = () => {
+    paused = false;
+    $('pause-modal').classList.remove('show');
+  };
+  $('btn-respawn').onclick = () => {
+    paused = false;
+    $('pause-modal').classList.remove('show');
+    respawnCharacter();
+  };
+  $('btn-instr-pause').onclick = () => {
+    $('pause-modal').classList.remove('show');
+    showScreen('guide');
+  };
+  $('btn-exit-menu').onclick = () => {
+    $('pause-modal').classList.remove('show');
+    saveGame();
+    paused = false;
+    showScreen('menu');
+    updateContinueBtn();
+  };
+
+  // Клавиатура (для ПК)
+  window.addEventListener('keydown', e => {
+    if (currentScreen !== 'game') return;
+    if (e.code === 'ArrowLeft'  || e.code === 'KeyA') input.left = true;
+    if (e.code === 'ArrowRight' || e.code === 'KeyD') input.right = true;
+    if (e.code === 'ArrowUp'    || e.code === 'KeyW' || e.code === 'Space') { e.preventDefault(); input.jump = true; }
+    if (e.code === 'KeyE') useAbility();
   });
-  add('×1', function(){
-    speed = speed === 1 ? 2 : speed === 2 ? 4 : 1;
-    this.textContent = '×' + speed;
+  window.addEventListener('keyup', e => {
+    if (e.code === 'ArrowLeft'  || e.code === 'KeyA') input.left = false;
+    if (e.code === 'ArrowRight' || e.code === 'KeyD') input.right = false;
+    if (e.code === 'ArrowUp'    || e.code === 'KeyW' || e.code === 'Space') input.jump = false;
   });
-  add('−', () => { brush = Math.max(1, brush - 1); });
-  add('+', () => { brush = Math.min(20, brush + 1); });
-  add('Очистить', () => { grid.fill(0); life.fill(0); });
-  add('Сохранить', save);
-  add('Загрузить', () => load(false));
-  add('PNG', screenshot);
 
-  if (localStorage.getItem('ami.save')) load(true);
+  // Ресайз
+  window.addEventListener('resize', () => {
+    if (currentScreen === 'game') resizeWorld(false);
+  });
+  window.addEventListener('orientationchange', () => {
+    setTimeout(() => { if (currentScreen === 'game') resizeWorld(true); }, 200);
+  });
+
+  attachPaintEvents();
+  updateContinueBtn();
+  loop();
 }
 
-function save(){
-  try {
-    localStorage.setItem('ami.save', JSON.stringify({
-      w: W, h: H,
-      grid: Array.from(grid),
-      life: Array.from(life)
-    }));
-    if (window.toast) window.toast('Сохранено');
-  } catch(e) { console.error(e); }
-}
-
-function load(silent){
-  try {
-    const s = localStorage.getItem('ami.save');
-    if (!s) return;
-    const d = JSON.parse(s);
-    if (d.w !== W || d.h !== H) return;
-    grid.set(d.grid);
-    life.set(d.life);
-    if (!silent && window.toast) window.toast('Загружено');
-  } catch(e) { console.error(e); }
-}
-
-function screenshot(){
-  render();
-  const dataUrl = off.toDataURL('image/png');
-  const name = 'ami-' + Date.now() + '.png';
-  if (window.saveImage) {
-    window.saveImage(name, dataUrl);
-  } else {
-    const a = document.createElement('a');
-    a.href = dataUrl; a.download = name; a.click();
-  }
-}
-
-function tick(){
-  if (running) for (let s = 0; s < speed; s++) step();
-  render();
-
-  fpsCount++;
-  const now = performance.now();
-  if (now - lastFps >= 500) {
-    fps = Math.round(fpsCount * 1000 / (now - lastFps));
-    fpsCount = 0; lastFps = now;
-    document.getElementById('hud').textContent = 'FPS: ' + fps;
-  }
-
-  requestAnimationFrame(tick);
-}
-
-window.addEventListener('resize', resize);
-window.addEventListener('orientationchange', () => setTimeout(resize, 100));
-resize();
-buildUI();
-tick();
-
-window.ami = { grid, life, step, W, H, EMPTY, SAND, WATER, STONE, WOOD, FIRE, LAVA, ACID, STEAM, ICE, WALL };
+init();
 
 })();
 </script>
