@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Ами — Открытый мир</title>
+<title>Ами</title>
 <style>
 :root{
   --bg:#07090d;--bg2:#0b0f15;--surface:#121821;--surface2:#182029;--line:#24313f;
@@ -14,11 +14,12 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);
-  font:13px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  font:13px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
   -webkit-user-select:none;user-select:none}
 #app{position:fixed;inset:0}
 .screen{position:absolute;inset:0;display:none;flex-direction:column}
 .screen.active{display:flex}
+
 #screen-menu{align-items:center;justify-content:center;padding:24px;text-align:center;
   background:radial-gradient(120% 90% at 50% -10%,#1a2230 0%,var(--bg) 60%)}
 #screen-menu .logo{font-size:72px;font-weight:900;letter-spacing:.16em;
@@ -29,6 +30,9 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
   border:1px solid var(--line);color:var(--ink);border-radius:12px;font:15px system-ui;cursor:pointer}
 .menu-btn.primary{background:var(--grad);color:#160f04;border:none;font-weight:800}
 .menu-btn.hidden{display:none}
+.menu-btn:active{transform:scale(.98)}
+.menu-btn small{display:block;color:var(--ink-faint);font-size:10.5px;font-weight:400;margin-top:3px}
+
 .header{display:flex;align-items:center;gap:10px;padding:11px 13px;background:var(--bg2);
   border-bottom:1px solid var(--line);flex:0 0 auto}
 .header h2{margin:0;font-size:15px;color:var(--amber2)}
@@ -38,14 +42,15 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 .label{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
   color:var(--ink-faint);margin:15px 0 6px}
 .label:first-child{margin-top:0}
-#inp-name,#inp-traits{width:100%;padding:12px;background:var(--surface);
+input.txt,textarea.txt,select.txt{width:100%;padding:11px;background:var(--surface);
   border:1px solid var(--line);color:var(--ink);border-radius:9px;
-  font:14px system-ui;outline:none}
-#inp-name:focus,#inp-traits:focus{border-color:var(--amber)}
+  font:13.5px system-ui;outline:none}
+input.txt:focus,textarea.txt:focus{border-color:var(--amber)}
+.hint{font-size:10.5px;color:var(--ink-faint);margin-top:4px;line-height:1.4}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{flex:1;min-width:84px;padding:10px;background:var(--surface);
   border:1px solid var(--line);color:var(--ink);border-radius:9px;
-  font:13px system-ui;cursor:pointer}
+  font:13px system-ui;cursor:pointer;text-align:center}
 .chip.selected{background:#2b2410;border-color:var(--amber);color:var(--amber2)}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
 @media(min-width:540px){.cards{grid-template-columns:repeat(3,1fr)}}
@@ -66,84 +71,65 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 .guide-body ul{padding-left:18px;margin:4px 0}
 .guide-body code{background:var(--surface);padding:1px 6px;border-radius:4px;
   color:var(--amber2);font-family:ui-monospace,monospace}
+.set-status{padding:10px;border-radius:9px;font-size:12px;margin-top:8px}
+.set-status.ok{background:#1a2a1a;border:1px solid #2c5c30;color:#a8e09a}
+.set-status.err{background:#2a1a1a;border:1px solid #5c2c26;color:#e8a496}
+.set-status.info{background:var(--surface);border:1px solid var(--line);color:var(--ink-dim)}
 
+/* ===== GAME ===== */
 #screen-game{flex-direction:column}
 #topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:6px 12px;background:var(--bg2);border-bottom:1px solid var(--line);
-  font-size:11.5px;color:var(--ink-dim);flex:0 0 auto}
-#topbar b{color:var(--amber2)}
+  padding:5px 10px;background:var(--bg2);border-bottom:1px solid var(--line);
+  font-size:11px;color:var(--ink-dim);flex:0 0 auto}
+#tb-left{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tb-left b{color:var(--amber2)}
+#tb-right{display:flex;gap:5px;align-items:center;flex:0 0 auto}
 .icon-btn{background:var(--surface);border:1px solid var(--line);color:var(--ink);
-  border-radius:7px;padding:4px 9px;font-size:12px;cursor:pointer}
-#scene-wrap{position:relative;flex:0 0 auto;height:150px;border-bottom:1px solid var(--line);
+  border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer}
+.icon-btn:active{background:var(--amber);color:#160f04}
+
+#scene-wrap{position:relative;flex:0 0 auto;height:64px;border-bottom:1px solid var(--line);
   overflow:hidden;background:#000}
-@media(min-width:640px){#scene-wrap{height:190px}}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block;
   image-rendering:pixelated;image-rendering:crisp-edges}
-#scene-meta{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 7px;
+#scene-meta{position:absolute;left:0;right:0;bottom:0;padding:10px 10px 4px;
   display:flex;justify-content:space-between;align-items:flex-end;
-  background:linear-gradient(transparent,rgba(4,6,10,.85));pointer-events:none}
-#scene-loc{font-size:15px;font-weight:800;color:#fff;text-shadow:0 1px 6px #000}
-#scene-sub{font-size:10.5px;color:var(--ink-dim);text-shadow:0 1px 4px #000}
-#scene-wth{font-size:11px;color:var(--amber2);text-shadow:0 1px 4px #000;text-align:right}
+  background:linear-gradient(transparent,rgba(4,6,10,.9));pointer-events:none;font-size:10px}
+#scene-loc{font-weight:700;color:#fff;text-shadow:0 1px 4px #000}
+#scene-wth{color:var(--amber2);text-shadow:0 1px 4px #000}
 
-#artrow{display:flex;gap:9px;padding:7px 12px;background:var(--bg2);
-  align-items:center;border-bottom:1px solid var(--line);flex:0 0 auto}
-#portrait{width:48px;height:48px;border:1px solid var(--line);border-radius:8px;
-  background:#000;image-rendering:pixelated;flex:0 0 auto}
-#charinfo{flex:1;min-width:0;font-size:11px;line-height:1.4}
-#charinfo .name{font-size:13px;font-weight:700;color:#fff;white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis}
-#charinfo .titles{color:var(--amber);font-size:10.5px;white-space:nowrap;
-  overflow:hidden;text-overflow:ellipsis}
-.bars{display:flex;gap:4px;margin-top:3px}
-.bar{flex:1;position:relative;height:11px;background:#0a0d11;border:1px solid var(--line);
-  border-radius:3px;overflow:hidden}
-.bar .f{position:absolute;left:0;top:0;bottom:0;transition:width .3s}
-.bar.hp .f{background:linear-gradient(90deg,#a33325,var(--blood))}
-.bar.mp .f{background:linear-gradient(90deg,#33509e,var(--mana))}
-.bar.st .f{background:linear-gradient(90deg,#4c8a3c,var(--moss))}
-.bar span{position:absolute;inset:0;display:flex;align-items:center;
-  justify-content:center;font-size:9px;color:#fff;text-shadow:0 1px 2px #000}
-
-#log{flex:1;overflow-y:auto;padding:9px 12px;background:var(--bg);
-  font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  -webkit-overflow-scrolling:touch;min-height:70px}
+#log{flex:1;overflow-y:auto;padding:9px 13px;background:var(--bg);
+  font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  -webkit-overflow-scrolling:touch;min-height:60px}
 #log>div{padding:1.5px 0}
 .log-info{color:#b6c2ce}.log-good{color:var(--moss)}.log-bad{color:#e0705f}
 .log-event{color:var(--amber2)}.log-npc{color:#8fc0e8}.log-combat{color:#f0906a}
-.log-weather{color:#7fa8d8;font-style:italic}.log-action{color:var(--amber);
-  font-style:italic}.log-world{color:var(--violet)}.log-me{color:#a8b4c0;font-style:italic}
+.log-weather{color:#7fa8d8;font-style:italic}.log-action{color:var(--amber);font-style:italic}
+.log-world{color:var(--violet)}.log-me{color:#a8b4c0}
+.log-thinking{color:var(--ink-faint);font-style:italic}
 .log-loc{background:rgba(224,168,60,.06);border-left:3px solid var(--amber);
   padding:6px 10px;margin:5px 0;border-radius:0 4px 4px 0}
 .log-loc-title{color:var(--amber2);font-weight:700;margin-bottom:3px}
 .log-roads{color:var(--ink-dim);padding-left:6px;font-size:12px}
 
-#freebar{display:flex;gap:6px;padding:7px 8px;background:var(--bg2);
-  border-top:1px solid var(--line);flex:0 0 auto}
-#free-input{flex:1;padding:10px 11px;background:var(--surface);
-  border:1px solid var(--line);color:var(--ink);border-radius:8px;
-  font:13px system-ui;outline:none;min-width:0}
-#free-input:focus{border-color:var(--amber)}
-#free-go{padding:10px 15px;background:var(--grad);border:none;color:#160f04;
-  border-radius:8px;font:14px system-ui;font-weight:800;cursor:pointer}
-#free-hint{padding:0 10px 6px;background:var(--bg2);font-size:10.5px;
-  color:var(--ink-faint);flex:0 0 auto}
-
-#mode-banner{padding:6px 12px;background:#2a2410;border-bottom:1px solid #4a3a1a;
-  color:#f0d98a;font-size:12px;display:flex;justify-content:space-between;
+#mode-banner{padding:5px 12px;background:#2a2410;border-bottom:1px solid #4a3a1a;
+  color:#f0d98a;font-size:11.5px;display:flex;justify-content:space-between;
   align-items:center;gap:8px;flex:0 0 auto}
 #mode-banner.hidden{display:none}
 #btn-exit-dialogue{padding:4px 10px;background:#4a2a2a;border:1px solid #6a3a3a;
   color:#f0c0c0;border-radius:5px;font:11px system-ui;cursor:pointer}
 
-#actions{padding:6px 8px 8px;background:var(--bg2);border-top:1px solid var(--line);
-  display:flex;flex-wrap:wrap;gap:5px;flex:0 0 auto}
-.action-btn{padding:7px 10px;background:var(--surface);border:1px solid var(--line);
-  color:var(--ink);border-radius:6px;font:11.5px system-ui;cursor:pointer}
-.action-btn:active{background:var(--amber);color:#160f04}
-.action-btn.hidden{display:none}
+#freebar{display:flex;gap:6px;padding:7px 8px;background:var(--bg2);
+  border-top:1px solid var(--line);flex:0 0 auto}
+#free-input{flex:1;padding:11px 12px;background:var(--surface);
+  border:1px solid var(--line);color:var(--ink);border-radius:8px;
+  font:13.5px system-ui;outline:none;min-width:0}
+#free-input:focus{border-color:var(--amber)}
+#free-go{padding:10px 15px;background:var(--grad);border:none;color:#160f04;
+  border-radius:8px;font:15px system-ui;font-weight:800;cursor:pointer;min-width:48px}
+#free-go:disabled{opacity:.5}
 
-.modal{position:absolute;inset:0;background:rgba(3,5,9,.78);display:none;
+.modal{position:absolute;inset:0;background:rgba(3,5,9,.8);display:none;
   align-items:center;justify-content:center;z-index:100;padding:16px}
 .modal.show{display:flex}
 .modal-content{background:var(--surface);border:1px solid var(--line);
@@ -159,11 +145,11 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 #combat{position:absolute;inset:0;background:radial-gradient(120% 100% at 50% 0%,#2a0d0d,#120505);
   display:none;flex-direction:column;z-index:150}
 #combat.show{display:flex}
-#combat-header{padding:9px 13px;background:#2a0a0a;border-bottom:1px solid #4a1a1a;
+#combat-header{padding:8px 13px;background:#2a0a0a;border-bottom:1px solid #4a1a1a;
   display:flex;justify-content:space-between;color:#e8a8a8;font-size:12px}
-#combat-enemy{display:flex;gap:11px;padding:11px 13px;background:#0d0404;
+#combat-enemy{display:flex;gap:11px;padding:10px 13px;background:#0d0404;
   align-items:center;border-bottom:1px solid #2a0a0a}
-#enemy-portrait{width:64px;height:64px;border:1px solid #4a1a1a;border-radius:9px;
+#enemy-portrait{width:60px;height:60px;border:1px solid #4a1a1a;border-radius:9px;
   background:#000;image-rendering:pixelated;flex:0 0 auto}
 #enemy-info{flex:1;min-width:0}
 #enemy-info .name{font-size:14px;font-weight:700;color:#f4a8a8}
@@ -176,7 +162,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 #combat-actions{padding:9px;background:#2a0a0a;border-top:1px solid #4a1a1a;
   display:flex;flex-wrap:wrap;gap:6px;flex:0 0 auto}
 .c-btn{padding:11px 13px;background:#3a1010;border:1px solid #6a2020;
-  color:#f4d8c8;border-radius:9px;font:12.5px system-ui;cursor:pointer;flex:1 0 auto;min-width:92px}
+  color:#f4d8c8;border-radius:9px;font:12.5px system-ui;cursor:pointer;flex:1 0 auto;min-width:88px}
 .c-btn:active{background:var(--amber);color:#160f04}
 .c-btn:disabled{opacity:.35}
 
@@ -195,19 +181,20 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 
   <div id="screen-menu" class="screen active">
     <div class="logo">АМИ</div>
-    <div class="sub">Открытый мир · живая симуляция</div>
+    <div class="sub">Открытый мир · текстовое приключение</div>
     <button class="menu-btn primary" id="btn-new">Новая жизнь</button>
     <button class="menu-btn hidden" id="btn-continue">Продолжить</button>
     <button class="menu-btn" id="btn-guide">Как играть</button>
+    <button class="menu-btn" id="btn-settings">Настройки ИИ<small id="ai-status-menu">выключен · локальный режим</small></button>
   </div>
 
   <div id="screen-create" class="screen">
     <div class="header"><button class="back-btn" id="btn-back-create">←</button><h2>Создание героя</h2></div>
     <div class="body">
       <div class="label">Имя</div>
-      <input id="inp-name" value="Странник" maxlength="20">
-      <div class="label">Характер <span style="text-transform:none;letter-spacing:0;color:#6a7a8a;font-size:10px">(необязательно)</span></div>
-      <input id="inp-traits" placeholder="например: мрачный, но справедливый" maxlength="60">
+      <input class="txt" id="inp-name" value="Странник" maxlength="20">
+      <div class="label">Характер <span style="text-transform:none;letter-spacing:0;color:#6a7a8a;font-size:10px">(как ты говоришь и думаешь)</span></div>
+      <input class="txt" id="inp-traits" placeholder="например: мрачный, но справедливый" maxlength="80">
       <div class="label">Пол</div><div class="chips" id="gender-chips"></div>
       <div class="label">Раса</div><div class="cards" id="race-cards"></div>
       <div class="label">Класс</div><div class="cards" id="class-cards"></div>
@@ -221,49 +208,86 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
   <div id="screen-guide" class="screen">
     <div class="header"><button class="back-btn" id="btn-back-guide">←</button><h2>Как играть</h2></div>
     <div class="body guide-body">
-      <h3>Ты пишешь — мир отвечает</h3>
-      <p>Внизу строка ввода. Пиши что угодно — игра разбирает смысл и реагирует.</p>
-      <p><code>иду в Альдор</code> · <code>осмотреться</code> · <code>поговорить с Бранном</code> · <code>работать</code> · <code>отдохнуть</code> · <code>магазин</code> · <code>карта</code> · <code>инвентарь</code> · <code>поесть</code> · <code>краду</code> · <code>поджигаю таверну</code></p>
+      <h3>Это текстовая игра</h3>
+      <p>Ты пишешь в строке ввода — мир отвечает. Кнопок действий нет — только слово.</p>
+
+      <h3>Основные команды</h3>
+      <ul>
+        <li><code>осмотреться</code> — описание места и дорог</li>
+        <li><code>иду в Альдор</code> — переход (займёт 1–4 дня)</li>
+        <li><code>работать</code> / <code>отдохнуть</code> / <code>поесть</code></li>
+        <li><code>магазин</code> / <code>инвентарь</code> / <code>карта</code> / <code>персонаж</code></li>
+        <li><code>поговорить с Бранном</code> или просто <code>Бранн, привет</code></li>
+        <li><code>краду</code> / <code>поджигаю</code> / <code>атакую</code></li>
+      </ul>
 
       <h3>Разговор с NPC</h3>
-      <p>Напиши <code>поговорить с [имя]</code> или просто имя + вопрос: <code>Бранн, что слышно?</code> — войдёшь в разговор. Дальше пиши что хочешь сказать, NPC отвечает. Выход — <code>пока</code> / <code>уйти</code> / кнопка «Выйти».</p>
-      <p>Попробуй: <code>привет</code> · <code>как дела</code> · <code>что слышно</code> · <code>кто ты</code> · <code>помоги</code> · <code>дай золота</code> · <code>похвала</code> · <code>оскорбление</code> · <code>флирт</code> · <code>угроза</code></p>
+      <p>Напиши <code>поговорить с [имя]</code> — войдёшь в диалог. Дальше пиши что угодно — NPC отвечает. <code>пока</code> или кнопка «Выйти» — конец разговора.</p>
 
-      <h3>Пространство</h3>
-      <p>У каждой локации свои координаты. Путь занимает 1–4 дня в зависимости от расстояния. В пути могут встретиться враги, находки, путники.</p>
+      <h3>ИИ-режим (опционально)</h3>
+      <p>В настройках можно вставить API-ключ любой OpenAI-совместимой нейросети (OpenRouter, DeepSeek, OpenAI). Тогда диалоги и нестандартные действия будет описывать настоящая нейросеть — NPC станут намного живее, а мир отзывчивее.</p>
+      <p><b>Бесплатно</b>: <code>openrouter.ai</code> — зарегистрируйся, получи ключ (модель <code>meta-llama/llama-3.3-70b-instruct:free</code> бесплатна). Вставь в настройках — и играй.</p>
+      <p>Без ключа работает <b>локальный движок</b> — NPC тоже отвечают по характеру, помнят тебя, говорят по-своему.</p>
 
-      <h3>Мир живёт</h3>
-      <p>Пока ты занят — NPC старятся, женятся, рожают детей, воюют, умирают. Войны оставляют беженцев, пожары — пепелища, мор — кресты на дверях. Всё это видно на пиксельной сцене.</p>
-
-      <h3>Погода</h3>
-      <p>Ясно, облачно, дождь, гроза, туман, снег, метель, зной. Зависит от сезона и климата. Влияет на опасность и регенерацию.</p>
+      <h3>Мир</h3>
+      <p>Пространство с координатами, путь по расстоянию. Войны, моры, пожары — всё оставляет след: беженцы, пепелища, кресты на дверях. NPC старятся, женятся, рожают детей, умирают.</p>
     </div>
+  </div>
+
+  <div id="screen-settings" class="screen">
+    <div class="header"><button class="back-btn" id="btn-back-settings">←</button><h2>Настройки ИИ</h2></div>
+    <div class="body">
+      <div class="label">API-адрес</div>
+      <input class="txt" id="set-url" placeholder="https://openrouter.ai/api/v1/chat/completions">
+      <div class="hint">Любой OpenAI-совместимый endpoint. По умолчанию — OpenRouter.</div>
+
+      <div class="label">API-ключ</div>
+      <input class="txt" id="set-key" type="password" placeholder="sk-or-...">
+      <div class="hint">OpenRouter (бесплатно): openrouter.ai/keys · DeepSeek: platform.deepseek.com · OpenAI: platform.openai.com</div>
+
+      <div class="label">Модель</div>
+      <input class="txt" id="set-model" placeholder="meta-llama/llama-3.3-70b-instruct:free">
+      <div class="hint">Для OpenRouter бесплатно: meta-llama/llama-3.3-70b-instruct:free или google/gemma-2-9b-it:free</div>
+
+      <div class="label">Что использовать</div>
+      <div class="chips" id="set-use">
+        <button class="chip" data-use="off">Только локально</button>
+        <button class="chip" data-use="dialogue">ИИ для диалогов</button>
+        <button class="chip" data-use="all">ИИ везде</button>
+      </div>
+      <div class="hint">«Только локально» — без сети. «ИИ для диалогов» — NPC через нейросеть, механики локальные. «ИИ везде» — даже нестандартные действия описывает нейросеть.</div>
+
+      <div class="label">Проверка</div>
+      <button class="menu-btn" style="width:100%;background:var(--surface);" id="btn-test-ai">Проверить соединение</button>
+      <div id="test-status"></div>
+    </div>
+    <div class="footer"><button class="primary-btn" id="btn-save-settings">Сохранить</button></div>
   </div>
 
   <div id="screen-game" class="screen">
     <div id="topbar">
-      <div id="tb-date"></div>
-      <div><b id="tb-gold"></b> <button class="icon-btn" id="snd-btn">🔊</button> <button class="icon-btn" id="menu-btn">☰</button></div>
+      <div id="tb-left"></div>
+      <div id="tb-right">
+        <button class="icon-btn" id="snd-btn" title="Звук">🔊</button>
+        <button class="icon-btn" id="menu-btn" title="Меню">☰</button>
+      </div>
     </div>
     <div id="scene-wrap">
       <canvas id="scene"></canvas>
       <div id="scene-meta">
-        <div><div id="scene-loc"></div><div id="scene-sub"></div></div>
+        <div id="scene-loc"></div>
         <div id="scene-wth"></div>
       </div>
     </div>
-    <div id="artrow"><canvas id="portrait"></canvas><div id="charinfo"></div></div>
     <div id="mode-banner" class="hidden">
       <span id="mode-text"></span>
       <button id="btn-exit-dialogue">✕ Выйти</button>
     </div>
     <div id="log"></div>
     <div id="freebar">
-      <input id="free-input" placeholder="*Что ты делаешь?*">
+      <input id="free-input" placeholder="Что ты делаешь?">
       <button id="free-go">➤</button>
     </div>
-    <div id="free-hint">*иду в Альдор* · *поговорить с Бранном* · *осмотреться* · *работать* · *краду*</div>
-    <div id="actions"></div>
   </div>
 
   <div id="modal" class="modal"><div class="modal-content">
@@ -293,18 +317,58 @@ const chance = p => Math.random() < p;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function shuffle(a){ const b = a.slice(); for (let i = b.length-1; i > 0; i--) { const j = rnd(i+1); [b[i], b[j]] = [b[j], b[i]]; } return b; }
+function shuffle(a){ const b = a.slice(); for (let i = b.length-1; i > 0; i--) { const j = rnd(i+1); const t = b[i]; b[i] = b[j]; b[j] = t; } return b; }
 function hash(s){ let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
 function hpick(s, arr){ return arr[hash(s) % arr.length]; }
 function srng(seed){ let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+
+/* ================= SETTINGS ================= */
+let settings = { apiUrl:'https://openrouter.ai/api/v1/chat/completions', apiKey:'', model:'meta-llama/llama-3.3-70b-instruct:free', use:'off' };
+try { const s = JSON.parse(localStorage.getItem('ami_settings') || '{}'); settings = Object.assign(settings, s); } catch(e){}
+
+function saveSettingsToStorage(){ try { localStorage.setItem('ami_settings', JSON.stringify(settings)); } catch(e){} }
+function aiEnabledFor(what){
+  if (!settings.apiKey) return false;
+  if (settings.use === 'off') return false;
+  if (settings.use === 'dialogue') return what === 'dialogue';
+  return true;
+}
+
+/* ================= AI CALL ================= */
+async function callAI(messages, opts = {}){
+  if (!settings.apiKey) throw new Error('Нет API-ключа');
+  const url = settings.apiUrl || 'https://openrouter.ai/api/v1/chat/completions';
+  const model = settings.model || 'meta-llama/llama-3.3-70b-instruct:free';
+  const r = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + settings.apiKey,
+      'HTTP-Referer': 'https://ami-world.local',
+      'X-Title': 'Ami Text RPG'
+    },
+    body: JSON.stringify({
+      model,
+      messages,
+      max_tokens: opts.maxTokens || 250,
+      temperature: opts.temperature != null ? opts.temperature : 0.85
+    })
+  });
+  if (!r.ok){
+    const txt = await r.text().catch(() => '');
+    throw new Error('HTTP ' + r.status + ' ' + txt.slice(0, 100));
+  }
+  const j = await r.json();
+  if (!j.choices || !j.choices[0] || !j.choices[0].message) throw new Error('Пустой ответ');
+  return j.choices[0].message.content.trim();
+}
 
 /* ================= DATA ================= */
 const MONTHS = ['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
 const F_NAMES = ['Айра','Белла','Веста','Галя','Дана','Ирия','Кассия','Лира','Мира','Нора','Ориэль','Полина','Рина','Сельма','Тиэра','Уна','Фрея','Хелена','Эллис','Юна'];
 const M_NAMES = ['Альдор','Бранн','Вейл','Гарен','Дариус','Ивар','Кай','Лорен','Маркус','Никос','Орлан','Перрин','Рейн','Саймон','Торвальд','Ульрих','Фарен','Хэл','Эдрик','Юлиан'];
 const LAST = ['Ольсен','Грейвуд','Марло','Дракен','Стоун','Фокс','Винд','Торн','Кроу','Лайт','Харт','Блэк','Стар','Вулф','Рейвен','Флэйм','Фрост','Свифт','Хоук','Мун'];
-
 const WEATHER = {
   clear:{n:'Ясно',i:'☀',dg:1,rg:1,d:['Небо ясное.','Солнце светит ровно.','Тёплый ветер.']},
   cloudy:{n:'Пасмурно',i:'☁',dg:1,rg:1,d:['Серое небо.','Тучи низко.']},
@@ -315,7 +379,6 @@ const WEATHER = {
   blizzard:{n:'Метель',i:'🌪',dg:1.3,rg:.85,d:['Метель.','Ветер сбивает с ног.']},
   heat:{n:'Зной',i:'🔥',dg:1.1,rg:.95,d:['Солнце печёт.','Душно.']}
 };
-
 const RACES = [
   {id:'human',name:'Человек',desc:'Универсал.',stats:{str:1,agi:1,int:1,cha:1,wil:1,lck:1},skin:'#d8b090',hair:['#2a1a0a','#6a3a1a','#a07040','#d8d0c0']},
   {id:'elf',name:'Эльф',desc:'+Инт,+Лов,−Сил.',stats:{int:2,agi:2,str:-1,wil:1},skin:'#e8d0b8',hair:['#d8d0c0','#c9c0a0','#a8a080']},
@@ -391,7 +454,7 @@ const ITEMS = {
   plate_armor:{name:'Латы',type:'armor',def:6,desc:'Тяжёлая.'},
   potion_heal:{name:'Зелье лечения',type:'consumable',heal:20,desc:'+20 HP'},
   potion_mana:{name:'Зелье маны',type:'consumable',mana:20,desc:'+20 MP'},
-  bread:{name:'Хлеб',type:'consumable',heal:5,food:30,desc:'+5 HP'},
+  bread:{name:'Хлеб',type:'consumable',heal:5,food:30,desc:'+5 HP, утоляет голод'},
   fish:{name:'Рыба',type:'consumable',heal:3,food:25,desc:'+3 HP'},
   coin_purse:{name:'Кошель',type:'misc',desc:'Пустой.'},
   lute:{name:'Лютня',type:'misc',desc:'Для песен.'},
@@ -412,14 +475,13 @@ const ENEMIES = [
   {id:'vamp_spawn',name:'Вампир-отродье',hp:35,atk:9,def:4,xp:60,gold:30,kind:'vampire'},
   {id:'dragon',name:'Молодой дракон',hp:80,atk:14,def:7,xp:150,gold:120,kind:'dragon'}
 ];
-
 const TRAITS = [
-  {id:'brave',n:'храбрый',m:2},{id:'greedy',n:'жадный',m:0},{id:'kind',n:'добрый',m:3},
-  {id:'cruel',n:'жестокий',m:-2},{id:'shy',n:'застенчивый',m:0},{id:'proud',n:'гордый',m:1},
-  {id:'drunkard',n:'пьяница',m:1},{id:'pious',n:'набожный',m:2},{id:'flirt',n:'ветреный',m:2},
-  {id:'grumpy',n:'ворчливый',m:-3},{id:'curious',n:'любопытный',m:1},{id:'honest',n:'честный',m:1},
-  {id:'cunning',n:'хитрый',m:0},{id:'sad',n:'меланхолик',m:-4},{id:'hothead',n:'вспыльчивый',m:-2},
-  {id:'merry',n:'весельчак',m:4}
+  {id:'brave',n:'храбрый'},{id:'greedy',n:'жадный'},{id:'kind',n:'добрый'},
+  {id:'cruel',n:'жестокий'},{id:'shy',n:'застенчивый'},{id:'proud',n:'гордый'},
+  {id:'drunkard',n:'пьяница'},{id:'pious',n:'набожный'},{id:'flirt',n:'ветреный'},
+  {id:'grumpy',n:'ворчливый'},{id:'curious',n:'любопытный'},{id:'honest',n:'честный'},
+  {id:'cunning',n:'хитрый'},{id:'sad',n:'меланхолик'},{id:'hothead',n:'вспыльчивый'},
+  {id:'merry',n:'весельчак'}
 ];
 const QUIRKS = [
   'постоянно чихает','говорит с набитым ртом','собирает пуговицы','боится кур',
@@ -436,127 +498,150 @@ const BACKSTORIES = [
   'был пастухом в горах','лечил травами в лесу','пел в таверне за еду',
   'воровал на рынке в детстве','научился грамоте у монаха','видел дракона в молодости'
 ];
+const MOTIVATIONS = [
+  {k:'revenge',t:'ищет мести за убитую семью',topic:'месть'},
+  {k:'fraud',t:'продаёт поддельные зелья',topic:'торговля'},
+  {k:'love',t:'влюблён без памяти',topic:'любовь'},
+  {k:'fugitive',t:'бежит от закона',topic:'стража'},
+  {k:'search',t:'ищет пропавшего родственника',topic:'семья'},
+  {k:'herb',t:'собирает редкие травы',topic:'травы'},
+  {k:'letter',t:'несёт важное письмо',topic:'письмо'},
+  {k:'recruit',t:'хочет наняться в армию',topic:'война'},
+  {k:'beggar',t:'просит милостыню',topic:'нужда'},
+  {k:'preacher',t:'проповедует новую веру',topic:'вера'},
+  {k:'bard',t:'играет на лютне за монеты',topic:'песни'},
+  {k:'peddler',t:'торгует безделушками',topic:'товар'},
+  {k:'witness',t:'ищет свидетеля преступления',topic:'свидетель'},
+  {k:'crying',t:'плачет у дороги',topic:'горе'},
+  {k:'laugh',t:'громко хохочет',topic:'радость'},
+  {k:'mad',t:'спорит сам с собой',topic:'безумие'}
+];
 
-/* ================= NPC SPEECH ================= */
+/* ================= SPEECH TEMPLATES ================= */
 const SPEECH = {
-  peasant:{
-    g:['Здорово, {p}.','Эй, {p}, чего надо?','Ох, {p}... дни-то тяжёлые.'],
-    t:['Урожай нынче {topic}.','Батрак я, {p}, мне бы хлеба да каши.','{rumor} Вот ведь дела-то.'],
-    thx:['Спасибо, {p}, век не забуду!','Добро-то! Спасибо.'],
-    ang:['Пошёл вон, {p}!','Не трожь меня, а то как дам!'],
-    fo:['Ой, {p}... я ж не барышня... *краснеет*','Хи-хи... ты славный, {p}.'],
-    fn:['Тьфу! Иди проспись, {p}.','Мне бы жениха с землёй, а не тебя.']
+  peasant: {
+    g: ['Здорово, {p}.','Эй, {p}, чего надо?','Ох, {p}... дни-то тяжёлые.','Здрав будь, {p}.'],
+    t: ['Урожай нынче {topic}.','Батрак я, {p}, мне бы хлеба да каши.','{rumor} Вот ведь дела-то.','Спина болит — работать не могу.'],
+    thx: ['Спасибо, {p}, век не забуду!','Добро-то! Спасибо.','Вот это по-нашему.'],
+    ang: ['Пошёл вон, {p}!','Не трожь меня, а то как дам!','Уходи подобру-поздорову!'],
+    fo: ['Ой, {p}... я ж не барышня... *краснеет*','Хи-хи... ты славный, {p}.','Да ну тебя... *смущается*'],
+    fn: ['Тьфу! Иди проспись, {p}.','Мне бы жениха с землёй, а не тебя.','Не до тебя, {p}.'],
+    ask: ['А ты откуда будешь, {p}?','А сам-то чем живёшь?','Что, в бегах, али как?','А ты чей будешь-то?']
   },
-  noble:{
-    g:['Мой почтительный поклон, {p}.','Рад вас видеть, {p}.'],
-    t:['Положение дел, увы, {topic}.','Двор полон интриг, {p}. {rumor}','Честь семьи превыше всего, не находите?'],
-    thx:['Вы оказали услугу, {p}. Я в долгу.','Благодарю, {p}. Это благородно.'],
-    ang:['Извольте покинуть меня, {p}!','Ваша дерзость непростительна!'],
-    fo:['Вы умеете очаровать, {p}...','Моё сердце редко тает, но вы...'],
-    fn:['Фамильярность неуместна, {p}.','Вы забываетесь.']
+  noble: {
+    g: ['Мой почтительный поклон, {p}.','Рад вас видеть, {p}.','А, {p}. Приятная встреча.'],
+    t: ['Положение дел, увы, {topic}.','Двор полон интриг, {p}. {rumor}','Честь семьи превыше всего, не находите?'],
+    thx: ['Вы оказали услугу, {p}. Я в долгу.','Благодарю, {p}. Это благородно.'],
+    ang: ['Извольте покинуть меня, {p}!','Ваша дерзость непростительна!'],
+    fo: ['Вы умеете очаровать, {p}...','Моё сердце редко тает, но вы...'],
+    fn: ['Фамильярность неуместна, {p}.','Вы забываетесь.'],
+    ask: ['Позвольте спросить, {p} — откуда вы родом?','Вы, я вижу, не из простых. Кто ваш род?','Чем вы промышляете, {p}?']
   },
-  ruler:{
-    g:['Говори, {p}. Мы слушаем.','Кто таков? А, {p}. Подойди.'],
-    t:['Держава наша {topic}.','Корона тяжела, {p}. {rumor}','Народ ждёт мудрости, {p}.'],
-    thx:['Корона помнит услуги, {p}.','Ты заслужил нашу милость.'],
-    ang:['Стража! Взять наглеца!','Ты смеешь, {p}?!'],
-    fo:['Дерзко... но трону не чужды страсти.','Ты играешь с огнём, {p}.'],
-    fn:['Держи себя в руках. Это трон, не трактир.']
+  ruler: {
+    g: ['Говори, {p}. Мы слушаем.','Кто таков? А, {p}. Подойди.','{p}. Твоё имя нам знакомо.'],
+    t: ['Держава наша {topic}.','Корона тяжела, {p}. {rumor}','Народ ждёт мудрости, {p}.'],
+    thx: ['Корона помнит услуги, {p}.','Ты заслужил нашу милость.'],
+    ang: ['Стража! Взять наглеца!','Ты смеешь, {p}?!'],
+    fo: ['Дерзко... но трону не чужды страсти.','Ты играешь с огнём, {p}.'],
+    fn: ['Держи себя в руках. Это трон, не трактир.'],
+    ask: ['Чего ты ищешь при дворе, {p}?','Ты пришёл просить или предлагать?','Какое дело привело тебя к трону?']
   },
-  merchant:{
-    g:['О, {p}! Заходи, всё по честной цене!','{p}, друг мой! Товар есть!'],
-    t:['Торговля идёт {topic}.','{rumor} На этом можно заработать!'],
-    thx:['Вот это по-деловому! Спасибо!','Запишу в книгу добрых клиентов.'],
-    ang:['Вор! Караул! {p} грабит!','Пошёл прочь от товара!'],
-    fo:['А ты выгодная партия, {p}...','Сердце занято... но для тебя скидка.'],
-    fn:['Не мешай торговле, {p}.','Любовь любовью, товар по расписанию.']
+  merchant: {
+    g: ['О, {p}! Заходи, всё по честной цене!','{p}, друг мой! Товар есть!','Деньги не спят, {p}.'],
+    t: ['Торговля идёт {topic}.','{rumor} На этом можно заработать!','Спрос рождает предложение, {p}.'],
+    thx: ['Вот это по-деловому! Спасибо!','Запишу в книгу добрых клиентов.'],
+    ang: ['Вор! Караул! {p} грабит!','Пошёл прочь от товара!'],
+    fo: ['А ты выгодная партия, {p}...','Сердце занято... но для тебя скидка.'],
+    fn: ['Не мешай торговле, {p}.','Любовь любовью, товар по расписанию.'],
+    ask: ['А что тебе по карману, {p}?','Может, что купить хочешь?','С чем пришёл, {p} — продать или купить?']
   },
-  soldier:{
-    g:['Стой. Кто идёт? А, {p}. Проходи.','{p}. Порядок есть порядок.'],
-    t:['Служба {topic}. Приказ есть приказ.','{rumor} Готовимся к худшему.'],
-    thx:['Служу! Спасибо, {p}.','Запомню. Солдат слова не бросает.'],
-    ang:['Руки прочь! Ещё шаг — применю силу!','Ты задержан, {p}!'],
-    fo:['Устав не регламентирует... но я не против.','Ты мне нравишься. Только тс-с.'],
-    fn:['Отставить, {p}. Я на службе.']
+  soldier: {
+    g: ['Стой. Кто идёт? А, {p}. Проходи.','{p}. Порядок есть порядок.','Здорово, {p}. Служба идёт.'],
+    t: ['Служба {topic}. Приказ есть приказ.','{rumor} Готовимся к худшему.','Клинок наточен, щит крепок.'],
+    thx: ['Служу! Спасибо, {p}.','Запомню. Солдат слова не бросает.'],
+    ang: ['Руки прочь! Ещё шаг — применю силу!','Ты задержан, {p}!'],
+    fo: ['Устав не регламентирует... но я не против.','Ты мне нравишься. Только тс-с.'],
+    fn: ['Отставить, {p}. Я на службе.'],
+    ask: ['С какой целью в городе, {p}?','Ты не из беглых будешь?','Что-то ты зачастил сюда...']
   },
-  priest:{
-    g:['Свет да пребудет с тобой, {p}.','Мир тебе, {p}.'],
-    t:['Паства ропщет: {topic}.','{rumor} Молимся о мире.','Гордыня — корень зла, {p}.'],
-    thx:['Благодарю. Свет воздаст тебе.','Добро записано в Книге.'],
-    ang:['Одумайся! Тьма не спасёт!','Святотатство! Прочь!'],
-    fo:['Плотские чувства... но сердце не камень.','Я должен молиться об искушении...'],
-    fn:['Уйми страсти, {p}. Иди с миром.']
+  priest: {
+    g: ['Свет да пребудет с тобой, {p}.','Мир тебе, {p}.','Дитя моё, {p}. Что привело?'],
+    t: ['Паства ропщет: {topic}.','{rumor} Молимся о мире.','Гордыня — корень зла, {p}.'],
+    thx: ['Благодарю. Свет воздаст тебе.','Добро записано в Книге.'],
+    ang: ['Одумайся! Тьма не спасёт!','Святотатство! Прочь!'],
+    fo: ['Плотские чувства... но сердце не камень.','Я должен молиться об искушении...'],
+    fn: ['Уйми страсти, {p}. Иди с миром.'],
+    ask: ['Не тяготит ли душу грех, {p}?','Ты крещён в вере нашей?','О чём молишься по ночам, {p}?']
   },
-  mage:{
-    g:['Хм? А, {p}. Ты нарушил концентрацию.','{p}. Любопытная аура.'],
-    t:['Потоки маны {topic}.','{rumor} Это неспроста.','Реальность тоньше, чем кажется.'],
-    thx:['Благодарю. Неожиданно приятно.','Ты помог исследованию. Я в долгу.'],
-    ang:['Не трогай артефакты! Испепелю!','Прочь, невежда!'],
-    fo:['Сердечная резонанция... интересно.','Ты смутил мой разум... приятно.'],
-    fn:['Мои чувства заняты наукой.']
+  mage: {
+    g: ['Хм? А, {p}. Ты нарушил концентрацию.','{p}. Любопытная аура.','Приветствую. Звёзды беспокойны.'],
+    t: ['Потоки маны {topic}.','{rumor} Это неспроста.','Реальность тоньше, чем кажется.'],
+    thx: ['Благодарю. Неожиданно приятно.','Ты помог исследованию. Я в долгу.'],
+    ang: ['Не трогай артефакты! Испепелю!','Прочь, невежда!'],
+    fo: ['Сердечная резонанция... интересно.','Ты смутил мой разум... приятно.'],
+    fn: ['Мои чувства заняты наукой.'],
+    ask: ['Ты чувствуешь магию вокруг, {p}?','Сколько тебе лет, {p}? Судя по ауре — не много.','Ты не из Ордена? Откуда знание?']
   },
-  thief:{
-    g:['Тс-с, {p}. Не шуми. Чё надо?','О, {p}. Свои?'],
-    t:['Дела идут {topic}.','{rumor} Скоро будет работа.','Стража нынче злая. Не попадись.'],
-    thx:['Тебе — верну, {p}.','Своих не забываем.'],
-    ang:['Шухер! {p} крыса!','Не пали контору, а то зарежу!'],
-    fo:['Опасная натура... мне нравится.','Крадёшь сердца? Профессионал.'],
-    fn:['Не до того, {p}. Дела.']
+  thief: {
+    g: ['Тс-с, {p}. Не шуми. Чё надо?','О, {p}. Свои?','Смотри по сторонам. Тут уши.'],
+    t: ['Дела идут {topic}.','{rumor} Скоро будет работа.','Стража нынче злая. Не попадись.'],
+    thx: ['Тебе — верну, {p}.','Своих не забываем.'],
+    ang: ['Шухер! {p} крыса!','Не пали контору, а то зарежу!'],
+    fo: ['Опасная натура... мне нравится.','Крадёшь сердца? Профессионал.'],
+    fn: ['Не до того, {p}. Дела.'],
+    ask: ['Ты за делом или так, поглазеть?','На дело пойдёшь, {p}? Доля честная.','Ты где промышляешь, {p}?']
   },
-  bard:{
-    g:['О, {p}! Муза шепчет твоё имя!','Слушай, я сложил куплет!'],
-    t:['В песнях поют: {topic}.','{rumor} Отличная строфа!','Мир — сцена, мы — актёры.'],
-    thx:['Спасибо! Ты войдёшь в песню!','Щедрость — сестра таланта!'],
-    ang:['Диссонанс! Уйди, ты портишь мелодию!','Твоя душа глуха!'],
-    fo:['Ты — припев моей песни...','Дуэт сердец! Ах!'],
-    fn:['Эта песня не для тебя.']
+  bard: {
+    g: ['О, {p}! Муза шепчет твоё имя!','Слушай, я сложил куплет!','{p}! Герой моей баллады?'],
+    t: ['В песнях поют: {topic}.','{rumor} Отличная строфа!','Мир — сцена, мы — актёры.'],
+    thx: ['Спасибо! Ты войдёшь в песню!','Щедрость — сестра таланта!'],
+    ang: ['Диссонанс! Уйди, ты портишь мелодию!','Твоя душа глуха!'],
+    fo: ['Ты — припев моей песни...','Дуэт сердец! Ах!'],
+    fn: ['Эта песня не для тебя.'],
+    ask: ['А что ты за герой будешь, {p}?','Спой со мной, {p}?','Твоя история — для баллады?']
   },
-  guard:{
-    g:['Стой! Кто идёт? А, {p}. Проходи.','Именем закона! Что надо?'],
-    t:['Порядок превыше всего.','{rumor} Слышал, беглый каторжник объявился.'],
-    thx:['Служба. Спасибо, {p}.','Запомню.'],
-    ang:['Стой! Ты арестован!','Именем короля, сдавайся!'],
-    fo:['Не по уставу... но ты мне нравишься.','Только тихо.'],
-    fn:['Не при исполнении, {p}.']
+  guard: {
+    g: ['Стой! Кто идёт? А, {p}. Проходи.','Именем закона! Что надо?','{p}. Стой, я тебя знаю?'],
+    t: ['Порядок превыше всего.','{rumor} Слышал, беглый каторжник объявился.','Нынче тихо. Тьфу-тьфу.'],
+    thx: ['Служба. Спасибо, {p}.','Запомню.'],
+    ang: ['Стой! Ты арестован!','Именем короля, сдавайся!'],
+    fo: ['Не по уставу... но ты мне нравишься.','Только тихо, {p}.'],
+    fn: ['Не при исполнении, {p}.'],
+    ask: ['Документы есть, {p}?','Зачем пожаловал в город?','Что-то ты мне не нравишься, {p}.']
   },
-  beggar:{
-    g:['Подайте, Христа ради...','Копеечку, {p}...'],
-    t:['Видел я, как казначей крадёт.','Война всех разорила.'],
-    thx:['О, спасибо! Благослови тебя Бог!','Вот это по-христиански.'],
-    ang:['Пошёл ты!','Не твоего ума дело!'],
-    fo:['Хи-хи... я не по этой части.','Ты добрый, {p}.'],
-    fn:['Некогда, {p}.']
+  beggar: {
+    g: ['Подайте, Христа ради...','Копеечку, {p}...','Монетку, добрый человек...'],
+    t: ['Видел я, как казначей крадёт.','Война всех разорила.','Были и у меня деньги, были...'],
+    thx: ['О, спасибо! Благослови тебя Бог!','Вот это по-христиански.'],
+    ang: ['Пошёл ты!','Не твоего ума дело!'],
+    fo: ['Хи-хи... я не по этой части.','Ты добрый, {p}.'],
+    fn: ['Некогда, {p}.'],
+    ask: ['А у тебя есть хоть монетка, {p}?','Ты сам-то не бедствуешь?','Откуда идёшь, {p}?']
   },
-  vampire:{
-    g:['Смертный...','Кровь твоя пахнет сладко.'],
-    t:['Века не меняют ничего.','Я помню времена до твоей прабабки.','Смерть — это скучно.'],
-    thx:['Забавно. Благодарю.','Ты удивил меня, смертный.'],
-    ang:['Ты пожалеешь!','Я выпью тебя до дна!'],
-    fo:['О, редкий гость. Заходи, здесь уютно.','Ты мне нравишься. Не бойся, я не кусаюсь... часто.'],
-    fn:['Я старше твоих чувств.']
+  vampire: {
+    g: ['Смертный...','Кровь твоя пахнет сладко.','Ты забрёл не туда.'],
+    t: ['Века не меняют ничего.','Я помню времена до твоей прабабки.','Смерть — это скучно.'],
+    thx: ['Забавно. Благодарю.','Ты удивил меня, смертный.'],
+    ang: ['Ты пожалеешь!','Я выпью тебя до дна!'],
+    fo: ['О, редкий гость. Заходи, здесь уютно.','Ты мне нравишься. Не бойся, я не кусаюсь... часто.'],
+    fn: ['Я старше твоих чувств.'],
+    ask: ['Ты боишься, {p}? Чувствую по пульсу.','Зачем пришёл, {p}? Или тебя привело любопытство?','Твоя кровь... откуда ты?']
   },
-  child:{
-    g:['Ой, дядя {p}!','Ты кто? {p}? Хи-хи!'],
-    t:['Я вырасту и стану героем!','Мама говорит, {topic}.'],
-    thx:['Ура! Спасибо, {p}!','Ты добрый!'],
-    ang:['Мама!! Этот {p} плохой!','Уйди, злой!'],
-    fo:['Фу, целоваться! Гадость!','Хи-хи, ты смешной.'],
-    fn:['Я скажу маме!']
-  },
-  default:{
-    g:['Здравствуй.','Что надо?'],
-    t:['Так, ничего особенного.','{rumor}'],
-    thx:['Спасибо.'],
-    ang:['Уходи!'],
-    fo:['Не сейчас.'],
-    fn:['Не до тебя.']
+  default: {
+    g: ['Здравствуй.','Что надо?'],
+    t: ['Так, ничего особенного.','{rumor}'],
+    thx: ['Спасибо.'],
+    ang: ['Уходи!'],
+    fo: ['Не сейчас.'],
+    fn: ['Не до тебя.'],
+    ask: ['А ты кто будешь?']
   }
 };
 
 /* ================= DIALOG INTENTS ================= */
 const DIALOG_INTENTS = [
-  {id:'greet',p:['привет','здравствуй','добрый день','добрый вечер','доброе утро','здорово','приветствую','хай','салют']},
-  {id:'farewell',p:['пока','прощай','до встречи','увидимся','бывай','до свидания','счастливо','покеда','уйти','выйти','хватит']},
+  {id:'greet',p:['привет','здравствуй','добрый день','добрый вечер','доброе утро','здорово','приветствую','хай','салют','здарова']},
+  {id:'farewell',p:['пока','прощай','до встречи','увидимся','бывай','до свидания','счастливо','покеда','уйти','выйти','хватит','отстань']},
   {id:'thanks',p:['спасибо','благодарю','спс','пасиб','благодарствую']},
   {id:'askName',p:['как тебя зовут','как твое имя','как твоё имя','кто ты','представься','твоё имя','как вас зовут','как звать']},
   {id:'askLife',p:['как дела','как жизнь','как ты','как оно','как поживаешь','как живёшь','как живешь','как сам','как сама']},
@@ -577,26 +662,27 @@ const DIALOG_INTENTS = [
 
 /* ================= WORLD VERBS ================= */
 const WORLD_VERBS = [
-  {a:'travel',p:['иду в','идти в','пойти в','отправиться в','еду в','двигаюсь в','путь в','в путь']},
-  {a:'talk',p:['поговорить с','поговорить','сказать','спросить','обратиться','окликнуть']},
+  {a:'travel',p:['иду в','идти в','пойти в','отправиться в','еду в','двигаюсь в','путь в','в путь','идти по дороге','иду по дороге']},
+  {a:'talk',p:['поговорить с','поговорить','сказать','спросить','обратиться','окликнуть','подойти к']},
   {a:'look',p:['осмотреться','оглядеться','где я','что вокруг','что здесь','что тут','озираюсь','глянуть']},
   {a:'work',p:['работать','поработать','заработать','трудиться','ищу работу','наняться']},
   {a:'rest',p:['отдохнуть','поспать','передохнуть','прилечь','отдыхаю']},
-  {a:'explore',p:['исследовать','поискать','поискать','обследовать','обыскать','бродить','побродить','идти по дороге']},
+  {a:'explore',p:['исследовать','поискать','обследовать','обыскать','бродить','побродить']},
   {a:'eat',p:['поесть','съесть','пожрать','покушать','перекусить','выпить']},
   {a:'attack',p:['атакую','нападаю','убить','убиваю','бью','ударить','режу','стреляю']},
   {a:'steal',p:['украсть','краду','стащить','обокрасть','обчистить','срезать кошель']},
   {a:'burn',p:['поджечь','сжечь','поджигаю','зажечь','спалить']},
   {a:'pray',p:['помолиться','молиться','молюсь','поклониться']},
-  {a:'shop',p:['магазин','лавка','купить','торговля','рынок','лавочник']},
+  {a:'shop',p:['магазин','лавка','купить','рынок','лавочник']},
   {a:'map',p:['карта','карту','покажи карту','покажи земли']},
   {a:'inventory',p:['инвентарь','сумка','вещи','что у меня','мои вещи']},
-  {a:'wait',p:['ждать','подождать','стою','сижу']},
-  {a:'help',p:['помощь','справка','как играть','что делать']},
+  {a:'sheet',p:['персонаж','статы','характеристики','кто я','обо мне']},
+  {a:'wait',p:['ждать','подождать','стою','сижу','пропустить день']},
+  {a:'help',p:['помощь','справка','как играть','что делать','команды']},
   {a:'history',p:['хроники','история','летопись']},
   {a:'check',p:['кто здесь','кто рядом','кто тут']},
   {a:'perform',p:['спеть','станцевать','сыграть','выступить','спою','станцую']},
-  {a:'pray_loc',p:['молитва']}
+  {a:'sleep',p:['ночевать','переночевать','лечь спать']}
 ];
 
 /* ================= STATE ================= */
@@ -605,6 +691,7 @@ let NPC_ID = 1;
 let selGender = 'm', selRace = 'human', selClass = 'warrior', selOrigin = 'peasant', selDream = 'survive';
 let combat = null;
 let audioCtx = null, soundOn = true;
+let thinking = false;
 
 const $ = id => document.getElementById(id);
 const logEl = $('log');
@@ -716,9 +803,7 @@ function makeNPC(opts = {}){
   const role = opts.role || 'peasant';
   const age = opts.age != null ? opts.age : ri(18, 55);
   return {
-    id: NPC_ID++,
-    name: first + ' ' + last,
-    firstName: first, lastName: last,
+    id: NPC_ID++, name: first + ' ' + last, firstName: first, lastName: last,
     gender, raceId: pick(RACES).id, classId: pick(CLASSES).id,
     ageMonths: age * 12, role,
     factionId: opts.factionId || null,
@@ -731,8 +816,11 @@ function makeNPC(opts = {}){
     traits: shuffle(TRAITS).slice(0, 2).map(t => t.id),
     quirk: pick(QUIRKS),
     backstory: pick(BACKSTORIES),
+    motivation: pick(MOTIVATIONS).k,
     mood: ri(-20, 30),
     memory: [],
+    conversation: [],  // история диалога с игроком
+    recentReplies: [], // избегание повторов
     isRefugee: !!opts.isRefugee,
     fromLocation: opts.fromLocation || null
   };
@@ -844,7 +932,6 @@ function makePlayer(o){
     equipment: { weapon: (c.startItems || [])[0] || null, armor: null },
     spouseId: null, childrenIds: [],
     alive: true, level: 1, xp: 0,
-    journey: null,
     talkingTo: null
   };
 }
@@ -969,7 +1056,6 @@ function killNPC(n, why){
 function tickWorld(){
   const w = game.world;
   const p = game.player;
-  // NPC aging + death
   for (const n of w.npcs){
     if (!n.alive) continue;
     n.ageMonths++;
@@ -979,7 +1065,6 @@ function tickWorld(){
     if (age > 85) dc += .08;
     if (chance(dc)) killNPC(n, 'старость');
   }
-  // Births
   for (const n of w.npcs){
     if (!n.alive || n.gender !== 'f' || n.spouseId == null) continue;
     const sp = w.npcs.find(x => x.id === n.spouseId);
@@ -996,12 +1081,9 @@ function tickWorld(){
       n.childrenIds.push(child.id);
       sp.childrenIds.push(child.id);
       w.npcs.push(child);
-      n.mood += 25;
-      sp.mood += 25;
       if (chance(.3)) addWorldEvent(`Родился ребёнок: ${child.name}.`);
     }
   }
-  // Marriages
   const singles = w.npcs.filter(n => n.alive && n.spouseId == null &&
     n.ageMonths >= 216 && n.ageMonths <= 600 && n.role !== 'vampire');
   if (singles.length > 4 && chance(.08)){
@@ -1010,11 +1092,9 @@ function tickWorld(){
     if (bs.length){
       const b = pick(bs);
       a.spouseId = b.id; b.spouseId = a.id;
-      a.mood += 30; b.mood += 30;
       if (chance(.35)) addWorldEvent(`Свадьба: ${a.name} и ${b.name}.`);
     }
   }
-  // Faction simulation
   for (const f of w.factions){
     f.army = clamp(f.army + ri(-2, 3), 10, 150);
     f.wealth = clamp(f.wealth + ri(-2, 3), 10, 150);
@@ -1070,24 +1150,19 @@ function tickWorld(){
       }
     }
   }
-  // Ruined locations: NPCs die
   for (const loc of w.locations){
     if (loc.state === 'ruined' && chance(.5)){
       const here = w.npcs.filter(n => n.alive && n.locationId === loc.id);
       if (here.length) killNPC(pick(here), 'разорение');
     }
   }
-  // Prosperity drift
   for (const l of w.locations){
     const f = l.faction ? w.factions.find(x => x.id === l.faction) : null;
     if (f && f.atWarWith.length) l.prosperity = Math.max(10, l.prosperity - ri(0, 2));
     else l.prosperity = Math.min(95, l.prosperity + ri(0, 2));
   }
-  // Wanted decays
   Object.keys(p.wanted).forEach(k => { p.wanted[k] = Math.max(0, p.wanted[k] - ri(2, 6)); });
-  // Random event
   if (chance(.35)) randomWorldEvent();
-  // Player aging
   p.ageMonths++;
   const we = wth();
   if (p.sick <= 0 && p.hunger < 80) p.hp = Math.min(p.hpMax, p.hp + Math.round(we.rg));
@@ -1178,7 +1253,7 @@ function buildLocationBlock(loc){
   lines.push(`<div class="log-weather">[${w.i} ${w.n}] ${pick(w.d)}</div>`);
   if (loc.refugees > 0) lines.push(`<div style="color:#8ab4d8">У дороги — палатки беженцев (${loc.refugees} чел.).</div>`);
   if (loc.burning > 0) lines.push(`<div style="color:#e0705f">Город горит. Дым поднимается к небу.</div>`);
-  if (loc.sick > 0) lines.push(`<div style="color:#e0705f">В воздухе — запах хвори. Моровые знаки на дверях.</div>`);
+  if (loc.sick > 0) lines.push(`<div style="color:#e0705f">В воздухе — запах хвори.</div>`);
   if (fac){
     if (loc.state !== 'ruined') lines.push(`<div class="log-npc">Местные приветствуют: «${esc(fac.greet)}»</div>`);
     if (fac.atWarWith.length){
@@ -1186,20 +1261,17 @@ function buildLocationBlock(loc){
       if (e) lines.push(`<div class="log-event">Ходят слухи: ${esc(fac.name)} воюет с ${esc(e.name)}.</div>`);
     }
   }
-  // NPCs here
   const npcs = game.world.npcs.filter(n => n.alive && n.locationId === loc.id);
   if (npcs.length){
     const roles = {};
     for (const n of npcs) roles[n.role] = (roles[n.role] || 0) + 1;
     const parts = Object.entries(roles).map(([r, c]) => `${c} ${roleName(r)}`).join(', ');
     lines.push(`<div class="log-npc-list">Здесь ты видишь: ${parts}.</div>`);
-    // Name up to 3 visible
     const shown = shuffle(npcs).slice(0, 3);
     if (shown.length){
       lines.push(`<div class="log-npc-list">Имена: ${shown.map(n => esc(n.firstName) + ' (' + roleName(n.role) + ')').join(', ')}.</div>`);
     }
   }
-  // Roads with distances
   const roads = (loc.connections || []).map(findLoc).filter(Boolean);
   if (roads.length){
     lines.push(`<div style="margin-top:6px;color:#e0a83c;font-weight:600">Отсюда ведут дороги:</div>`);
@@ -1215,27 +1287,25 @@ function addLocationDescription(loc){
   addBlock(buildLocationBlock(loc), 'loc');
 }
 
-/* ================= SCENE RENDERER (PIXEL ART) ================= */
+/* ================= SCENE (PIXEL ART) ================= */
 function resizeScene(){
   const c = $('scene');
   const w = $('scene-wrap');
-  const W = 80, H = 45;
-  c.width = W; c.height = H;
+  c.width = 80; c.height = 27;
   drawScene();
 }
 function drawScene(){
+  if (!game) return;
   const c = $('scene');
   const ctx = c.getContext('2d');
-  const W = 80, H = 45;
+  const W = 80, H = 27;
   ctx.imageSmoothingEnabled = false;
-  if (!game) return;
   const loc = currentLoc();
   const wt = (game.weather || {}).type || 'clear';
   const season = seasonOf(game.month);
   const rng = srng(hash(loc.id + wt + season));
-  const H0 = 28; // horizon
+  const H0 = 18;
 
-  // Sky
   let sky1, sky2, sun;
   if (wt === 'clear'){
     if (season === 'winter'){ sky1 = '#2a3a5a'; sky2 = '#4a5a7a'; sun = '#ffe8a8'; }
@@ -1249,246 +1319,181 @@ function drawScene(){
   else if (wt === 'blizzard'){ sky1 = '#4a5462'; sky2 = '#8a94a2'; sun = '#eef'; }
   else if (wt === 'heat'){ sky1 = '#5a3a2a'; sky2 = '#c48a4a'; sun = '#ffd868'; }
 
-  ctx.fillStyle = sky1; ctx.fillRect(0, 0, W, Math.floor(H * 0.35));
-  ctx.fillStyle = sky2; ctx.fillRect(0, Math.floor(H * 0.35), W, H0 - Math.floor(H * 0.35));
+  ctx.fillStyle = sky1; ctx.fillRect(0, 0, W, 10);
+  ctx.fillStyle = sky2; ctx.fillRect(0, 10, W, H0 - 10);
 
-  // Sun / moon
   if (wt !== 'storm' && wt !== 'fog'){
     ctx.fillStyle = sun;
-    ctx.fillRect(58, 6, 4, 4);
-    ctx.fillRect(57, 7, 6, 2);
-    ctx.fillRect(59, 5, 2, 6);
+    ctx.fillRect(60, 4, 3, 3); ctx.fillRect(59, 5, 5, 1);
   }
 
   // Far silhouette
-  ctx.fillStyle = 'rgba(0,0,0,0.4)';
+  ctx.fillStyle = 'rgba(0,0,0,0.45)';
   if (['mountains','wastes','mine'].includes(loc.kind)){
-    for (let i = 0; i < 4; i++){
-      const px = i * 22 + rng() * 6;
-      const ph = 10 + Math.floor(rng() * 8);
+    for (let i = 0; i < 3; i++){
+      const px = i * 28 + rng() * 6;
+      const ph = 8 + Math.floor(rng() * 6);
       for (let dy = 0; dy < ph; dy++){
-        const w = Math.max(1, Math.floor((ph - dy) * 1.5));
-        ctx.fillRect(Math.floor(px + (ph - dy) * .75), H0 - dy, w, 1);
+        const w = Math.max(1, Math.floor((ph - dy) * 1.4));
+        ctx.fillRect(Math.floor(px + (ph - dy) * .7), H0 - dy, w, 1);
       }
     }
   } else if (loc.kind === 'forest'){
-    for (let i = 0; i < 10; i++){
-      const px = i * 8 + rng() * 3;
-      const ph = 8 + Math.floor(rng() * 6);
-      ctx.fillRect(px, H0 - ph, 2, ph);
-      ctx.fillRect(px - 2, H0 - ph - 4, 6, 4);
-    }
-  } else if (['capital','town'].includes(loc.kind)){
     for (let i = 0; i < 8; i++){
       const px = i * 10 + rng() * 3;
-      const ph = 6 + Math.floor(rng() * 8);
-      ctx.fillRect(px, H0 - ph, 8, ph);
+      const ph = 6 + Math.floor(rng() * 5);
+      ctx.fillRect(px, H0 - ph, 2, ph);
+      ctx.fillRect(px - 2, H0 - ph - 3, 6, 3);
+    }
+  } else if (['capital','town'].includes(loc.kind)){
+    for (let i = 0; i < 6; i++){
+      const px = i * 14 + rng() * 3;
+      const ph = 5 + Math.floor(rng() * 7);
+      ctx.fillRect(px, H0 - ph, 7, ph);
     }
   } else if (loc.kind === 'ruins'){
-    for (let i = 0; i < 6; i++){
-      const px = i * 13 + rng() * 4;
-      const ph = 5 + Math.floor(rng() * 9);
-      ctx.fillRect(px, H0 - ph, 4, ph);
+    for (let i = 0; i < 5; i++){
+      const px = i * 16 + rng() * 4;
+      const ph = 4 + Math.floor(rng() * 8);
+      ctx.fillRect(px, H0 - ph, 3, ph);
     }
   } else if (loc.kind === 'temple'){
-    ctx.fillRect(20, H0 - 12, 40, 12);
-    ctx.fillRect(30, H0 - 18, 20, 6);
-    ctx.fillRect(39, H0 - 24, 2, 6);
+    ctx.fillRect(25, H0 - 10, 30, 10);
+    ctx.fillRect(35, H0 - 15, 10, 5);
+    ctx.fillRect(39, H0 - 19, 2, 4);
+  } else if (loc.kind === 'port' || loc.kind === 'swamp'){
+    // structures
+    if (loc.kind === 'port'){
+      ctx.fillRect(8, H0 - 4, 14, 3);
+      ctx.fillRect(14, H0 - 12, 2, 8);
+    }
   }
 
   // Ground
-  let g1 = '#3a3226', g2 = '#1a1408';
-  if (loc.kind === 'desert'){ g1 = '#c8a878'; g2 = '#8a6a3a'; }
-  else if (loc.kind === 'wastes' || wt === 'snow' || wt === 'blizzard'){ g1 = '#c8d0d8'; g2 = '#8a94a2'; }
-  else if (loc.kind === 'forest'){ g1 = '#2a4a2a'; g2 = '#141a08'; }
-  else if (loc.kind === 'ruins'){ g1 = '#2a2430'; g2 = '#141018'; }
-  else if (loc.kind === 'swamp'){ g1 = '#2a3a1a'; g2 = '#1a2a08'; }
+  let g1 = '#3a3226';
+  if (loc.kind === 'desert'){ g1 = '#c8a878'; }
+  else if (loc.kind === 'wastes' || wt === 'snow' || wt === 'blizzard'){ g1 = '#c8d0d8'; }
+  else if (loc.kind === 'forest'){ g1 = '#2a4a2a'; }
+  else if (loc.kind === 'ruins'){ g1 = '#2a2430'; }
+  else if (loc.kind === 'swamp'){ g1 = '#2a3a1a'; }
   ctx.fillStyle = g1; ctx.fillRect(0, H0, W, H - H0);
 
-  // Water (port/swamp)
+  // Water
   if (loc.kind === 'port' || loc.kind === 'swamp'){
-    const wc = loc.kind === 'swamp' ? '#2a3a24' : '#1a3a5a';
-    ctx.fillStyle = wc; ctx.fillRect(0, H0 + 4, W, H - H0 - 4);
+    ctx.fillStyle = loc.kind === 'swamp' ? '#2a3a24' : '#1a3a5a';
+    ctx.fillRect(0, H0 + 3, W, H - H0 - 3);
     ctx.fillStyle = 'rgba(180,210,240,0.15)';
-    for (let y = H0 + 6; y < H; y += 3){
-      for (let x = 0; x < W; x += 6){
-        if ((x + y) % 2 === 0) ctx.fillRect(x, y, 4, 1);
+    for (let y = H0 + 4; y < H; y += 2){
+      for (let x = 0; x < W; x += 5){
+        if ((x + y) % 2 === 0) ctx.fillRect(x, y, 3, 1);
       }
     }
   }
 
   // Mid structures
-  drawMidStructures(ctx, W, H, H0, loc, rng);
-
-  // Weather
-  drawWeather(ctx, W, H, wt, rng);
-
-  // State overlays
-  drawStateOverlays(ctx, W, H, H0, loc, rng);
-}
-
-function drawMidStructures(ctx, W, H, H0, loc, rng){
   if (loc.kind === 'capital'){
-    ctx.fillStyle = '#5a5a5a'; ctx.fillRect(30, H0 - 16, 8, 16);
-    ctx.fillStyle = '#4a4a4a'; ctx.fillRect(28, H0 - 18, 12, 2);
-    ctx.fillStyle = '#e0a83c'; ctx.fillRect(33, H0 - 20, 2, 2);
-    ctx.fillStyle = '#6a6a6a'; ctx.fillRect(8, H0 - 8, 10, 8);
-    ctx.fillStyle = '#3a3a3a'; ctx.fillRect(10, H0 - 5, 2, 3); ctx.fillRect(14, H0 - 5, 2, 3);
-    ctx.fillStyle = '#7a4a2a'; ctx.fillRect(50, H0 - 10, 12, 10);
-    ctx.fillStyle = '#8a5a3a'; ctx.fillRect(50, H0 - 12, 12, 2);
+    ctx.fillStyle = '#5a5a5a'; ctx.fillRect(30, H0 - 12, 6, 12);
+    ctx.fillStyle = '#e0a83c'; ctx.fillRect(32, H0 - 14, 2, 2);
+    ctx.fillStyle = '#6a6a6a'; ctx.fillRect(8, H0 - 6, 8, 6);
+    ctx.fillStyle = '#7a4a2a'; ctx.fillRect(50, H0 - 8, 10, 8);
+    ctx.fillStyle = '#8a5a3a'; ctx.fillRect(50, H0 - 10, 10, 2);
   } else if (loc.kind === 'port'){
-    ctx.fillStyle = '#3a2a1a'; ctx.fillRect(15, H0 - 6, 20, 4);
-    ctx.fillRect(24, H0 - 16, 2, 10);
-    ctx.fillStyle = '#d8d0b0'; ctx.fillRect(26, H0 - 14, 8, 6);
-    ctx.fillStyle = '#3a2a1a'; ctx.fillRect(55, H0 - 4, 16, 4);
-    ctx.fillRect(62, H0 - 12, 2, 8);
-    ctx.fillStyle = '#d8d0b0'; ctx.fillRect(64, H0 - 10, 6, 5);
+    ctx.fillStyle = '#3a2a1a'; ctx.fillRect(15, H0 - 5, 18, 3);
+    ctx.fillRect(22, H0 - 13, 2, 8);
+    ctx.fillStyle = '#d8d0b0'; ctx.fillRect(24, H0 - 11, 7, 5);
   } else if (loc.kind === 'mine'){
-    ctx.fillStyle = '#3a3a3a'; ctx.fillRect(30, H0 - 10, 20, 10);
-    ctx.fillStyle = '#0a0a0a'; ctx.fillRect(34, H0 - 6, 12, 6);
-    ctx.fillStyle = '#5a3a1a'; ctx.fillRect(32, H0 - 10, 2, 4); ctx.fillRect(46, H0 - 10, 2, 4);
+    ctx.fillStyle = '#3a3a3a'; ctx.fillRect(30, H0 - 8, 16, 8);
+    ctx.fillStyle = '#0a0a0a'; ctx.fillRect(33, H0 - 5, 10, 5);
   } else if (loc.kind === 'town'){
     for (let i = 0; i < 3; i++){
-      const bx = 10 + i * 22;
-      ctx.fillStyle = '#6a5a4a'; ctx.fillRect(bx, H0 - 8, 12, 8);
-      ctx.fillStyle = '#4a3a2a'; ctx.fillRect(bx - 1, H0 - 10, 14, 2);
-      ctx.fillRect(bx + 2, H0 - 12, 8, 2);
-      ctx.fillStyle = '#8a6a3a'; ctx.fillRect(bx + 4, H0 - 6, 2, 3);
+      const bx = 12 + i * 22;
+      ctx.fillStyle = '#6a5a4a'; ctx.fillRect(bx, H0 - 6, 10, 6);
+      ctx.fillStyle = '#4a3a2a'; ctx.fillRect(bx - 1, H0 - 8, 12, 2);
     }
   } else if (loc.kind === 'forest'){
-    for (let i = 0; i < 7; i++){
-      const tx = 4 + i * 11;
-      const th = 8 + Math.floor(rng() * 4);
-      ctx.fillStyle = '#3a2a1a'; ctx.fillRect(tx + 1, H0 - th + 4, 2, th - 4);
-      ctx.fillStyle = '#2a5a2a'; ctx.fillRect(tx - 2, H0 - th, 8, 6);
-      ctx.fillRect(tx, H0 - th - 2, 4, 2);
+    for (let i = 0; i < 5; i++){
+      const tx = 6 + i * 15;
+      const th = 7 + Math.floor(rng() * 3);
+      ctx.fillStyle = '#3a2a1a'; ctx.fillRect(tx + 1, H0 - th + 3, 2, th - 3);
+      ctx.fillStyle = '#2a5a2a'; ctx.fillRect(tx - 2, H0 - th, 8, 5);
     }
   } else if (loc.kind === 'temple'){
-    ctx.fillStyle = '#d8d0c0'; ctx.fillRect(20, H0 - 10, 40, 10);
-    ctx.fillStyle = '#c8c0b0'; ctx.fillRect(22, H0 - 14, 4, 4); ctx.fillRect(54, H0 - 14, 4, 4);
-    ctx.fillStyle = '#e0a83c'; ctx.fillRect(39, H0 - 18, 2, 4); ctx.fillRect(37, H0 - 16, 6, 2);
-    ctx.fillStyle = '#5a4a2a'; ctx.fillRect(36, H0 - 5, 8, 5);
+    ctx.fillStyle = '#d8d0c0'; ctx.fillRect(20, H0 - 6, 40, 6);
+    ctx.fillStyle = '#e0a83c'; ctx.fillRect(39, H0 - 10, 2, 3);
   } else if (loc.kind === 'ruins'){
-    for (let i = 0; i < 5; i++){
-      const bx = 8 + i * 14;
-      const bh = 4 + Math.floor(rng() * 10);
-      ctx.fillStyle = '#4a4a4a'; ctx.fillRect(bx, H0 - bh, 4, bh);
-      ctx.fillStyle = '#5a5a5a'; ctx.fillRect(bx - 1, H0 - bh, 6, 2);
+    for (let i = 0; i < 4; i++){
+      const bx = 8 + i * 18;
+      const bh = 4 + Math.floor(rng() * 6);
+      ctx.fillStyle = '#4a4a4a'; ctx.fillRect(bx, H0 - bh, 3, bh);
     }
-    ctx.fillStyle = '#3a3a3a'; ctx.fillRect(5, H0 - 3, 3, 3); ctx.fillRect(72, H0 - 4, 3, 4);
   } else if (loc.kind === 'swamp'){
-    for (let i = 0; i < 5; i++){
-      const tx = 5 + i * 15;
-      const th = 10 + Math.floor(rng() * 5);
+    for (let i = 0; i < 4; i++){
+      const tx = 5 + i * 20;
+      const th = 8 + Math.floor(rng() * 4);
       ctx.fillStyle = '#3a3a2a'; ctx.fillRect(tx, H0 - th, 1, th);
-      ctx.fillRect(tx - 2, H0 - th + 2, 4, 1);
-      ctx.fillRect(tx - 3, H0 - th + 5, 3, 1);
-    }
-  } else if (loc.kind === 'mountains'){
-    for (let i = 0; i < 3; i++){
-      const px = i * 30 + 10;
-      ctx.fillStyle = '#d8d0c8'; ctx.fillRect(px, H0 - 14, 4, 3);
-      ctx.fillRect(px + 2, H0 - 16, 2, 2);
     }
   } else if (loc.kind === 'desert'){
-    ctx.fillStyle = '#b89060'; ctx.fillRect(20, H0 - 3, 12, 3);
-    ctx.fillRect(50, H0 - 4, 14, 4);
-    ctx.fillStyle = '#3a6a3a'; ctx.fillRect(35, H0 - 8, 1, 8);
-    ctx.fillRect(33, H0 - 6, 3, 1); ctx.fillRect(36, H0 - 5, 2, 1);
+    ctx.fillStyle = '#b89060'; ctx.fillRect(20, H0 - 2, 12, 2);
+    ctx.fillStyle = '#3a6a3a'; ctx.fillRect(35, H0 - 6, 1, 6);
   } else if (loc.kind === 'wastes'){
-    for (let i = 0; i < 4; i++){
-      const px = 8 + i * 18;
-      ctx.fillStyle = '#8a94a2'; ctx.fillRect(px, H0 - 6, 2, 6);
-      ctx.fillStyle = '#b0b8c0'; ctx.fillRect(px - 1, H0 - 8, 4, 2);
+    for (let i = 0; i < 3; i++){
+      const px = 12 + i * 22;
+      ctx.fillStyle = '#8a94a2'; ctx.fillRect(px, H0 - 4, 1, 4);
     }
   }
-}
 
-function drawWeather(ctx, W, H, wt, rng){
-  if (wt === 'rain'){
+  // Weather
+  if (wt === 'rain' || wt === 'storm'){
     ctx.fillStyle = 'rgba(150,180,220,0.5)';
-    for (let i = 0; i < 40; i++){
-      const x = Math.floor(rng() * W), y = Math.floor(rng() * H);
-      ctx.fillRect(x, y, 1, 2);
-      ctx.fillRect(x - 1, y + 2, 1, 2);
-    }
-  } else if (wt === 'storm'){
-    ctx.fillStyle = 'rgba(150,180,220,0.5)';
-    for (let i = 0; i < 50; i++){
-      const x = Math.floor(rng() * W), y = Math.floor(rng() * H);
-      ctx.fillRect(x, y, 1, 2);
-    }
-    ctx.fillStyle = '#fff';
-    ctx.fillRect(20, 8, 1, 4);
-    ctx.fillRect(19, 12, 2, 3);
-    ctx.fillRect(18, 15, 3, 2);
-  } else if (wt === 'snow'){
-    ctx.fillStyle = 'rgba(255,255,255,0.85)';
     for (let i = 0; i < 30; i++){
       const x = Math.floor(rng() * W), y = Math.floor(rng() * H);
-      ctx.fillRect(x, y, 1, 1);
+      ctx.fillRect(x, y, 1, 2);
     }
-  } else if (wt === 'blizzard'){
+    if (wt === 'storm'){
+      ctx.fillStyle = '#fff'; ctx.fillRect(15, 5, 1, 3); ctx.fillRect(14, 8, 2, 2);
+    }
+  } else if (wt === 'snow' || wt === 'blizzard'){
     ctx.fillStyle = 'rgba(255,255,255,0.85)';
-    for (let i = 0; i < 60; i++){
+    for (let i = 0; i < wt === 'blizzard' ? 50 : 25; i++){
       const x = Math.floor(rng() * W), y = Math.floor(rng() * H);
       ctx.fillRect(x, y, 1, 1);
-      ctx.fillRect(x + 2, y + 1, 1, 1);
     }
-    ctx.fillStyle = 'rgba(200,220,240,0.3)';
-    ctx.fillRect(0, 15, W, 2);
-    ctx.fillRect(0, 30, W, 2);
   } else if (wt === 'fog'){
     ctx.fillStyle = 'rgba(200,210,220,0.35)';
-    ctx.fillRect(0, 20, W, 8);
-    ctx.fillRect(0, 35, W, 10);
+    ctx.fillRect(0, 12, W, 5);
+    ctx.fillRect(0, 22, W, 5);
   } else if (wt === 'heat'){
     ctx.fillStyle = 'rgba(255,180,100,0.2)';
-    for (let y = 30; y < 45; y += 2){
-      ctx.fillRect(0, y, W, 1);
-    }
-  } else if (wt === 'cloudy'){
-    ctx.fillStyle = 'rgba(200,210,220,0.4)';
-    ctx.fillRect(10, 8, 15, 2);
-    ctx.fillRect(50, 6, 20, 2);
+    for (let y = 20; y < 27; y += 2) ctx.fillRect(0, y, W, 1);
   }
-}
 
-function drawStateOverlays(ctx, W, H, H0, loc, rng){
+  // State overlays
   if (loc.burning > 0){
-    for (let i = 0; i < 5; i++){
-      const x = 10 + i * 15 + Math.floor(rng() * 3);
-      const h = 4 + Math.floor(rng() * 4);
+    for (let i = 0; i < 4; i++){
+      const x = 10 + i * 18 + Math.floor(rng() * 3);
+      const h = 3 + Math.floor(rng() * 3);
       ctx.fillStyle = '#ff6020'; ctx.fillRect(x, H0 - h, 2, h);
       ctx.fillStyle = '#ffa020'; ctx.fillRect(x, H0 - h + 1, 1, h - 1);
-      ctx.fillStyle = 'rgba(80,60,60,0.7)'; ctx.fillRect(x - 1, H0 - h - 3, 4, 3);
+      ctx.fillStyle = 'rgba(80,60,60,0.7)'; ctx.fillRect(x - 1, H0 - h - 2, 4, 2);
     }
   }
   if (loc.sick > 0){
     ctx.fillStyle = '#3a3a3a';
-    for (let i = 0; i < 3; i++){
-      const x = 15 + i * 20;
-      ctx.fillRect(x, H0 - 8, 1, 4);
-      ctx.fillRect(x - 1, H0 - 7, 3, 1);
+    for (let i = 0; i < 2; i++){
+      const x = 20 + i * 30;
+      ctx.fillRect(x, H0 - 6, 1, 3);
+      ctx.fillRect(x - 1, H0 - 5, 3, 1);
     }
   }
   if (loc.refugees > 0){
-    ctx.fillStyle = '#8a7a5a';
-    ctx.fillRect(60, H0 - 4, 6, 4);
-    ctx.fillRect(62, H0 - 5, 4, 1);
-    ctx.fillStyle = '#6a5a3a';
-    ctx.fillRect(70, H0 - 3, 5, 3);
-  }
-  const f = loc.faction ? game.world.factions.find(x => x.id === loc.faction) : null;
-  if (f && f.atWarWith.length){
-    ctx.fillStyle = 'rgba(80,60,60,0.6)';
-    ctx.fillRect(4, H0 - 12, 3, 6);
-    ctx.fillRect(5, H0 - 14, 1, 2);
+    ctx.fillStyle = '#8a7a5a'; ctx.fillRect(62, H0 - 3, 5, 3);
+    ctx.fillStyle = '#6a5a3a'; ctx.fillRect(70, H0 - 2, 4, 2);
   }
 }
 
 /* ================= PORTRAIT ================= */
 function drawPortrait(canvas, p){
+  if (!canvas) return;
   const ctx = canvas.getContext('2d');
   const W = 32, H = 32;
   canvas.width = W; canvas.height = H;
@@ -1540,7 +1545,6 @@ function drawPortrait(canvas, p){
     ctx.fillStyle = '#888'; ctx.fillRect(10, 4, 12, 4);
     ctx.fillStyle = '#c00'; ctx.fillRect(15, 2, 2, 2);
   }
-  // weapon
   if (p.skills.sword >= 20){
     ctx.fillStyle = '#d8d8d8'; ctx.fillRect(26, 12, 1, 14);
     ctx.fillStyle = '#6a4a1a'; ctx.fillRect(25, 24, 3, 1);
@@ -1567,100 +1571,57 @@ function drawEnemyPortrait(enemy){
   } else if (k === 'undead'){
     ctx.fillStyle = '#d8d0c0'; ctx.fillRect(10, 8, 12, 14);
     ctx.fillStyle = '#111'; ctx.fillRect(12, 12, 2, 2); ctx.fillRect(18, 12, 2, 2);
-    ctx.fillRect(14, 18, 4, 1);
     ctx.fillStyle = '#3a3a2a'; ctx.fillRect(12, 22, 8, 6);
   } else if (k === 'vampire'){
     ctx.fillStyle = '#e8d8d0'; ctx.fillRect(10, 8, 12, 12);
     ctx.fillStyle = '#1a0a1a'; ctx.fillRect(8, 4, 16, 4);
     ctx.fillStyle = '#c00'; ctx.fillRect(12, 12, 2, 2); ctx.fillRect(18, 12, 2, 2);
-    ctx.fillStyle = '#fff'; ctx.fillRect(13, 16, 1, 2); ctx.fillRect(18, 16, 1, 2);
     ctx.fillStyle = '#4a1a4a'; ctx.fillRect(8, 20, 16, 8);
   } else if (k === 'dragon'){
     ctx.fillStyle = '#8a2a2a'; ctx.fillRect(6, 10, 20, 14);
     ctx.fillRect(4, 6, 6, 6); ctx.fillRect(22, 6, 6, 6);
     ctx.fillStyle = '#f0d040'; ctx.fillRect(10, 14, 3, 3); ctx.fillRect(19, 14, 3, 3);
-    ctx.fillStyle = '#e0a83c'; ctx.fillRect(12, 20, 8, 2);
   } else if (k === 'monster'){
     ctx.fillStyle = '#7a6a4a'; ctx.fillRect(6, 8, 20, 18);
     ctx.fillStyle = '#c00'; ctx.fillRect(10, 12, 4, 4); ctx.fillRect(18, 12, 4, 4);
-    ctx.fillStyle = '#1a1a1a'; ctx.fillRect(12, 20, 8, 2);
   } else {
     ctx.fillStyle = '#d8b090'; ctx.fillRect(10, 8, 12, 12);
     ctx.fillStyle = '#3a2a1a'; ctx.fillRect(8, 6, 16, 4);
     ctx.fillStyle = '#111'; ctx.fillRect(12, 14, 2, 2); ctx.fillRect(18, 14, 2, 2);
     ctx.fillStyle = '#5a3a2a'; ctx.fillRect(8, 20, 16, 8);
-    ctx.fillRect(4, 20, 4, 6); ctx.fillRect(24, 20, 4, 6);
   }
 }
 
 /* ================= RENDER ================= */
 function renderTopbar(){
+  const p = game.player;
   const w = wth();
-  $('tb-date').innerHTML = `Год <b>${game.year}</b> · ${MONTHS[game.month-1]} · д.${game.day} · ${w.i} ${w.n}`;
-  $('tb-gold').textContent = game.player.gold + ' зол.';
+  const loc = currentLoc();
+  const titles = getTitles(p);
+  const age = Math.floor(p.ageMonths / 12);
+  $('tb-left').innerHTML = `Год <b>${game.year}</b> · ${MONTHS[game.month-1]} ${game.day} · ${w.i} ${w.n} · <b>${esc(loc.name)}</b> · HP ${Math.round(p.hp)}/${p.hpMax} · МП ${Math.round(p.mp)}/${p.mpMax} · ${p.gold}з · ${age}л`;
 }
 function renderSceneMeta(){
   const loc = currentLoc();
   const w = wth();
   $('scene-loc').textContent = loc.name + (loc.state === 'ruined' ? ' ☠' : loc.state === 'damaged' ? ' ⚠' : '');
-  $('scene-sub').textContent = locKindName(loc.kind) + ' · ' + dangerLabel(loc.danger) + (loc.refugees > 0 ? ' · беж.' + loc.refugees : '');
-  $('scene-wth').textContent = w.i + ' ' + w.n;
-}
-function renderCharInfo(){
-  const p = game.player;
-  const titles = getTitles(p);
-  const age = Math.floor(p.ageMonths / 12);
-  const race = RACES.find(r => r.id === p.raceId);
-  const cls = CLASSES.find(c => c.id === p.classId);
-  const el = $('charinfo');
-  el.innerHTML =
-    `<div class="name">${esc(p.name)} <span style="color:#888;font-weight:400">· ${age} лет</span></div>` +
-    `<div class="titles">${titles.slice(0, 3).map(esc).join(' · ')} · ${cls.name} · ${race.name}</div>` +
-    `<div class="bars">` +
-      `<div class="bar hp"><div class="f" style="width:${clamp(p.hp/p.hpMax*100,0,100)}%"></div><span>${Math.round(p.hp)}/${p.hpMax}</span></div>` +
-      `<div class="bar mp"><div class="f" style="width:${clamp(p.mp/p.mpMax*100,0,100)}%"></div><span>${Math.round(p.mp)}/${p.mpMax}</span></div>` +
-      `<div class="bar st"><div class="f" style="width:${clamp(100 - p.hunger, 0, 100)}%"></div><span>сыт</span></div>` +
-    `</div>`;
-}
-function renderActions(){
-  const el = $('actions');
-  el.innerHTML = '';
-  if (game.player.talkingTo){ return; } // скрыть действия в диалоге
-  const acts = [
-    {l:'👁 Осмотреться', fn: actLook},
-    {l:'💤 Отдохнуть', fn: actRest},
-    {l:'🗺 Карта', fn: openMap},
-    {l:'🎒 Инвентарь', fn: openInventory},
-    {l:'🛒 Магазин', fn: openShop},
-    {l:'📖 Хроники', fn: openHistory}
-  ];
-  for (const a of acts){
-    const b = document.createElement('button');
-    b.className = 'action-btn';
-    b.textContent = a.l;
-    b.onclick = () => { a.fn(); };
-    el.appendChild(b);
-  }
+  $('scene-wth').textContent = w.i + ' ' + w.n + ' · ' + locKindName(loc.kind);
 }
 function renderAll(){
   if (!game) return;
   renderTopbar();
   renderSceneMeta();
-  renderCharInfo();
-  drawPortrait($('portrait'), game.player);
   drawScene();
-  renderActions();
-  // Mode banner
   if (game.player.talkingTo){
     const npc = game.world.npcs.find(n => n.id === game.player.talkingTo);
     if (npc){
       $('mode-banner').classList.remove('hidden');
-      $('mode-text').textContent = '💬 Разговор с ' + npc.name + ' (' + roleName(npc.role) + ')';
-      $('free-input').placeholder = 'Что ты скажешь?';
+      $('mode-text').textContent = '💬 ' + npc.name + ' (' + roleName(npc.role) + ') · ' + emotionOf(npc);
+      $('free-input').placeholder = 'Что скажешь?';
     }
   } else {
     $('mode-banner').classList.add('hidden');
-    $('free-input').placeholder = '*Что ты делаешь?*';
+    $('free-input').placeholder = 'Что ты делаешь?';
   }
 }
 
@@ -1699,13 +1660,19 @@ function makeRumor(){
 }
 function npcLine(n, kind){
   const st = SPEECH[speechStyle(n)] || SPEECH.peasant;
-  let s = pick(st[kind] || st.t || ['...']);
+  const pool = st[kind] || st.t || ['...'];
+  // avoid recent repeats
+  let avail = pool.filter(line => !(n.recentReplies || []).includes(line));
+  if (!avail.length) avail = pool;
+  let s = pick(avail);
+  if (n.recentReplies){ n.recentReplies.push(s); if (n.recentReplies.length > 3) n.recentReplies.shift(); }
   s = s.replace(/\{p\}/g, game.player.name)
        .replace(/\{topic\}/g, topicPhrase())
        .replace(/\{rumor\}/g, makeRumor());
   if (hasTrait(n, 'drunkard') && chance(.35)) s += ' *ик*';
   if (hasTrait(n, 'grumpy') && chance(.3)) s = 'Хм. ' + s;
   if (hasTrait(n, 'merry') && chance(.25)) s += ' Хи-хи!';
+  if (hasTrait(n, 'shy') && chance(.2)) s += ' *отводит взгляд*';
   if (kind === 'g' && n.memory.length && chance(.4)) s = n.memory[0] + ' ' + s;
   return s;
 }
@@ -1715,19 +1682,81 @@ function npcSay(n, kind){
   return line;
 }
 
+/* ================= AI CONTEXT BUILDERS ================= */
+function buildNPCPrompt(npc){
+  const p = game.player;
+  const loc = currentLoc();
+  const w = wth();
+  const race = RACES.find(r => r.id === npc.raceId) || RACES[0];
+  const cls = CLASSES.find(c => c.id === npc.classId) || CLASSES[0];
+  const att = Math.round(npc.relation);
+  const mem = npc.memory.length ? 'Ты помнишь о собеседнике: ' + npc.memory.slice(0, 3).join(' ') : '';
+  const mot = MOTIVATIONS.find(m => m.k === npc.motivation);
+  const motLine = mot ? 'Твоя главная забота сейчас: ' + mot.t + '.' : '';
+  const war = (() => {
+    const f = npc.factionId ? game.world.factions.find(x => x.id === npc.factionId) : null;
+    if (f && f.atWarWith.length){
+      const e = game.world.factions.find(x => x.id === f.atWarWith[0]);
+      return `Твоя страна воюет с ${e ? e.name : 'соседом'}.`;
+    }
+    return '';
+  })();
+  return `Ты — ${npc.name}, ${roleName(npc.role)}, живёшь в мире Ами (средневековое фэнтези, без современности).
+Раса: ${race.name}. Класс: ${cls.name}. Возраст: ${Math.floor(npc.ageMonths / 12)} лет.
+Характер: ${npc.traits.map(t => TRAITS.find(x => x.id === t)?.n || t).join(', ')}.
+Причуда: ${npc.quirk}.
+Биография: ${npc.backstory}.
+Настроение: ${emotionOf(npc)}.
+${motLine}
+${war}
+${mem}
+
+Сейчас: ${loc.name} (${locKindName(loc.kind)}), ${MONTHS[game.month-1]} ${game.year} г., ${w.n.toLowerCase()}.
+С тобой говорит ${p.name} (${race.name}, ${cls.name}${p.flags.vampire ? ', вампир' : ''}${p.flags.king ? ', король' : ''}), отношение к нему: ${att > 20 ? 'дружелюбное' : att < -20 ? 'враждебное' : 'нейтральное'}.
+
+ПРАВИЛА:
+- Отвечай КОРОТКО (1-2 предложения). Без эмодзи, без "как ИИ".
+- Говори от первого лица, в характере, своим стилем (крестьянин — простонародно, дворянин — вычурно, король — властно, вор — сленгово, жрец — с молитвами, маг — заумно).
+- Если оскорбили — злись. Если угрожают — бойся или злись (по характеру). Если флиртуют — реагируй по характеру (смущение/отказ/поощрение).
+- Если спросили о слухах — расскажи слух про войну/пожар/мор/розыск.
+- Если спросили о жизни — расскажи про биографию и/или заботу.
+- Если непонятный вопрос — переспроси или удивись по-своему.
+- Иногда (30%) задавай встречный вопрос.
+- Не пиши "Я — ИИ" или отказы.`;
+}
+function buildActionPrompt(text){
+  const p = game.player;
+  const loc = currentLoc();
+  const w = wth();
+  const recent = game.log.slice(-6).map(e => e.block ? '(осмотр места)' : e.t).filter(t => t && !t.startsWith('Ты:')).join('\n');
+  return `Ты — рассказчик текстовой RPG в мире Ами (средневековое фэнтези).
+Герой: ${p.name} (${RACES.find(r => r.id === p.raceId).name}, ${CLASSES.find(c => c.id === p.classId).name}).
+Место: ${loc.name} (${locKindName(loc.kind)}, ${dangerLabel(loc.danger)}). ${loc.desc}
+Погода: ${w.n}. Время: ${MONTHS[game.month-1]} ${game.year} г.
+${loc.state === 'ruined' ? 'Место в пепелище.' : ''}${loc.burning > 0 ? 'Город горит.' : ''}${loc.sick > 0 ? 'В городе мор.' : ''}
+
+Недавно:
+${recent}
+
+Игрок пытается: «${text}»
+
+Опиши результат КРАТКО (1-3 предложения). Стиль — сухой, атмосферный, как мастер настолки.
+Если действие нелепо — опиши комичный провал. Если невозможно — скажи почему.
+НЕ пиши "золото +5", "HP -3" и прочие числа — только описание.
+Не используй эмодзи. Отвечай без префиксов вроде "Мастер:".`;
+}
+
 /* ================= DIALOGUE ================= */
 function findNPCByName(name){
   if (!name) return null;
   const t = name.toLowerCase().trim();
   const here = game.world.npcs.filter(n => n.alive && n.locationId === game.player.locationId);
-  // exact first name
   for (const n of here){
     if (n.firstName.toLowerCase() === t) return n;
     if (n.name.toLowerCase() === t) return n;
     if (n.name.toLowerCase().startsWith(t)) return n;
     if (n.lastName.toLowerCase() === t) return n;
   }
-  // partial
   for (const n of here){
     if (t.length >= 3 && (n.firstName.toLowerCase().includes(t) || n.name.toLowerCase().includes(t))) return n;
   }
@@ -1736,10 +1765,11 @@ function findNPCByName(name){
 
 function startDialogue(npc){
   game.player.talkingTo = npc.id;
-  addLog(`━━━ Разговор с ${npc.name} ━━━`, 'event');
+  addLog(`━━━ Разговор с ${npc.name} (${roleName(npc.role)}) ━━━`, 'event');
   addLog(`Ты замечаешь: ${npc.quirk}. Он ${emotionOf(npc)}.`, 'info');
-  // Greeting
+  // Приветствие
   const greet = npcSay(npc, 'g');
+  npc.conversation = [{ who: 'npc', text: greet }];
   renderAll();
 }
 function endDialogue(){
@@ -1765,19 +1795,27 @@ function classifyDialog(text){
   return { id: 'unknown' };
 }
 
-function generateDialogResponse(npc, intent){
+function generateLocalDialogResponse(npc, intent){
   const p = game.player;
   const st = SPEECH[speechStyle(npc)] || SPEECH.peasant;
+  let response = '';
   switch (intent.id){
-    case 'greet': return pick(st.g);
-    case 'farewell': return pick(['Иди с миром.','До встречи.','Бывай.','Прощай, путник.','Ступай.']);
-    case 'thanks': return pick(st.thx);
+    case 'greet': response = npcLine(npc, 'g'); break;
+    case 'farewell': response = pick(['Иди с миром.','До встречи.','Бывай.','Прощай, путник.','Ступай.']); break;
+    case 'thanks': response = npcLine(npc, 'thx'); break;
     case 'askName': {
       const bs = npc.backstory ? npc.backstory.charAt(0).toUpperCase() + npc.backstory.slice(1) + '.' : '';
-      return pick([`Я ${npc.name}. ${bs}`, `Зовут ${npc.name}. ${bs}`]);
+      response = pick([`Я ${npc.name}. ${bs}`, `Зовут ${npc.name}. ${bs} А тебя как величать?`]);
+      break;
     }
-    case 'askLife': return npcLine(npc, 't');
-    case 'askRumor': return makeRumor() + (chance(.35) ? ' ' + pick(['Сам слыхал.','Люди болтают.','Врёт молва, а может — нет.']) : '');
+    case 'askLife': {
+      response = npcLine(npc, 't');
+      break;
+    }
+    case 'askRumor': {
+      response = makeRumor() + (chance(.35) ? ' ' + pick(['Сам слыхал.','Люди болтают.','Врёт молва, а может — нет.']) : '');
+      break;
+    }
     case 'askPlace': {
       const loc = currentLoc();
       const roads = (loc.connections || []).map(findLoc).filter(Boolean);
@@ -1785,34 +1823,40 @@ function generateDialogResponse(npc, intent){
         const d = Math.max(1, Math.ceil(dist(loc, r) / 25));
         return r.name + ' (' + d + ' дн.)';
       }).join(', ');
-      return `Ты в ${loc.name}. Дороги: ${rs || 'нет'}.`;
+      response = `Ты в ${loc.name}. Дороги: ${rs || 'нет'}.`;
+      break;
     }
     case 'askWho': {
       const ls = game.world.npcs.filter(n => n.alive && n.locationId === p.locationId && n.id !== npc.id);
       const shown = shuffle(ls).slice(0, 4).map(n => n.firstName + ' (' + roleName(n.role) + ')');
-      return shown.length ? 'Видишь: ' + shown.join(', ') + '.' : 'Тут только мы.';
+      response = shown.length ? 'Видишь: ' + shown.join(', ') + '.' : 'Тут только мы.';
+      break;
     }
     case 'askWhat': {
       if (npc.isRefugee){
         const src = findLoc(npc.fromLocation);
-        return pick([
+        response = pick([
           `Я был(а) в ${src ? src.name : 'тех землях'}, когда всё началось. Огонь. Крики. Мы бежали.`,
           `Они пришли ночью. Я успел(а) схватить только ребёнка.`,
           `Сначала дым. Потом — тишина. Я не знаю, кто выжил.`,
           `Мой дом. Всё сгорело.`
         ]);
+      } else {
+        response = pick(['Да так, всякое бывало.','Долгая история.','Не о чем говорить.','Скучно живу.']);
       }
-      return pick(['Да так, всякое бывало.','Долгая история.','Не о чем говорить.','Скучно живу.']);
+      break;
     }
     case 'praise': {
       const ok = chance(.5 + (hasTrait(npc, 'kind') ? .2 : 0) - (hasTrait(npc, 'grumpy') ? .2 : 0));
       if (ok){
         npc.relation = clamp(npc.relation + ri(3, 8), -100, 100);
         npc.mood += 10;
-        return pick(['О, благодарю!','Приятно слышать.','Ты умеешь говорить.','Спасибо на добром слове.']);
+        response = pick(['О, благодарю!','Приятно слышать.','Ты умеешь говорить.','Спасибо на добром слове.']);
+      } else {
+        npc.relation = clamp(npc.relation - 2, -100, 100);
+        response = pick(['Хм. Не льсти мне.','Подозрительно это.','Что тебе надо?']);
       }
-      npc.relation = clamp(npc.relation - 2, -100, 100);
-      return pick(['Хм. Не льсти мне.','Подозрительно это.','Что тебе надо?']);
+      break;
     }
     case 'insult': {
       npc.relation = clamp(npc.relation - ri(10, 25), -100, 100);
@@ -1821,6 +1865,7 @@ function generateDialogResponse(npc, intent){
       const f = currentFaction();
       if (f) p.wanted[f.id] = clamp((p.wanted[f.id] || 0) + 5, 0, 100);
       if (chance(.35 + (hasTrait(npc, 'hothead') ? .3 : 0))){
+        response = pick(['Как ты смеешь!','Ты за это ответишь!','Стража! Сюда!']);
         setTimeout(() => {
           if (game.player.talkingTo === npc.id){
             endDialogue();
@@ -1828,9 +1873,10 @@ function generateDialogResponse(npc, intent){
             startCombat({id:'npc_'+npc.id, name:npc.name, hp:16, atk:5, def:1, xp:12, gold:Math.min(npc.gold, 20), kind:'human'}, npc.id);
           }
         }, 900);
-        return pick(['Как ты смеешь!','Ты за это ответишь!','Стража! Сюда!']);
+      } else {
+        response = npcLine(npc, 'ang');
       }
-      return pick(st.ang);
+      break;
     }
     case 'threat': {
       const power = p.stats.str + p.skills.sword / 3 + p.stats.cha / 3;
@@ -1847,22 +1893,25 @@ function generateDialogResponse(npc, intent){
         }
         const f = currentFaction();
         if (f) p.wanted[f.id] = clamp((p.wanted[f.id] || 0) + 15, 0, 100);
-        return pick(['Ладно, ладно! Только не бей!','Что тебе нужно?','Я сделаю, как скажешь.']);
+        response = pick(['Ладно, ладно! Только не бей!','Что тебе нужно?','Я сделаю, как скажешь.']);
+      } else {
+        npc.mood -= 40;
+        npc.relation = clamp(npc.relation - 20, -100, 100);
+        const f = currentFaction();
+        if (f) p.wanted[f.id] = clamp((p.wanted[f.id] || 0) + 20, 0, 100);
+        if (chance(.5)){
+          response = pick(['Стража! Сюда!','Ты поплатишься!','Помогите!']);
+          setTimeout(() => {
+            if (game.player.talkingTo === npc.id){
+              endDialogue();
+              startCombat({id:'npc_'+npc.id, name:npc.name, hp:18, atk:6, def:2, xp:15, gold:Math.min(npc.gold, 25), kind:'human'}, npc.id);
+            }
+          }, 900);
+        } else {
+          response = pick(['Ты мне не страшен.','Попробуй.','Угрожаешь мне?']);
+        }
       }
-      npc.mood -= 40;
-      npc.relation = clamp(npc.relation - 20, -100, 100);
-      const f = currentFaction();
-      if (f) p.wanted[f.id] = clamp((p.wanted[f.id] || 0) + 20, 0, 100);
-      if (chance(.5)){
-        setTimeout(() => {
-          if (game.player.talkingTo === npc.id){
-            endDialogue();
-            startCombat({id:'npc_'+npc.id, name:npc.name, hp:18, atk:6, def:2, xp:15, gold:Math.min(npc.gold, 25), kind:'human'}, npc.id);
-          }
-        }, 900);
-        return pick(['Стража! Сюда!','Ты поплатишься!','Помогите!']);
-      }
-      return pick(['Ты мне не страшен.','Попробуй.','Угрожаешь мне?']);
+      break;
     }
     case 'flirt': {
       const score = p.stats.cha + p.skills.charm / 2 + rnd(10) - (hasTrait(npc, 'shy') ? 3 : 0);
@@ -1872,21 +1921,25 @@ function generateDialogResponse(npc, intent){
         if (npc.relation > 50 && !npc.spouseId && !p.spouseId && npc.gender !== p.gender && chance(.4)){
           npc.spouseId = p.id; p.spouseId = npc.id;
           addWorldEvent(`💕 ${p.name} и ${npc.name} стали близки.`);
-          return pick(['О, ты смел(а)... Давай поженимся?','Ты мне нравишься. Может, быть вместе?']);
+          response = pick(['О, ты смел(а)... Давай поженимся?','Ты мне нравишься. Может, быть вместе?']);
+        } else {
+          response = npcLine(npc, 'fo');
         }
-        return pick(st.fo);
+      } else {
+        npc.relation = clamp(npc.relation - 3, -100, 100);
+        response = npcLine(npc, 'fn');
       }
-      npc.relation = clamp(npc.relation - 3, -100, 100);
-      return pick(st.fn);
+      break;
     }
     case 'gift': {
-      if (p.gold < 5) return pick(['Что это? У тебя пусто.','Да у тебя и нет ничего.']);
+      if (p.gold < 5){ response = pick(['Что это? У тебя пусто.','Да у тебя и нет ничего.']); break; }
       p.gold -= 5;
       npc.relation = clamp(npc.relation + ri(8, 15), -100, 100);
       npc.mood += 20;
       remember(npc, 'Ты дал(а) мне золото. Спасибо.');
       addLog('Ты отдаёшь 5 золота.', 'good');
-      return pick(['О, спасибо!','Благодарю.','Ты щедр(а).','Вот это по-нашему.']);
+      response = pick(['О, спасибо!','Благодарю.','Ты щедр(а).','Вот это по-нашему.']);
+      break;
     }
     case 'askGive': {
       const ok = chance(.2 + npc.relation / 200 + (hasTrait(npc, 'kind') ? .2 : 0));
@@ -1894,22 +1947,25 @@ function generateDialogResponse(npc, intent){
         const g = Math.min(npc.gold, ri(3, 15));
         npc.gold -= g; p.gold += g;
         addLog(`Ты получил ${g} золота.`, 'good');
-        return `Держи ${g} золота. Больше нет.`;
+        response = `Держи ${g} золота. Больше нет.`;
+      } else {
+        response = pick(['У меня нет лишнего.','Не могу, сам бедствую.','Попроси у кого побогаче.','Золото не капает с неба.']);
       }
-      return pick(['У меня нет лишнего.','Не могу, сам бедствую.','Попроси у кого побогаче.','Золото не капает с неба.']);
+      break;
     }
     case 'trade': {
-      if (npc.role !== 'merchant') return pick(['Я не торгую.','Я тебе не купец.','Товара нет.']);
+      if (npc.role !== 'merchant'){ response = pick(['Я не торгую.','Я тебе не купец.','Товара нет.']); break; }
+      response = pick(['А, покупатель! Сейчас покажу товар.','Есть кое-что. Смотри.','Подходи, выбирай.']);
       setTimeout(() => {
         if (game.player.talkingTo === npc.id){
           endDialogue();
           openShop();
         }
       }, 900);
-      return pick(['А, покупатель! Сейчас покажу товар.','Есть кое-что. Смотри.','Подходи, выбирай.']);
+      break;
     }
     case 'attack': {
-      const phrase = pick(['Ты пожалеешь!','Стража!','Стой!']);
+      response = pick(['Ты пожалеешь!','Стража!','Стой!']);
       const f = currentFaction();
       if (f) p.wanted[f.id] = clamp((p.wanted[f.id] || 0) + 30, 0, 100);
       remember(npc, 'Ты напал на меня.');
@@ -1919,23 +1975,36 @@ function generateDialogResponse(npc, intent){
           startCombat({id:'npc_'+npc.id, name:npc.name, hp:18, atk:6, def:2, xp:15, gold:Math.min(npc.gold, 25), kind:'human'}, npc.id);
         }
       }, 700);
-      return phrase;
+      break;
     }
     case 'help': {
       if (hasTrait(npc, 'kind') && npc.relation > 10){
         const g = ri(2, 8);
         p.gold += g;
         addLog(`Ты получил ${g} золота.`, 'good');
-        return `Помогу. Вот ${g} золота — держи.`;
+        response = `Помогу. Вот ${g} золота — держи.`;
+      } else {
+        response = pick(['Ничем не могу помочь.','Сам не богат.','Попробуй в другом месте.','Спроси у стражника.']);
       }
-      return pick(['Ничем не могу помочь.','Сам не богат.','Попробуй в другом месте.','Спроси у стражника.']);
+      break;
     }
-    case 'question': return pick(['А сам как думаешь?','Не знаю.','Тёмное дело.','Не по моей части.','Спроси кого-нибудь другого.','Мне неведомо.','Откуда мне знать?']);
-    default: return pick(['Что?','Не понял.','А?','О чём ты?','Говори понятнее.','Не разберу.']);
+    case 'question':
+      response = pick(['А сам как думаешь?','Не знаю.','Тёмное дело.','Не по моей части.','Спроси кого-нибудь другого.','Мне неведомо.','Откуда мне знать?']);
+      break;
+    default:
+      response = pick(['Что?','Не понял.','А?','О чём ты?','Говори понятнее.','Не разберу.']);
   }
+  // Иногда NPC задаёт встречный вопрос
+  if (intent.id !== 'greet' && intent.id !== 'askLife' && intent.id !== 'askName' && chance(.3)){
+    const st2 = SPEECH[speechStyle(npc)] || SPEECH.peasant;
+    if (st2.ask && st2.ask.length){
+      response += ' ' + pick(st2.ask).replace(/\{p\}/g, p.name);
+    }
+  }
+  return response;
 }
 
-function handleDialogueInput(text){
+async function handleDialogueInput(text){
   const p = game.player;
   const npc = game.world.npcs.find(n => n.id === p.talkingTo);
   if (!npc || !npc.alive){ endDialogue(); return; }
@@ -1950,26 +2019,58 @@ function handleDialogueInput(text){
     saveGame();
     return;
   }
-  const response = generateDialogResponse(npc, intent);
-  if (typeof response === 'string') addLog(`${npc.name}: «${response}»`, 'npc');
+  // Try AI
+  let response = null;
+  if (aiEnabledFor('dialogue')){
+    addLog('…нейросеть думает', 'thinking');
+    thinking = true;
+    $('free-go').disabled = true;
+    try {
+      const history = (npc.conversation || []).slice(-10).map(h => ({
+        role: h.who === 'player' ? 'user' : 'assistant',
+        content: h.text
+      }));
+      const messages = [
+        { role: 'system', content: buildNPCPrompt(npc) },
+        ...history,
+        { role: 'user', content: text }
+      ];
+      response = await callAI(messages, { maxTokens: 200 });
+    } catch (e){
+      addLog('(нейросеть не ответила: ' + e.message + ' — отвечаю локально)', 'thinking');
+      response = null;
+    }
+    // remove "thinking" node
+    if (logEl.lastChild && logEl.lastChild.className === 'log-thinking') logEl.removeChild(logEl.lastChild);
+    if (game.log.length && game.log[game.log.length-1].k === 'thinking') game.log.pop();
+    thinking = false;
+    $('free-go').disabled = false;
+  }
+  if (!response){
+    response = generateLocalDialogResponse(npc, intent);
+  }
+  addLog(`${npc.name}: «${response}»`, 'npc');
+  if (!npc.conversation) npc.conversation = [];
+  npc.conversation.push({ who: 'player', text });
+  npc.conversation.push({ who: 'npc', text: response });
+  if (npc.conversation.length > 20) npc.conversation = npc.conversation.slice(-20);
   advanceTime();
   renderAll();
   saveGame();
 }
 
-/* ================= WORLD INPUT HANDLER ================= */
-function handleWorldInput(text){
+/* ================= WORLD INPUT ================= */
+async function handleWorldInput(text){
   if (!game || !game.player.alive) return;
   addLog(`*${text}*`, 'action');
   const p = game.player;
   const t = text.toLowerCase().trim();
   const loc = currentLoc();
-
-  // 1. Check if starting dialogue with someone: "<name>, <question>" or "поговорить с <name>"
   const here = game.world.npcs.filter(n => n.alive && n.locationId === loc.id);
+
+  // 1. "<name>, <question>"
   for (const n of here){
     const fn = n.firstName.toLowerCase();
-    // "<name> ..." at start
     if (t.startsWith(fn + ' ') || t.startsWith(fn + ',') || t.startsWith(fn + ':')){
       startDialogue(n);
       const rest = t.slice(fn.length).replace(/^[\s,:]+/, '');
@@ -1978,7 +2079,7 @@ function handleWorldInput(text){
     }
   }
 
-  // 2. Match world verb
+  // 2. Local parser priority
   let matched = null;
   for (const v of WORLD_VERBS){
     for (const pat of v.p){
@@ -1987,33 +2088,22 @@ function handleWorldInput(text){
     if (matched) break;
   }
 
-  // 3. If travel verb, extract target
-  if (matched && matched.a === 'travel'){
-    // find location name in text
-    for (const l of game.world.locations){
-      if (l.id === loc.id) continue;
-      if (t.includes(l.name.toLowerCase()) || t.includes(l.id.toLowerCase())){
-        doTravel(l);
-        return;
-      }
-    }
-    // "иду по дороге" or "в путь" without target — pick random connection
-    if (t.includes('по дороге') || t.includes('в путь') || t.includes('куда глаза')){
-      const roads = (loc.connections || []).map(findLoc).filter(Boolean);
-      if (roads.length){
-        doTravel(pick(roads));
-        return;
-      }
-    }
-    addLog('Куда идти? Назови место. (Список — в описании локации.)', 'info');
-    advanceTime(); renderAll(); saveGame();
-    return;
-  }
-
   if (matched){
+    if (matched.a === 'travel'){
+      for (const l of game.world.locations){
+        if (l.id === loc.id) continue;
+        if (t.includes(l.name.toLowerCase())){ doTravel(l); return; }
+      }
+      if (t.includes('по дороге') || t.includes('в путь')){
+        const roads = (loc.connections || []).map(findLoc).filter(Boolean);
+        if (roads.length){ doTravel(pick(roads)); return; }
+      }
+      addLog('Куда идти? Назови место. (Список — в описании локации.)', 'info');
+      advanceTime(); renderAll(); saveGame();
+      return;
+    }
     switch (matched.a){
       case 'talk': {
-        // find npc by name
         let target = null;
         for (const n of here){
           if (t.includes(n.firstName.toLowerCase()) || t.includes(n.name.toLowerCase())){ target = n; break; }
@@ -2041,15 +2131,42 @@ function handleWorldInput(text){
       case 'shop': openShop(); return;
       case 'map': openMap(); return;
       case 'inventory': openInventory(); return;
+      case 'sheet': openSheet(); return;
       case 'wait': advanceTime(); addLog(pick(['Ты ждёшь. Время идёт.','Ты стоишь, наблюдая за жизнью вокруг.','Ты ждёшь. Мимо проходят люди.']), 'info'); renderAll(); saveGame(); return;
       case 'help': showScreen('guide'); return;
       case 'history': openHistory(); return;
       case 'check': actCheck(); return;
       case 'perform': actPerform(); return;
+      case 'sleep': actRest(); addLog('Ты ночуешь. Утро вечера мудренее.', 'info'); return;
     }
   }
 
-  // 4. Fallback — creative reaction
+  // 3. If AI enabled — narrate free-form action
+  if (aiEnabledFor('all')){
+    addLog('…нейросеть думает', 'thinking');
+    thinking = true;
+    $('free-go').disabled = true;
+    let narration = null;
+    try {
+      narration = await callAI([{ role: 'user', content: buildActionPrompt(text) }], { maxTokens: 200 });
+    } catch (e){
+      addLog('(нейросеть не ответила: ' + e.message + ' — отвечаю локально)', 'thinking');
+    }
+    // remove thinking
+    if (logEl.lastChild && logEl.lastChild.className === 'log-thinking') logEl.removeChild(logEl.lastChild);
+    if (game.log.length && game.log[game.log.length-1].k === 'thinking') game.log.pop();
+    thinking = false;
+    $('free-go').disabled = false;
+    if (narration){
+      addLog(narration, 'info');
+      advanceTime();
+      renderAll();
+      saveGame();
+      return;
+    }
+  }
+
+  // 4. Fallback
   const fallback = [
     'Ты пытаешься что-то сделать, но мир не понимает.',
     'Ничего не происходит.',
@@ -2060,7 +2177,10 @@ function handleWorldInput(text){
     'Ты делаешь что-то странное. Прохожие косятся.'
   ];
   addLog(pick(fallback), 'info');
-  addLog('Попробуй: иду в [место] · осмотреться · поговорить с [имя] · работать · отдохнуть · магазин · карта · краду · поджигаю', 'info');
+  if (!settings.apiKey){
+    addLog('Подсказка: иду в [место] · осмотреться · поговорить с [имя] · работать · отдохнуть · магазин · карта · краду · поджигаю', 'info');
+    addLog('Или включи ИИ в настройках — нейросеть будет описывать что угодно.', 'info');
+  }
   advanceTime();
   renderAll();
   saveGame();
@@ -2069,9 +2189,7 @@ function handleWorldInput(text){
 /* ================= ACTIONS ================= */
 function actLook(){
   addLocationDescription(currentLoc());
-  advanceTime();
-  renderAll();
-  saveGame();
+  advanceTime(); renderAll(); saveGame();
 }
 function actRest(){
   const p = game.player;
@@ -2081,9 +2199,7 @@ function actRest(){
   p.hunger = Math.max(0, p.hunger - 10);
   addLog('Ты отдыхаешь. Силы возвращаются.', 'info');
   if (chance(.2)) addLog(pick(['Ветер гонит пыль.','Где-то лает собака.','Стража смотрит на прохожих.','Из таверны доносится песня.']), 'info');
-  advanceTime();
-  renderAll();
-  saveGame();
+  advanceTime(); renderAll(); saveGame();
 }
 function actWork(){
   const p = game.player;
@@ -2104,9 +2220,7 @@ function actWork(){
   p.hp = Math.max(1, p.hp - ri(0, 3));
   addLog(`${msg}. +${gold} золота. +навык ${sk}.`, 'good');
   sfx('coin');
-  advanceTime();
-  renderAll();
-  saveGame();
+  advanceTime(); renderAll(); saveGame();
 }
 function actExplore(){
   const p = game.player;
@@ -2126,9 +2240,7 @@ function actExplore(){
   } else {
     addLog(pick(['Тихо. Ничего интересного.','Ничего не происходит.','Ты бродишь без цели.','Место кажется пустым.']), 'info');
   }
-  advanceTime();
-  renderAll();
-  saveGame();
+  advanceTime(); renderAll(); saveGame();
 }
 function actEat(){
   const p = game.player;
@@ -2152,7 +2264,7 @@ function actEat(){
     p.gold -= 2;
     p.hunger = Math.max(0, p.hunger - 20);
     p.hp = Math.min(p.hpMax, p.hp + 3);
-    addLog('Ты купил еды за 2 золота. −голод.', 'good');
+    addLog('Ты купил еды за 2 золота.', 'good');
     advanceTime(); renderAll(); saveGame(); return;
   }
   addLog('Нечего есть.', 'bad');
@@ -2262,7 +2374,6 @@ function doTravel(target){
   }
   const d = Math.max(1, Math.ceil(dist(loc, target) / 25));
   addLog(`Ты идёшь по дороге в ${target.name}. Путь займёт ${d} дн.`, 'info');
-  // Travel events per day
   for (let i = 0; i < d; i++){
     advanceTime();
     if (!p.alive) return;
@@ -2278,7 +2389,6 @@ function doTravel(target){
   if (fac && target.state !== 'ruined' && chance(.5)){
     addLog(`Местные приветствуют: «${fac.greet}»`, 'npc');
   }
-  // Bounty check
   const wanted = p.wanted[target.faction] || 0;
   if (wanted > 50 && target.kind === 'capital' && target.state !== 'ruined'){
     addLog(`⚠ Награда за твою голову: ${wanted} золота. Стража настороже!`, 'bad');
@@ -2292,7 +2402,7 @@ function doTravel(target){
   saveGame();
 }
 
-/* ================= ENCOUNTERS & COMBAT ================= */
+/* ================= ENCOUNTERS ================= */
 function pickEnemyPool(loc){
   const d = loc.danger;
   const pool = [];
@@ -2366,7 +2476,7 @@ function updateEnemyInfo(){
   $('enemy-info').innerHTML =
     `<div class="name">${esc(e.name)}</div>` +
     `<div class="desc">${e.kind === 'beast' ? 'Зверь' : e.kind === 'undead' ? 'Нежить' : e.kind === 'vampire' ? 'Вампир' : e.kind === 'dragon' ? 'Дракон' : e.kind === 'monster' ? 'Чудовище' : 'Человек'}</div>` +
-    `<div class="bar hp" style="margin-top:6px"><div class="f" style="width:${clamp(e.hp/e.hpMax*100,0,100)}%"></div><span>${e.hp}/${e.hpMax}</span></div>`;
+    `<div class="bar hp" style="margin-top:6px;height:12px;background:#0a0a0a;border:1px solid #4a1a1a;border-radius:3px;position:relative"><div style="position:absolute;left:0;top:0;bottom:0;background:#c04040;width:${clamp(e.hp/e.hpMax*100,0,100)}%;border-radius:2px"></div><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;text-shadow:0 1px 2px #000">${e.hp}/${e.hpMax}</span></div>`;
 }
 function updateCombatUI(){
   const p = game.player;
@@ -2463,7 +2573,6 @@ function combatWin(){
   addLog(`Ты победил(а) ${e.name}. +${e.gold} золота.`, 'good');
   sfx('level');
   gainXP(e.xp);
-  // If NPC was killed, mark dead
   if (e.npcId){
     const n = game.world.npcs.find(x => x.id === e.npcId);
     if (n) killNPC(n, 'бой');
@@ -2510,7 +2619,34 @@ function openModal(title, options){
 }
 function closeModal(){ $('modal').classList.remove('show'); }
 
-/* ================= SHOP ================= */
+function openSheet(){
+  const p = game.player;
+  const loc = currentLoc();
+  const race = RACES.find(r => r.id === p.raceId);
+  const cls = CLASSES.find(c => c.id === p.classId);
+  const dream = DREAMS.find(d => d.id === p.dreamId);
+  const titles = getTitles(p);
+  const age = Math.floor(p.ageMonths / 12);
+  const html = `
+    <div style="text-align:center;margin-bottom:8px"><canvas id="sheet-portrait" style="width:64px;height:64px;border:1px solid #24313f;border-radius:8px;image-rendering:pixelated"></canvas></div>
+    <div style="text-align:center;font-size:14px;font-weight:700;color:#fff">${esc(p.name)} · ${age} лет</div>
+    <div style="text-align:center;font-size:11px;color:#e0a83c">${titles.map(esc).join(' · ')}</div>
+    <div style="text-align:center;font-size:11px;color:#9aa7b4;margin-bottom:8px">${race.name} · ${cls.name} · Мечта: ${dream.name}</div>
+    <div style="background:#0a0d12;border-radius:8px;padding:8px;font-size:11.5px;line-height:1.7">
+      <div>Сил <b>${p.stats.str}</b> · Лов <b>${p.stats.agi}</b> · Инт <b>${p.stats.int}</b> · Хар <b>${p.stats.cha}</b> · Воля <b>${p.stats.wil}</b> · Уд <b>${p.stats.lck}</b></div>
+      <div>HP <b>${Math.round(p.hp)}</b>/${p.hpMax} · MP <b>${Math.round(p.mp)}</b>/${p.mpMax} · Голод <b>${Math.round(p.hunger)}</b>/100</div>
+      <div>Уровень <b>${p.level}</b> · Опыт <b>${p.xp||0}</b>/${(p.level)*30}</div>
+      <div>Золото <b>${p.gold}</b> · Репутация фракций: ${Object.keys(p.rep).length?Object.entries(p.rep).map(([k,v])=>k+':'+Math.round(v)).join(', '):'—'}</div>
+      ${Object.keys(p.wanted).filter(k=>p.wanted[k]>0).length?'<div style="color:#e0705f">Розыск: '+Object.entries(p.wanted).filter(([k,v])=>v>0).map(([k,v])=>k+':'+Math.round(v)).join(', ')+'</div>':''}
+      <div style="color:#6a7a8a;margin-top:4px">Навыки: меч ${p.skills.sword}, магия ${p.skills.magic}, скрытность ${p.skills.stealth}, обаяние ${p.skills.charm}, торговля ${p.skills.trade}, ремесло ${p.skills.craft}, целительство ${p.skills.healing}, выживание ${p.skills.survival}, интриги ${p.skills.intrigue}</div>
+    </div>`;
+  $('modal-title').textContent = 'Персонаж';
+  $('modal-body').innerHTML = html;
+  const cv = $('sheet-portrait');
+  if (cv) drawPortrait(cv, p);
+  $('modal').classList.add('show');
+}
+
 function openShop(){
   const loc = currentLoc();
   const p = game.player;
@@ -2537,7 +2673,7 @@ function openShop(){
         p.inventory.push(id);
         addLog(`Ты купил ${it.name}.`, 'good');
         sfx('coin');
-        if (id === 'map') addLog('Карта земель Ами теперь при тебе. Смотри её через «карта».', 'good');
+        if (id === 'map') addLog('Карта земель Ами теперь при тебе.', 'good');
         advanceTime(); renderAll(); saveGame();
       }
     });
@@ -2546,7 +2682,6 @@ function openShop(){
   openModal('Магазин' + (warMult > 1 ? ' (война: цены выше)' : ''), options);
 }
 
-/* ================= INVENTORY ================= */
 function openInventory(){
   const p = game.player;
   const options = [];
@@ -2593,20 +2728,23 @@ function equipItem(itId){
   renderAll(); saveGame();
 }
 
-/* ================= MAP ================= */
 function openMap(){
   const p = game.player;
   const hasMap = p.inventory.includes('map');
   if (!hasMap){
-    openModal('Карта', [
-      { label: '🗺 Спросить дорогу у местных (1 день)', onClick: () => { closeModal(); askDirections(); } },
-      { label: 'Закрыть', onClick: closeModal }
-    ]);
+    $('modal-title').textContent = 'Карта';
     const body = $('modal-body');
+    body.innerHTML = '';
     const info = document.createElement('div');
-    info.style.cssText = 'font-size:12px;color:#9aa7b4;padding:6px 0';
+    info.style.cssText = 'font-size:12px;color:#9aa7b4;padding:6px 0;line-height:1.5';
     info.textContent = 'У тебя нет карты. Ты плохо знаешь эти земли. Карту можно купить в магазине (30 зол.), найти в руинах или спросить дорогу у местных.';
-    body.insertBefore(info, body.firstChild);
+    body.appendChild(info);
+    const b = document.createElement('button');
+    b.className = 'modal-opt';
+    b.textContent = '🗺 Спросить дорогу у местных (1 день)';
+    b.onclick = () => { closeModal(); askDirections(); };
+    body.appendChild(b);
+    $('modal').classList.add('show');
     return;
   }
   $('modal-title').textContent = 'Карта земель Ами';
@@ -2650,7 +2788,6 @@ function askDirections(){
   saveGame();
 }
 
-/* ================= HISTORY ================= */
 function openHistory(){
   const items = (game.world.history || []).slice(0, 60);
   $('modal-title').textContent = 'Хроники мира';
@@ -2675,11 +2812,11 @@ function openHistory(){
 /* ================= SAVE / LOAD ================= */
 function saveGame(){
   if (!game) return;
-  try { localStorage.setItem('ami_save_v5', JSON.stringify(game)); } catch (e){}
+  try { localStorage.setItem('ami_save_v6', JSON.stringify(game)); } catch (e){}
 }
 function loadSave(){
   try {
-    const s = localStorage.getItem('ami_save_v5');
+    const s = localStorage.getItem('ami_save_v6');
     if (!s) return false;
     const g = JSON.parse(s);
     if (!g || !g.player || !g.world) return false;
@@ -2701,6 +2838,17 @@ function loadSave(){
         if (!l.scars) l.scars = [];
       });
     }
+    if (game.world.npcs){
+      game.world.npcs.forEach(n => {
+        if (!n.conversation) n.conversation = [];
+        if (!n.recentReplies) n.recentReplies = [];
+        if (!n.memory) n.memory = [];
+        if (!n.traits) n.traits = [];
+        if (!n.quirk) n.quirk = '';
+        if (!n.backstory) n.backstory = '';
+        if (!n.motivation) n.motivation = 'search';
+      });
+    }
     if (game.player.talkingTo) game.player.talkingTo = null;
     rebuildLogDOM();
     showScreen('game');
@@ -2710,7 +2858,7 @@ function loadSave(){
 }
 function updateContinueBtn(){
   try {
-    const has = !!localStorage.getItem('ami_save_v5');
+    const has = !!localStorage.getItem('ami_save_v6');
     $('btn-continue').classList.toggle('hidden', !has);
   } catch (e){ $('btn-continue').classList.add('hidden'); }
 }
@@ -2760,7 +2908,7 @@ function updateCreatePreview(){
     `HP <b>${hpMax}</b> · MP <b>${mpMax}</b> · Золото <b>${o.gold || 0}</b>`;
 }
 
-/* ================= START / DEATH ================= */
+/* ================= START ================= */
 function startNewGame(o){
   const player = makePlayer(o);
   const world = initWorld();
@@ -2788,18 +2936,71 @@ function startNewGame(o){
   saveGame();
 }
 
+/* ================= SETTINGS UI ================= */
+function updateAIMenuStatus(){
+  const el = $('ai-status-menu');
+  if (!el) return;
+  if (!settings.apiKey){ el.textContent = 'выключен · локальный режим'; return; }
+  const mode = settings.use === 'all' ? 'ИИ везде' : settings.use === 'dialogue' ? 'ИИ в диалогах' : 'ИИ выключен';
+  el.textContent = mode + ' · ' + (settings.model || '').split('/').pop();
+}
+function loadSettingsToUI(){
+  $('set-url').value = settings.apiUrl || '';
+  $('set-key').value = settings.apiKey || '';
+  $('set-model').value = settings.model || '';
+  document.querySelectorAll('#set-use .chip').forEach(c => {
+    c.classList.toggle('selected', c.dataset.use === (settings.use || 'off'));
+  });
+}
+function bindSettingsUI(){
+  document.querySelectorAll('#set-use .chip').forEach(c => {
+    c.onclick = () => {
+      settings.use = c.dataset.use;
+      document.querySelectorAll('#set-use .chip').forEach(x => x.classList.toggle('selected', x === c));
+    };
+  });
+}
+async function testAI(){
+  const url = $('set-url').value.trim();
+  const key = $('set-key').value.trim();
+  const model = $('set-model').value.trim();
+  const status = $('test-status');
+  if (!key){ status.className = 'set-status err'; status.textContent = 'Вставь API-ключ'; return; }
+  status.className = 'set-status info'; status.textContent = 'Проверяю...';
+  const old = { url: settings.apiUrl, key: settings.apiKey, model: settings.model };
+  settings.apiUrl = url; settings.apiKey = key; settings.model = model;
+  try {
+    const r = await callAI([{ role: 'user', content: 'Скажи одно слово: "работает"' }], { maxTokens: 20, temperature: 0 });
+    status.className = 'set-status ok';
+    status.textContent = '✓ Соединение работает. Ответ: ' + r.slice(0, 80);
+  } catch (e){
+    status.className = 'set-status err';
+    status.textContent = '✗ ' + e.message;
+    settings.apiUrl = old.url; settings.apiKey = old.key; settings.model = old.model;
+  }
+}
+
 /* ================= INIT ================= */
 function init(){
   $('btn-new').onclick = () => { buildCreateUI(); showScreen('create'); };
   $('btn-continue').onclick = () => { if (!loadSave()){} };
   $('btn-guide').onclick = () => showScreen('guide');
+  $('btn-settings').onclick = () => { loadSettingsToUI(); $('test-status').textContent = ''; showScreen('settings'); };
   $('btn-back-create').onclick = () => showScreen('menu');
-  $('btn-back-guide').onclick = () => {
-    if (game) showScreen('game'); else showScreen('menu');
+  $('btn-back-guide').onclick = () => { if (game) showScreen('game'); else showScreen('menu'); };
+  $('btn-back-settings').onclick = () => showScreen('menu');
+  $('btn-save-settings').onclick = () => {
+    settings.apiUrl = $('set-url').value.trim() || 'https://openrouter.ai/api/v1/chat/completions';
+    settings.apiKey = $('set-key').value.trim();
+    settings.model = $('set-model').value.trim() || 'meta-llama/llama-3.3-70b-instruct:free';
+    saveSettingsToStorage();
+    updateAIMenuStatus();
+    showScreen('menu');
   };
+  $('btn-test-ai').onclick = testAI;
   $('btn-start').onclick = () => {
     const name = ($('inp-name').value || 'Странник').trim().slice(0, 20) || 'Странник';
-    const traits = ($('inp-traits').value || '').trim().slice(0, 60);
+    const traits = ($('inp-traits').value || '').trim().slice(0, 80);
     startNewGame({
       name, gender: selGender,
       raceId: selRace, classId: selClass,
@@ -2830,19 +3031,20 @@ function init(){
     saveGame();
     showScreen('menu');
     updateContinueBtn();
+    updateAIMenuStatus();
   };
 
-  $('free-go').onclick = () => {
+  $('free-go').onclick = async () => {
     const txt = $('free-input').value.trim();
-    if (!txt) return;
+    if (!txt || thinking) return;
     $('free-input').value = '';
     if (!game || !game.player.alive) return;
     if (combat) return;
     ensureAudio();
     if (game.player.talkingTo){
-      handleDialogueInput(txt);
+      await handleDialogueInput(txt);
     } else {
-      handleWorldInput(txt);
+      await handleWorldInput(txt);
     }
   };
   $('free-input').addEventListener('keydown', e => {
@@ -2851,7 +3053,7 @@ function init(){
 
   $('death-restart').onclick = () => {
     hideDeath();
-    try { localStorage.removeItem('ami_save_v5'); } catch (e){}
+    try { localStorage.removeItem('ami_save_v6'); } catch (e){}
     updateContinueBtn();
     showScreen('menu');
   };
@@ -2860,6 +3062,8 @@ function init(){
   window.addEventListener('orientationchange', () => setTimeout(() => { if (game) resizeScene(); }, 200));
 
   updateContinueBtn();
+  updateAIMenuStatus();
+  bindSettingsUI();
 }
 init();
 
