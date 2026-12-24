@@ -18,7 +18,6 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 #app{position:fixed;inset:0}
 .screen{position:absolute;inset:0;display:none;flex-direction:column}
 .screen.active{display:flex}
-
 #screen-menu{align-items:center;justify-content:center;padding:24px;text-align:center;
   background:radial-gradient(120% 90% at 50% -10%,#1a2230 0%,var(--bg) 60%)}
 #screen-menu .logo{font-size:72px;font-weight:900;letter-spacing:.16em;
@@ -33,7 +32,6 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 .menu-btn.hidden{display:none}
 .menu-btn small{display:block;font-size:10.5px;color:var(--faint);font-weight:400;margin-top:3px;letter-spacing:.02em}
 .menu-btn small.on{color:var(--moss)}
-
 .header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg2);
   border-bottom:1px solid var(--line);flex:0 0 auto;font-family:system-ui,sans-serif}
 .header h2{margin:0;font-size:15px;color:var(--amber2)}
@@ -66,7 +64,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 .guide-body p,.guide-body li{font-size:13px;color:var(--dim);margin:3px 0}
 .guide-body ul{padding-left:18px;margin:4px 0}
 .guide-body code{background:var(--surface);padding:1px 6px;border-radius:4px;color:var(--amber2);font-family:ui-monospace,monospace}
-
+.guide-body pre{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;overflow-x:auto;font-size:11px;color:var(--ink-dim);line-height:1.4}
 #screen-game{background:#06080c}
 #hud{display:flex;align-items:center;justify-content:space-between;gap:8px;
   padding:6px 12px;background:var(--bg2);border-bottom:1px solid var(--line);
@@ -77,7 +75,6 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 .mini-btn{background:var(--surface);border:1px solid var(--line);color:var(--ink);
   border-radius:5px;padding:3px 8px;font-size:11px;cursor:pointer}
 .mini-btn:active{background:var(--amber);color:#160f04}
-
 #log{flex:1;overflow-y:auto;padding:16px 16px 24px;background:#07090d;
   font:15px/1.65 Georgia,"Palatino Linotype",serif;color:var(--ink);
   -webkit-overflow-scrolling:touch;white-space:pre-wrap;word-wrap:break-word}
@@ -94,7 +91,6 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 #log .header-line{color:var(--amber2);font-family:system-ui,sans-serif;font-weight:700;
   letter-spacing:.05em;margin:14px 0 6px;border-bottom:1px solid #2a3240;padding-bottom:4px}
 #log .siege{color:#ff6b5a;font-weight:700;font-family:system-ui,sans-serif}
-
 #input-bar{display:flex;gap:6px;padding:8px 10px;background:var(--bg2);
   border-top:1px solid var(--line);flex:0 0 auto}
 #cmd{flex:1;padding:11px 12px;background:var(--surface);border:1px solid var(--line);
@@ -103,7 +99,6 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 #send{padding:10px 18px;background:var(--grad);border:none;color:#160f04;
   border-radius:8px;font:15px system-ui,sans-serif;font-weight:800;cursor:pointer;min-width:48px}
 #send:disabled{opacity:.4}
-
 #death{position:absolute;inset:0;background:rgba(25,3,3,.96);display:none;
   align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:24px;text-align:center;z-index:200}
 #death.show{display:flex}
@@ -150,6 +145,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
       <h3>Основные команды</h3>
       <ul>
         <li><code>осмотреться</code> — что вокруг, кто здесь, куда идут дороги</li>
+        <li><code>осмотреть Бранна</code> — рассмотреть NPC поближе</li>
         <li><code>иду в Альдор</code> / <code>в Альдор</code> — в путь</li>
         <li><code>поговорить с Бранном</code> / <code>Бранн, привет</code></li>
         <li><code>работать</code>, <code>отдохнуть</code>, <code>молиться</code>, <code>выступить</code></li>
@@ -158,7 +154,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
         <li><code>инвентарь</code>, <code>надеть меч</code>, <code>выпить зелье</code></li>
         <li><code>персонаж</code>, <code>карта</code>, <code>хроники</code></li>
         <li><code>пить</code>, <code>просидеть 7 дней</code> — в таверне</li>
-        <li><code>краду</code>, <code>поджигаю</code>, <code>атакую Бранна</code></li>
+        <li><code>краду</code>, <code>поджигаю</code>, <code>атакую Бранна</code>, <code>я щас тебе вьебу</code></li>
         <li>Свободные действия: <code>залезаю на крышу и кричу что я король</code></li>
       </ul>
       <h3>Бой</h3>
@@ -166,7 +162,35 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
       <h3>Осада</h3>
       <p>Орки иногда ходят в набеги. За 2 дня приходит предупреждение. Если ты в городе — <code>сражаться</code>, <code>бежать</code>, <code>спрятаться</code>.</p>
       <h3>ИИ (опционально)</h3>
-      <p>В <b>Настройках ИИ</b> можно вставить API-ключ DeepSeek/Qwen/Mistral — тогда NPC будут отвечать живой речью через нейросеть, а свободные действия — живописно описываться. Без ключа всё работает на локальном движке. Ключ хранится только на этом устройстве.</p>
+      <p>В <b>Настройках ИИ</b> можно вставить API-ключ DeepSeek/Qwen/Mistral — тогда NPC будут отвечать живой речью, а свободные действия — живописно описываться. Ключ хранится только на этом устройстве.</p>
+      <p><b>Если соединение не работает</b> — API-серверы не дают CORS-заголовков для браузерных запросов. Нужен прокси — Cloudflare Worker (5 минут, бесплатно):</p>
+      <ol>
+        <li>Зайди на dash.cloudflare.com → Workers → Create Worker</li>
+        <li>Вставь код ниже → Save and Deploy</li>
+        <li>Settings → Variables → добавь <code>API_KEY</code> (свой DeepSeek-ключ, Encrypt) и <code>UPSTREAM_URL</code> = <code>https://api.deepseek.com/v1/chat/completions</code></li>
+        <li>URL воркера (вида <code>https://имя.ник.workers.dev</code>) вставь в «API-адрес» в Настройках ИИ, ключ = <code>no-key</code></li>
+      </ol>
+      <pre>export default {
+  async fetch(request, env) {
+    const cors = {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization'
+    };
+    if (request.method === 'OPTIONS') return new Response(null, { headers: cors });
+    const body = await request.text();
+    const r = await fetch(env.UPSTREAM_URL || 'https://api.deepseek.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + env.API_KEY
+      },
+      body
+    });
+    const txt = await r.text();
+    return new Response(txt, { status: r.status, headers: { ...cors, 'Content-Type': 'application/json' } });
+  }
+}</pre>
     </div>
   </div>
 
@@ -184,9 +208,12 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 
       <div class="label">API-адрес</div>
       <input class="txt" id="set-url" placeholder="https://api.deepseek.com/v1/chat/completions">
+      <div class="hint">Если прямой не работает (CORS) — вставь сюда URL своего Cloudflare Worker, а ключ поставь <code>no-key</code>.</div>
+
       <div class="label">API-ключ</div>
-      <input class="txt" id="set-key" type="password" placeholder="sk-...">
-      <div class="hint">Ключ хранится только на этом устройстве. Никуда не отправляется, кроме самого сервиса.</div>
+      <input class="txt" id="set-key" type="password" placeholder="sk-... или no-key">
+      <div class="hint">Ключ хранится только на этом устройстве. Никуда не отправляется, кроме указанного адреса.</div>
+
       <div class="label">Модель</div>
       <input class="txt" id="set-model" placeholder="deepseek-chat">
 
@@ -218,7 +245,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
     </div>
     <div id="log"></div>
     <div id="input-bar">
-      <input id="cmd" placeholder="Что ты делаешь? (осмотреться, поговорить с..., иду в...)" autocomplete="off">
+      <input id="cmd" placeholder="Что ты делаешь?" autocomplete="off">
       <button id="send">➤</button>
     </div>
   </div>
@@ -282,9 +309,7 @@ try {
   const s = JSON.parse(localStorage.getItem('ami_ai_settings') || '{}');
   Object.assign(settings, s);
 } catch(e){}
-function saveAISettings(){
-  try { localStorage.setItem('ami_ai_settings', JSON.stringify(settings)); } catch(e){}
-}
+function saveAISettings(){ try { localStorage.setItem('ami_ai_settings', JSON.stringify(settings)); } catch(e){} }
 function aiEnabledFor(what){
   if (!settings.apiKey) return false;
   if (settings.use === 'off') return false;
@@ -318,20 +343,22 @@ function applyPreset(name){
     c.classList.toggle('selected', c.dataset.preset === name);
   });
 }
+function isProxyKey(k){ return !k || k === 'no-key' || k === 'proxy' || k.length < 10; }
 
 async function callAI(messages, opts){
   opts = opts || {};
-  if (!settings.apiKey) throw new Error('Нет API-ключа');
-  const url = settings.apiUrl || 'https://api.deepseek.com/v1/chat/completions';
+  const key = (settings.apiKey || '').trim();
+  if (!key) throw new Error('Нет API-ключа (вставь в Настройках ИИ)');
+  const url = (settings.apiUrl || '').trim();
+  if (!url) throw new Error('Нет API-адреса');
   const controller = new AbortController();
   const to = setTimeout(function(){ controller.abort(); }, 30000);
+  const headers = { 'Content-Type': 'application/json' };
+  if (!isProxyKey(key)) headers['Authorization'] = 'Bearer ' + key;
   try {
     const r = await fetch(url, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + settings.apiKey
-      },
+      headers: headers,
       body: JSON.stringify({
         model: settings.model || 'deepseek-chat',
         messages: messages,
@@ -343,17 +370,18 @@ async function callAI(messages, opts){
     if (!r.ok){
       let txt = '';
       try { txt = await r.text(); } catch(e){}
-      if (r.status === 401) throw new Error('Неверный API-ключ (401)');
+      if (r.status === 401) throw new Error('Неверный API-ключ (401) → проверь ключ в Настройках ИИ');
       if (r.status === 402) throw new Error('Кончились средства на балансе (402)');
-      if (r.status === 429) throw new Error('Слишком много запросов (429)');
+      if (r.status === 403) throw new Error('Доступ запрещён (403) → возможно, блокировка по региону');
+      if (r.status === 429) throw new Error('Слишком много запросов (429) → подожди минуту');
       throw new Error('HTTP ' + r.status + (txt ? ': ' + txt.slice(0, 120) : ''));
     }
     const j = await r.json();
     if (!j.choices || !j.choices[0] || !j.choices[0].message) throw new Error('Пустой ответ от API');
     return String(j.choices[0].message.content || '').trim();
   } catch(err){
-    if (err && err.name === 'AbortError') throw new Error('Таймаут 30 секунд');
-    if (err instanceof TypeError) throw new Error('Нет соединения (проверь интернет и адрес API)');
+    if (err && err.name === 'AbortError') throw new Error('Таймаут 30 сек → сервер не ответил');
+    if (err instanceof TypeError) throw new Error('Нет соединения → проверь интернет или CORS (нужен прокси, см. справку)');
     throw err;
   } finally {
     clearTimeout(to);
@@ -536,7 +564,7 @@ const MOTIVATIONS = [
   {k:'mad',t:'спорит сам с собой'}
 ];
 
-/* ================= SPEECH (local fallback) ================= */
+/* ================= SPEECH ================= */
 const SPEECH = {
   peasant:{g:['Здорово, {p}.','Эй, {p}, чего надо?','Ох, {p}... дни-то тяжёлые.','Здрав будь, {p}.'],t:['Урожай нынче {topic}.','Батрак я, {p}, мне бы хлеба да каши.','{rumor} Вот ведь дела-то.','Спина болит — работать не могу.'],thx:['Спасибо, {p}, век не забуду!','Добро-то! Спасибо.','Вот это по-нашему.'],ang:['Пошёл вон, {p}!','Не трожь меня, а то как дам!','Уходи подобру-поздорову!'],fo:['Ой, {p}... я ж не барышня... *краснеет*','Хи-хи... ты славный, {p}.'],fn:['Тьфу! Иди проспись, {p}.','Не до тебя, {p}.'],ask:['А ты откуда будешь, {p}?','А сам-то чем живёшь?','Что, в бегах, али как?']},
   noble:{g:['Мой почтительный поклон, {p}.','Рад вас видеть, {p}.','А, {p}. Приятная встреча.'],t:['Положение дел, увы, {topic}.','Двор полон интриг, {p}. {rumor}','Честь семьи превыше всего, не находите?'],thx:['Вы оказали услугу, {p}. Я в долгу.','Благодарю, {p}. Это благородно.'],ang:['Извольте покинуть меня, {p}!','Ваша дерзость непростительна!'],fo:['Вы умеете очаровать, {p}...','Моё сердце редко тает, но вы...'],fn:['Фамильярность неуместна, {p}.','Вы забываетесь.'],ask:['Позвольте спросить, {p} — откуда вы родом?','Вы, я вижу, не из простых. Кто ваш род?']},
@@ -657,6 +685,13 @@ function emotionOf(n){
   if(n.mood > -20) return 'спокоен';
   if(n.mood > -50) return 'подавлен и хмур';
   return 'в ярости или глубоком горе';
+}
+function relationLabel(n){
+  if(n.relation >= 50) return 'дружелюбен';
+  if(n.relation >= 20) return 'расположен';
+  if(n.relation >= -10) return 'нейтрален';
+  if(n.relation >= -40) return 'насторожен';
+  return 'враждебен';
 }
 function remember(npc, text){
   if(!npc || !npc.memory) return;
@@ -801,6 +836,7 @@ function addWorldEvent(text){
 function travelDays(a,b){ return Math.max(1, Math.ceil(dist(a,b)/15)); }
 function killNPC(n, why){
   n.alive = false;
+  if(dialogueState && dialogueState.npcId === n.id) endDialogue(true);
   if(n.isRuler){
     const f = game.world.factions.find(x=>x.rulerId===n.id);
     if(f){
@@ -1033,7 +1069,7 @@ function dailyTick(){
       else resolveSiegeOutside(target);
     }
   }
-  if(!siegeState && !combatState) npcInitiative();
+  if(!siegeState && !combatState && !dialogueState) npcInitiative();
 }
 
 /* ================= NPC INITIATIVE ================= */
@@ -1042,12 +1078,12 @@ function npcInitiative(){
   const p = game.player, loc = currentLoc();
   const here = game.world.npcs.filter(n => n.alive && n.locationId === loc.id && n.id !== (dialogueState?dialogueState.npcId:null));
   if(!here.length || loc.state === 'ruined') return;
-  if(!chance(.45)) return;
+  if(!chance(.18)) return;
   const npc = pick(here);
   const roll = Math.random();
-  if(roll < .18){
+  if(roll < .15){
     logLine(`${npc.name} подходит к тебе. «${npcLine(npc, 'g')}»`, 'npc');
-  } else if(roll < .35){
+  } else if(roll < .3){
     const actions = [
       `${npc.name} бранится с кем-то у лавки.`,
       `${npc.name} торопливо проходит мимо, пряча что-то под плащом.`,
@@ -1058,9 +1094,9 @@ function npcInitiative(){
       `${npc.name} о чём-то оживлённо жестикулирует.`
     ];
     logLine(pick(actions), 'world');
-  } else if(roll < .5 && npc.gold < 5){
+  } else if(roll < .42 && (npc.role === 'beggar' || npc.gold < 5)){
     logLine(`${npc.name} подходит, протягивая руку: «Подай, ${p.name}, Христа ради...»`, 'npc');
-  } else if(roll < .62 && here.length >= 2){
+  } else if(roll < .55 && here.length >= 2){
     const npc2 = pick(here.filter(n => n.id !== npc.id));
     if(npc2){
       const interactions = [
@@ -1072,16 +1108,16 @@ function npcInitiative(){
       ];
       logLine(pick(interactions), 'world');
     }
-  } else if(roll < .72 && here.length >= 2){
+  } else if(roll < .65 && here.length >= 2){
     const npc2 = pick(here.filter(n => n.id !== npc.id));
-    if(npc2 && chance(.3)){
+    if(npc2 && chance(.4)){
       logLine(`${npc.name} и ${npc2.name} сцепляются в драке! Кто-то зовёт стражу.`, 'event');
-      if(chance(.3)){
+      if(chance(.35)){
         const victim = chance(.5)?npc:npc2;
         victim.mood = clamp(victim.mood - 20, -100, 100);
       }
     }
-  } else if(roll < .85){
+  } else if(roll < .8){
     if(chance(.15)){
       const newRole = pick(['soldier', 'merchant', 'peasant', 'thief']);
       if(npc.role !== newRole && npc.role !== 'ruler' && npc.role !== 'orc'){
@@ -1094,12 +1130,15 @@ function npcInitiative(){
         `${npc.name} разглядывает товар в лавке.`,
         `${npc.name} о чём-то думает, глядя вдаль.`,
         `${npc.name} обменивается новостями с прохожим.`,
-        `${npc.name} чинит что-то во дворе.`
+        `${npc.name} чинит что-то во дворе.`,
+        `${npc.name} спорит с собакой.`,
+        `${npc.name} что-то бормочет себе под нос.`
       ];
       logLine(pick(smallEvents), 'world');
     }
-  }
-  if(chance(.03) && here.length >= 2){
+  } else if(roll < .9){
+    logLine(`На площади затевается что-то нехорошее. ${npc.name} косится в сторону.`, 'world');
+  } else if(chance(.03) && here.length >= 2){
     const a = pick(here);
     const b = pick(here.filter(n => n.id !== a.id));
     if(a && b && !a.isRuler && !b.isRuler && chance(.3)){
@@ -1266,7 +1305,6 @@ function die(reason){
   $('death-reason').textContent = 'Причина: ' + reason;
   $('death').classList.add('show');
   if(siegeState) endSiege();
-  if(combatState) endCombat(true, true);
   if(dialogueState) endDialogue(true);
 }
 
@@ -1306,6 +1344,19 @@ function describeLocation(loc){
     logLine('Отсюда ведут дороги: ' + parts.join('; ') + '.', 'info');
   }
 }
+function describeNPC(npc){
+  const race = RACES.find(r=>r.id===npc.raceId);
+  const cls = CLASSES.find(c=>c.id===npc.classId);
+  const age = Math.floor(npc.ageMonths/12);
+  logHeader(`Осмотр: ${npc.name}`);
+  const traits = (npc.traits||[]).map(id => { const t = TRAITS.find(x=>x.id===id); return t?t.n:''; }).filter(Boolean);
+  logLine(`${race?race.name:'?'}, ${roleName(npc.role)}, примерно ${age} лет.`);
+  if(traits.length) logLine(`Черты: ${traits.join(', ')}.`);
+  logLine(`Ты замечаешь: ${npc.quirk}.`);
+  logLine(`Сейчас ${emotionOf(npc)}, относится к тебе: ${relationLabel(npc)}.`);
+  if(npc.isRefugee) logLine(`Беженец из ${findLoc(npc.fromLocation)?.name || 'чужих земель'}.`, 'npc');
+  if(npc.memory && npc.memory.length) logLine(`Помнит: ${npc.memory[0]}`, 'thought');
+}
 
 /* ================= INTENT CLASSIFICATION ================= */
 function classifyIntent(text){
@@ -1336,9 +1387,10 @@ function classifyIntent(text){
   if(hasAny(t, ['исследовать','обыскать','поискать','обследовать','побродить','бродить'])) return {type:'explore'};
   if(hasAny(t, ['молиться','помолиться','молитва','молюсь','поклониться'])) return {type:'pray'};
   if(hasAny(t, ['спеть','сыграть','выступить','станцевать','спою','играю','спой'])) return {type:'perform'};
-  if(hasAny(t, ['украсть','краду','красть','стащить','обокрасть','обчистить','срезать кошелек','срезать кошель','спиздить','стырить'])) return {type:'steal', raw:t};
+  if(hasAny(t, ['украсть','краду ','красть','стащить','обокрасть','обчистить','срезать кошелек','срезать кошель','спиздить','стырить'])) return {type:'steal', raw:t};
   if(hasAny(t, ['поджечь','сжечь','поджигаю','спалить','зажечь'])) return {type:'burn', raw:t};
-  if(hasAny(t, ['атакую','нападаю','атаковать','напасть','убить','убиваю','бью','ударить','режу','стреляю','режь','бей'])) return {type:'attack', raw:t};
+  if(hasAny(t, ['атакую','нападаю','атаковать','напасть','убить','убиваю','бью','ударить','ударю','режу','стреляю','режь','бей',
+    'вьебу','въебу','уебу','врежу','наваляю','набью','изобью','поколочу','захуярю','отпизжу','пришибу'])) return {type:'attack', raw:t};
   if(hasAny(t, ['ждать','подождать','стою','сижу','пропустить день'])) return {type:'wait'};
   if(hasAny(t, ['иду в','идти в','пойду в','пойти в','пойду-ка в','отправиться в','еду в','еду к','двигаюсь в','в путь','иду по дороге','идти по дороге','иду на','пойду на','хочу в','хочу пойти в','хочу отправиться в'])) return {type:'travel', raw:t};
   for(const loc of game.world.locations){
@@ -1466,7 +1518,10 @@ function classifyDialogueIntent(text){
   if(hasAny(t, ['красив','мил','нравишься','поцелуй','люблю','обожаю','прелесть','хороша','хорош собой'])) return 'flirt';
   if(hasAny(t, ['молодец','класс','отлично','здорово','прекрасно','умница','супер','восхитительно','великолепно','хорош','красава'])) return 'praise';
   if(hasAny(t, ['дурак','идиот','ублюдок','тварь','лох','придурок','урод','мразь','сволочь','подонок','мерзавец','болван','олух','кретин','скотина'])) return 'insult';
-  if(hasAny(t, ['убью','прикончу','зарежу','порву','побью','сломаю','изувечу','уничтожу','угрожаю'])) return 'threat';
+  if(hasAny(t, ['убью','прикончу','зарежу','порву','побью','сломаю','изувечу','уничтожу','угрожаю',
+    'вьебу','въебу','уебу','врежу','залеплю','наваляю','набью','пришибу','изобью','поколочу',
+    'пизды','пиздец','капец','получишь','щас получишь','сейчас получишь','морду набью','морду',
+    'захуярю','захуячу','отпизжу','ударю','начищу'])) return 'threat';
   if(hasAny(t, ['атакую','нападаю','бью','убиваю','режу','стреляю','напасть'])) return 'attack';
   if(hasAny(t, ['помоги','нужна помощь','можешь помочь','выручай','спаси'])) return 'help';
   if(hasAny(t, ['прости','извини','виноват'])) return 'apology';
@@ -1699,7 +1754,6 @@ async function handleDialogueInput(text){
     endDialogue(false);
     return;
   }
-  // Mechanical — всегда локально
   const mechanicalIntents = ['insult','threat','attack','trade','ask_give','give_gift','flirt'];
   if(mechanicalIntents.indexOf(intent) >= 0){
     const reply = generateNPCReply(npc, intent, text);
@@ -1711,7 +1765,6 @@ async function handleDialogueInput(text){
     renderHUD();
     return;
   }
-  // Try AI
   let reply = null;
   if(aiEnabledFor('dialogue')){
     aiThinking = true;
@@ -1791,7 +1844,11 @@ function handleCombatInput(text){
   let actionTaken = false;
   if(hasAny(t, ['убежать','бежать','побег','отступить','свалить','спастись'])){
     const ok = chance(.4 + p.stats.agi/40);
-    if(ok){ logLine('Ты ловко разрываешь дистанцию и исчезаешь в переулках.', 'good'); endCombat(false); return; }
+    if(ok){
+      logLine('Ты ловко разрываешь дистанцию и исчезаешь в переулках.', 'good');
+      endCombat(!!(combatState && combatState.enemy.isSiege));
+      return;
+    }
     else { logLine('Побег не удался — враг перекрывает путь!', 'bad'); actionTaken = true; }
   } else if(hasAny(t, ['пощадить','отпустить','сдаюсь','переговоры','стоп'])){
     if(e.kind==='human' && chance(.35)){ logLine(`${e.name} опускает оружие и отступает.`, 'good'); addRep(p, currentLoc().faction, 5); endCombat(false); return; }
@@ -1814,7 +1871,7 @@ function handleCombatInput(text){
     e.hp = Math.max(0, e.hp - dmg);
     logLine(`Ты выпускаешь сгусток огня в ${e.name}. Тот отшатывается: −${dmg} HP (осталось ${e.hp}).`, 'combat');
     sfx('fire'); actionTaken = true;
-  } else if(hasAny(t, ['атака','удар','бей','меч','руби','коло','стреля','режу','топор','кинжал','посох','лук','ударь'])){
+  } else if(hasAny(t, ['атака','удар','бей','меч','руби','коло','стреля','режу','топор','кинжал','посох','лук','ударь','вьебу','въебу'])){
     const dmg = Math.max(1, playerAtk() + rnd(4) - e.def);
     e.hp = Math.max(0, e.hp - dmg);
     logLine(`Ты наносишь удар ${e.name}: −${dmg} HP (осталось ${e.hp}).`, 'combat');
@@ -1868,7 +1925,8 @@ function gainXP(amount){
 function endCombat(lost, died){
   const wasSiege = combatState ? combatState.enemy.isSiege : false;
   combatState = null;
-  if(died){ die('бой'); return; }
+  if(died && game.player.alive){ die('бой'); return; }
+  if(died) return;
   if(lost){
     logLine('Ты сбежал(а) с поля боя.', 'info');
     if(wasSiege && siegeState){
@@ -2410,10 +2468,15 @@ async function handleInput(raw){
       return;
     }
   }
-
+  // "осмотреть <NPC>"
+  if(hasAny(nt, ['осмотреть ','рассмотреть ','разглядеть '])){
+    const target = findNPCInLocation(text);
+    if(target){ describeNPC(target); return; }
+  }
   const intent = classifyIntent(text);
   if(intent.type === 'empty') return;
 
+  if(intent.type === 'farewell'){ logLine('Ты не в диалоге — прощаться не с кем.', 'info'); return; }
   if(intent.type === 'look'){ actLook(); return; }
   if(intent.type === 'sheet'){ actSheet(); return; }
   if(intent.type === 'inventory'){ actInventory(); return; }
@@ -2495,11 +2558,13 @@ function renderHUD(){
 /* ================= SAVE / LOAD ================= */
 function saveGame(){
   if(!game) return;
-  try { localStorage.setItem('ami_text_save_v3', JSON.stringify(game)); } catch(e){}
+  try { localStorage.setItem('ami_text_save_v4', JSON.stringify(game)); } catch(e){}
 }
 function loadGame(){
   try {
-    const s = localStorage.getItem('ami_text_save_v3') || localStorage.getItem('ami_text_save_v2');
+    const s = localStorage.getItem('ami_text_save_v4')
+      || localStorage.getItem('ami_text_save_v3')
+      || localStorage.getItem('ami_text_save_v2');
     if(!s) return false;
     const g = JSON.parse(s);
     if(!g || !g.player || !g.world) return false;
@@ -2530,7 +2595,9 @@ function loadGame(){
 }
 function updateContinueBtn(){
   try {
-    const has = !!(localStorage.getItem('ami_text_save_v3') || localStorage.getItem('ami_text_save_v2'));
+    const has = !!(localStorage.getItem('ami_text_save_v4')
+      || localStorage.getItem('ami_text_save_v3')
+      || localStorage.getItem('ami_text_save_v2'));
     $('btn-continue').classList.toggle('hidden', !has);
   } catch(e){ $('btn-continue').classList.add('hidden'); }
 }
@@ -2610,7 +2677,6 @@ function loadSettingsToUI(){
   Array.prototype.forEach.call(document.querySelectorAll('#set-use .chip'), function(c){
     c.classList.toggle('selected', c.dataset.use === (settings.use || 'dialogue'));
   });
-  // Pick preset by URL
   let preset = 'custom';
   if ((settings.apiUrl||'').indexOf('deepseek') >= 0) preset = 'deepseek';
   else if ((settings.apiUrl||'').indexOf('dashscope') >= 0) preset = 'qwen';
@@ -2663,6 +2729,12 @@ function bindSettingsUI(){
       const answer = await callAI([{ role: 'user', content: 'Скажи одно слово: работает' }], { maxTokens: 20, temperature: 0 });
       res.style.color = '#7fc46a';
       res.textContent = '✓ Соединение работает. Ответ: ' + String(answer).slice(0, 60);
+      // Автосохранение после успешной проверки
+      Array.prototype.forEach.call(document.querySelectorAll('#set-use .chip'), function(c){
+        if (c.classList.contains('selected')) settings.use = c.dataset.use;
+      });
+      saveAISettings();
+      updateAIStatus();
     } catch(e){
       res.style.color = '#e0705f';
       res.textContent = '✗ ' + e.message;
@@ -2718,7 +2790,7 @@ function init(){
   };
   $('death-restart').onclick = ()=>{
     $('death').classList.remove('show');
-    try { localStorage.removeItem('ami_text_save_v3'); localStorage.removeItem('ami_text_save_v2'); } catch(e){}
+    try { localStorage.removeItem('ami_text_save_v4'); localStorage.removeItem('ami_text_save_v3'); localStorage.removeItem('ami_text_save_v2'); } catch(e){}
     updateContinueBtn();
     game = null;
     showScreen('menu');
