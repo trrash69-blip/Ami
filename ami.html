@@ -3,1442 +3,1411 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Ами</title>
+<title>Ами — Хроники</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#0a0a0a;color:#eee;
-  font:13px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-  -webkit-user-select:none;user-select:none;touch-action:none}
-#root{position:fixed;inset:0;overflow:hidden}
-
-.screen{position:absolute;inset:0;display:none;flex-direction:column;background:#0c0f16;z-index:1}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0a0c10;color:#dde;
+  font:13px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  -webkit-user-select:none;user-select:none}
+#app{position:fixed;inset:0}
+.screen{position:absolute;inset:0;display:none;flex-direction:column}
 .screen.active{display:flex}
 
-/* ===== Главное меню ===== */
+/* MENU */
 #screen-menu{align-items:center;justify-content:center;padding:20px}
-#screen-menu .logo{font-size:54px;font-weight:800;letter-spacing:.14em;color:#c9a227;
-  text-shadow:0 0 30px rgba(201,162,39,.35);margin-bottom:4px}
-#screen-menu .sub{color:#888;font-size:13px;letter-spacing:.25em;text-transform:uppercase;margin-bottom:38px}
-.menu-btn{width:min(320px,86vw);padding:14px;margin-bottom:10px;background:#1a1d25;border:1px solid #333;
-  color:#eee;border-radius:10px;font:15px system-ui,sans-serif;cursor:pointer;transition:.15s}
-.menu-btn:active{background:#252a35}
-.menu-btn.primary{background:#c9a227;color:#000;border-color:#c9a227;font-weight:700}
-.menu-btn.primary:active{background:#b8921f}
+#screen-menu .logo{font-size:60px;font-weight:800;letter-spacing:.14em;color:#c9a227;
+  text-shadow:0 0 30px rgba(201,162,39,.4)}
+#screen-menu .sub{color:#777;letter-spacing:.2em;font-size:11px;text-transform:uppercase;margin:4px 0 40px}
+.menu-btn{width:min(320px,86vw);padding:14px;margin-bottom:10px;background:#161a22;
+  border:1px solid #2a3140;color:#e6e9ee;border-radius:10px;font:15px system-ui;cursor:pointer}
+.menu-btn:active{background:#222a35}
+.menu-btn.primary{background:#c9a227;color:#111;border-color:#c9a227;font-weight:700}
 .menu-btn.hidden{display:none}
 
-/* ===== Создание персонажа ===== */
-#screen-create{overflow:hidden}
-.create-header{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #222;
-  background:#11141a;flex:0 0 auto}
-.create-header h2{margin:0;font-size:16px;font-weight:600}
-.back-btn{padding:7px 14px;background:#1e1e1e;border:1px solid #333;color:#ddd;border-radius:6px;
-  font-size:13px;cursor:pointer}
-.create-body{flex:1;overflow-y:auto;padding:14px;-webkit-overflow-scrolling:touch}
-.section-label{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#888;margin:16px 0 8px}
-.section-label:first-child{margin-top:0}
-#input-name{width:100%;padding:12px;background:#1a1d25;border:1px solid #333;color:#eee;border-radius:8px;
-  font:15px system-ui,sans-serif;outline:none}
-#input-name:focus{border-color:#c9a227}
-
-.cards-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-@media(min-width:600px){.cards-grid{grid-template-columns:repeat(3,1fr)}}
-.card{padding:10px;background:#1a1d25;border:1px solid #333;border-radius:8px;cursor:pointer;transition:.15s}
-.card:active{background:#252a35}
+/* CREATE / GUIDE / HEADER */
+.header{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#0e1117;
+  border-bottom:1px solid #1e242e}
+.header h2{margin:0;font-size:15px}
+.back-btn{padding:6px 12px;background:#161a22;border:1px solid #2a3140;color:#dde;
+  border-radius:6px;font-size:13px;cursor:pointer}
+.body{flex:1;overflow-y:auto;padding:12px;-webkit-overflow-scrolling:touch}
+.label{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#7a8a9a;
+  margin:14px 0 6px}
+.label:first-child{margin-top:0}
+#inp-name{width:100%;padding:11px;background:#161a22;border:1px solid #2a3140;color:#eee;
+  border-radius:8px;font:14px system-ui;outline:none}
+#inp-name:focus{border-color:#c9a227}
+.chips{display:flex;gap:6px}
+.chip{flex:1;padding:9px;background:#161a22;border:1px solid #2a3140;color:#dde;
+  border-radius:8px;font:13px system-ui;cursor:pointer}
+.chip.selected{background:#2a2410;border-color:#c9a227;color:#f0d98a}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+@media (min-width:520px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{padding:9px;background:#161a22;border:1px solid #2a3140;border-radius:8px;cursor:pointer}
 .card.selected{background:#2a2410;border-color:#c9a227}
-.card-title{font-weight:600;font-size:13px;color:#fff;margin-bottom:3px}
-.card-desc{font-size:11px;color:#888;line-height:1.3}
+.card-title{font-weight:600;font-size:12.5px;color:#f0f0f0;margin-bottom:2px}
+.card-desc{font-size:10.5px;color:#8a97a6;line-height:1.3}
 .card.selected .card-desc{color:#c9a227}
-
-.preview{background:#1a1d25;border:1px solid #333;border-radius:8px;padding:12px;font-size:12px;line-height:1.7}
+.preview{background:#161a22;border:1px solid #2a3140;border-radius:8px;padding:10px;
+  font-size:12px;line-height:1.7}
 .preview b{color:#c9a227}
-.preview .row{display:flex;justify-content:space-between;border-bottom:1px dashed #2a2a2a;padding:2px 0}
-.preview .row:last-child{border-bottom:0}
+.footer{padding:10px 12px;background:#0e1117;border-top:1px solid #1e242e}
+.primary-btn{width:100%;padding:13px;background:#c9a227;color:#111;border:none;
+  border-radius:9px;font:15px system-ui;font-weight:700;cursor:pointer}
+.guide-body h3{margin:14px 0 4px;font-size:13.5px;color:#c9a227}
+.guide-body p,.guide-body li{font-size:12.5px;color:#b8c4d0;margin:3px 0}
+.guide-body ul{padding-left:18px;margin:4px 0}
 
-.create-footer{padding:10px 14px;border-top:1px solid #222;background:#11141a;flex:0 0 auto;display:flex;
-  justify-content:center}
-.create-footer .menu-btn{margin-bottom:0;width:min(320px,86vw)}
-
-/* ===== Инструкция ===== */
-#screen-guide .create-body h3{margin:14px 0 6px;font-size:14px;color:#c9a227}
-#screen-guide .create-body p,#screen-guide .create-body li{font-size:12.5px;color:#ccc;margin:4px 0}
-#screen-guide .create-body ul{padding-left:20px;margin:6px 0}
-#screen-guide .create-body code{background:#1a1d25;padding:1px 5px;border-radius:3px;color:#c9a227;
-  font-family:ui-monospace,monospace;font-size:11.5px}
-
-/* ===== Игра ===== */
-#screen-game{flex-direction:column}
-#hud{display:flex;align-items:center;gap:10px;padding:6px 10px;background:#11141a;
-  border-bottom:1px solid #222;flex:0 0 auto;font-size:11px}
-#hud-name{font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
-#hud-class{color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}
-.hud-bars{display:flex;flex-direction:column;gap:3px;flex:1;min-width:80px}
-.bar{position:relative;height:14px;background:#0a0a0a;border:1px solid #333;border-radius:3px;overflow:hidden}
-.bar .fill{position:absolute;left:0;top:0;bottom:0;transition:width .15s}
-.bar.hp .fill{background:linear-gradient(90deg,#c04040,#e06060)}
-.bar.mp .fill{background:linear-gradient(90deg,#4060c0,#6080e0)}
+/* GAME */
+#topbar{display:flex;justify-content:space-between;padding:6px 12px;background:#0e1117;
+  border-bottom:1px solid #1e242e;font-size:11.5px;color:#a8b4c0;flex:0 0 auto}
+#topbar b{color:#c9a227}
+#artrow{display:flex;gap:8px;padding:8px 12px;background:#0b0e14;align-items:center;
+  border-bottom:1px solid #1e242e;flex:0 0 auto}
+#portrait,#scene{width:64px;height:64px;border:1px solid #2a3140;border-radius:8px;
+  background:#000;image-rendering:pixelated;flex:0 0 auto}
+#charinfo{flex:1;min-width:0;font-size:11px;line-height:1.4}
+#charinfo .name{font-size:13px;font-weight:600;color:#fff;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+#charinfo .titles{color:#c9a227;font-size:10.5px;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis}
+.bars{display:flex;gap:4px;margin-top:3px}
+.bar{flex:1;position:relative;height:12px;background:#0a0a0a;border:1px solid #2a3140;
+  border-radius:3px;overflow:hidden}
+.bar .f{position:absolute;left:0;top:0;bottom:0}
+.bar.hp .f{background:#c04040}
+.bar.mp .f{background:#4060c0}
 .bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  color:#fff;font-size:10px;text-shadow:0 1px 2px #000;font-weight:600}
-#hud-level{color:#c9a227;font-weight:700;white-space:nowrap;font-size:11px}
+  font-size:9px;color:#fff;text-shadow:0 1px 2px #000}
+.stats{display:flex;gap:6px;margin-top:3px;font-size:10px;color:#8a97a6;flex-wrap:wrap}
+.stats b{color:#dde}
 
-#elements{display:flex;gap:3px;padding:4px 6px;background:#121212;overflow-x:auto;
-  scrollbar-width:none;flex:0 0 auto}
-#elements::-webkit-scrollbar{display:none}
-.el-btn{flex:0 0 auto;white-space:nowrap;padding:5px 9px;background:#1e1e1e;border:1px solid #333;
-  color:#ddd;border-radius:5px;font:11px system-ui,sans-serif;cursor:pointer}
-.el-btn.active{background:#c9a227;color:#000;border-color:#c9a227;font-weight:700}
-.el-btn.cheap{border-color:#2a5a2a}
-.el-btn.medium{border-color:#5a5a2a}
-.el-btn.expensive{border-color:#5a2a2a}
+#log{flex:1;overflow-y:auto;padding:8px 12px;background:#070a0e;
+  font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  -webkit-overflow-scrolling:touch}
+.log-info{color:#b8c4d0}
+.log-good{color:#7ec87e}
+.log-bad{color:#d07070}
+.log-event{color:#d8b24a}
 
-#view{flex:1;position:relative;min-height:0;background:#0d1118;overflow:hidden}
-#cvs{position:absolute;left:0;top:0;width:100%;height:100%;display:block;
-  image-rendering:pixelated;image-rendering:crisp-edges;touch-action:none}
+#actions{padding:8px 8px 10px;background:#0e1117;border-top:1px solid #1e242e;
+  display:flex;flex-wrap:wrap;gap:5px;max-height:44%;overflow-y:auto;flex:0 0 auto}
+.action-btn{padding:8px 10px;background:#181d27;border:1px solid #2c3646;color:#dde;
+  border-radius:6px;font:12px system-ui;cursor:pointer}
+.action-btn:active{background:#c9a227;color:#111;border-color:#c9a227}
 
-#controls{display:flex;gap:6px;padding:6px 8px;background:#11141a;border-top:1px solid #222;flex:0 0 auto}
-.ctrl-group{display:flex;gap:4px}
-.ctrl-btn{flex:1;min-width:46px;padding:10px 6px;background:#1e2530;border:1px solid #333;color:#ddd;
-  border-radius:8px;font:13px system-ui,sans-serif;cursor:pointer;font-weight:600}
-.ctrl-btn:active,.ctrl-btn.pressed{background:#c9a227;color:#000;border-color:#c9a227}
-.ctrl-btn.ability{background:#2a1e30;border-color:#5a2a5a;flex:2}
-.ctrl-btn.ability.ready{background:#3a2a50;border-color:#a060a0;color:#fff}
-.ctrl-btn.ability.cooldown{opacity:.55}
-.ctrl-btn.pause{flex:0 0 auto;min-width:56px}
-
-/* ===== Модальное окно паузы ===== */
-.modal{position:absolute;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;
-  justify-content:center;z-index:100;padding:20px}
+/* MODAL */
+.modal{position:absolute;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;
+  justify-content:center;z-index:100;padding:16px}
 .modal.show{display:flex}
-.modal-content{background:#1a1d25;border:1px solid #333;border-radius:12px;padding:20px;
-  width:min(340px,90vw);display:flex;flex-direction:column;gap:8px}
-.modal-content h3{margin:0 0 8px;font-size:17px;text-align:center;color:#c9a227}
-.modal-content button{padding:12px;background:#252a35;border:1px solid #333;color:#eee;border-radius:8px;
-  font:14px system-ui,sans-serif;cursor:pointer}
-.modal-content button:active{background:#c9a227;color:#000}
+.modal-content{background:#161a22;border:1px solid #2a3140;border-radius:12px;padding:14px;
+  width:min(360px,92vw);max-height:85vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.modal-content h3{margin:0 0 6px;font-size:15px;color:#c9a227;text-align:center}
+.modal-opt{padding:10px;background:#1e2430;border:1px solid #2c3646;color:#dde;
+  border-radius:8px;font:12.5px system-ui;cursor:pointer;text-align:left}
+.modal-opt:active{background:#c9a227;color:#111}
+.modal-close{padding:9px;background:#2a3140;border:none;color:#dde;border-radius:8px;
+  font:13px system-ui;cursor:pointer;margin-top:4px}
+.hist-item{font-size:12px;color:#b8c4d0;padding:4px 0;border-bottom:1px dashed #222a34}
 
-/* ===== Тост ===== */
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);
-  background:rgba(20,20,20,.95);border:1px solid #c9a227;color:#fff;padding:8px 16px;border-radius:8px;
-  font-size:12.5px;opacity:0;pointer-events:none;transition:.25s;z-index:200;white-space:nowrap;
-  max-width:90vw;overflow:hidden;text-overflow:ellipsis}
-#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* DEATH */
+#death{position:absolute;inset:0;background:rgba(30,0,0,.9);display:none;align-items:center;
+  justify-content:center;z-index:200;flex-direction:column;gap:14px;padding:20px}
+#death.show{display:flex}
+#death h2{color:#c04040;margin:0;font-size:22px}
+#death p{color:#bbb;text-align:center;margin:0}
+#death button{padding:12px 24px;background:#c9a227;border:none;color:#111;
+  border-radius:9px;font:14px system-ui;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
-<div id="root">
+<div id="app">
 
-  <!-- МЕНЮ -->
   <div id="screen-menu" class="screen active">
     <div class="logo">АМИ</div>
-    <div class="sub">Песочница стихий</div>
-    <button class="menu-btn primary" id="btn-new">Новая игра</button>
+    <div class="sub">Хроники живого мира</div>
+    <button class="menu-btn primary" id="btn-new">Новая жизнь</button>
     <button class="menu-btn hidden" id="btn-continue">Продолжить</button>
-    <button class="menu-btn" id="btn-guide">Инструкция</button>
+    <button class="menu-btn" id="btn-guide">Как играть</button>
   </div>
 
-  <!-- СОЗДАНИЕ ПЕРСОНАЖА -->
   <div id="screen-create" class="screen">
-    <div class="create-header">
-      <button class="back-btn" id="btn-back-menu">← Назад</button>
-      <h2>Создание персонажа</h2>
+    <div class="header">
+      <button class="back-btn" id="btn-back-create">←</button>
+      <h2>Создание героя</h2>
     </div>
-    <div class="create-body">
-      <div class="section-label">Имя</div>
-      <input type="text" id="input-name" maxlength="20" value="Странник" placeholder="Введи имя">
-
-      <div class="section-label">Раса</div>
-      <div id="races-grid" class="cards-grid"></div>
-
-      <div class="section-label">Класс</div>
-      <div id="classes-grid" class="cards-grid"></div>
-
-      <div class="section-label">Характеристики</div>
-      <div id="preview" class="preview"></div>
+    <div class="body">
+      <div class="label">Имя</div>
+      <input id="inp-name" value="Странник" maxlength="20">
+      <div class="label">Пол</div>
+      <div class="chips" id="gender-chips"></div>
+      <div class="label">Происхождение</div>
+      <div class="cards" id="origin-cards"></div>
+      <div class="label">Мечта</div>
+      <div class="cards" id="dream-cards"></div>
+      <div class="label">Итог</div>
+      <div id="create-preview" class="preview"></div>
     </div>
-    <div class="create-footer">
-      <button class="menu-btn primary" id="btn-create">Начать игру</button>
+    <div class="footer">
+      <button id="btn-start" class="primary-btn">В путь!</button>
     </div>
   </div>
 
-  <!-- ИНСТРУКЦИЯ -->
   <div id="screen-guide" class="screen">
-    <div class="create-header">
-      <button class="back-btn" id="btn-back-guide">← Назад</button>
-      <h2>Инструкция</h2>
+    <div class="header">
+      <button class="back-btn" id="btn-back-guide">←</button>
+      <h2>Как играть</h2>
     </div>
-    <div class="create-body">
-      <h3>Управление</h3>
+    <div class="body guide-body">
+      <h3>Ход времени</h3>
+      <p>Одно действие — один месяц. После него мир живёт: NPC стареют, женятся, рожают детей, умирают; фракции воюют и заключают мир; появляются герои.</p>
+
+      <h3>Действия</h3>
       <ul>
-        <li><b>◀ ▶</b> — идти влево / вправо</li>
-        <li><b>▲</b> — прыжок (если стоишь на твёрдом)</li>
-        <li><b>Касание экрана</b> — рисовать выбранным элементом</li>
-        <li><b>Кнопка «Способность»</b> — классовое умение (кулдаун 2 сек)</li>
-        <li><b>Пауза</b> — меню (респаун, инструкция, выход)</li>
+        <li><b>Отдохнуть</b> — восстановить HP/MP</li>
+        <li><b>Работать</b> — золото и навык (зависит от места)</li>
+        <li><b>Тренироваться</b> — прокачать меч / магию / красноречие / торговлю / интриги</li>
+        <li><b>Таверна</b> — слухи и знакомства (и риск стать алкашом)</li>
+        <li><b>В путь</b> — перейти в другую локацию</li>
+        <li><b>Бордель</b> — заработок через обаяние (путь к титулу «Шлюха» / «Жиголо»)</li>
+        <li><b>Служба в армии</b> — бои во время войны, рост звания (путь к «Полководцу»)</li>
+        <li><b>Обыскать руины</b> — золото или опасность; отсюда открывается «Ритуал Тьмы» (путь к «Вампиру»)</li>
+        <li><b>Молиться / собирать травы / копать</b> — особые действия локаций</li>
+        <li><b>Заявить права на трон</b> — если репутация ≥ 80 и хватает харизмы/интриг</li>
       </ul>
 
-      <h3>Персонаж</h3>
-      <ul>
-        <li>У тебя есть <b>HP</b> (здоровье) и <b>MP</b> (мана).</li>
-        <li>Мана тратится на рисование и восстанавливается ~15/сек.</li>
-        <li>Огонь, лава и кислота наносят урон, если стоишь в них.</li>
-        <li>Если HP = 0 — персонаж возродится в центре мира.</li>
-        <li>Опыт даётся за рисование. С уровнем растут HP и MP.</li>
-      </ul>
+      <h3>Титулы</h3>
+      <p>Титулы появляются сами: «Маг» (магия ≥ 40), «Архимаг» (≥ 90), «Воин» (меч ≥ 30), «Полководец» (звание ≥ 5), «Король/Королева» (захват трона), «Вампир» (ритуал), «Шлюха/Жиголо» (5+ смен в борделе), «Алкаш» (12+ кружек), «Интриган», «Купец», «Герой» (репутация ≥ 100).</p>
 
-      <h3>Элементы и реакции</h3>
-      <ul>
-        <li><b>Песок</b> — падает, тонет в воде, из лавы получается стекло</li>
-        <li><b>Вода</b> — тушит огонь (→ пар), лава + вода → камень</li>
-        <li><b>Огонь</b> — сжигает дерево, нефть, траву, порох</li>
-        <li><b>Лава</b> — плавит песок в стекло, поджигает всё горючее</li>
-        <li><b>Кислота</b> — растворяет песок, камень, дерево, лёд, траву, стекло</li>
-        <li><b>Нефть</b> — плавает на воде, вспыхивает от огня</li>
-        <li><b>Трава</b> — пьёт воду и растёт вверх</li>
-        <li><b>Порох</b> — взрывается от огня или лавы</li>
-        <li><b>Пар</b> — поднимается вверх, через время конденсируется в воду</li>
-      </ul>
-
-      <h3>Способности классов</h3>
-      <ul>
-        <li><b>Воин</b> — Удар: разрушает всё вокруг персонажа (бесплатно)</li>
-        <li><b>Маг</b> — Волна: создаёт воду перед собой (15 маны)</li>
-        <li><b>Алхимик</b> — Трансмутация: превращает песок рядом в стекло (30 маны)</li>
-        <li><b>Друид</b> — Рост: мгновенно выращивает траву вокруг (20 маны)</li>
-        <li><b>Инженер</b> — Башня: возводит каменный столб (25 маны)</li>
-        <li><b>Некромант</b> — Тлен: распыляет кислоту вокруг (25 маны)</li>
-      </ul>
-
-      <h3>Расы</h3>
-      <ul>
-        <li><b>Человек</b> — универсал, все элементы −10%</li>
-        <li><b>Эльф</b> — вода и трава −40%, мана +20%</li>
-        <li><b>Гном</b> — камень и стена −40%, HP +30%</li>
-        <li><b>Орк</b> — огонь и лава −40%, мана −20%</li>
-        <li><b>Демон</b> — огонь и лава −40%, огонь не ранит</li>
-        <li><b>Ангел</b> — лёд и пар −40%, мана +40%</li>
-        <li><b>Элементаль</b> — все элементы −20%, мана +10%</li>
-      </ul>
+      <h3>Смерть</h3>
+      <p>HP падает от болезней, ловушек, боёв, старости. При 0 HP — конец пути.</p>
     </div>
   </div>
 
-  <!-- ИГРА -->
   <div id="screen-game" class="screen">
-    <div id="hud">
-      <div id="hud-name">Странник</div>
-      <div id="hud-class"></div>
-      <div class="hud-bars">
-        <div class="bar hp"><div class="fill" id="hud-hp-fill"></div><span id="hud-hp-text">100/100</span></div>
-        <div class="bar mp"><div class="fill" id="hud-mp-fill"></div><span id="hud-mp-text">100/100</span></div>
-      </div>
-      <div id="hud-level">Lv.1</div>
+    <div id="topbar"></div>
+    <div id="artrow">
+      <canvas id="portrait"></canvas>
+      <canvas id="scene"></canvas>
+      <div id="charinfo"></div>
     </div>
-
-    <div id="elements"></div>
-
-    <div id="view">
-      <canvas id="cvs"></canvas>
-    </div>
-
-    <div id="controls">
-      <div class="ctrl-group" style="flex:1.6">
-        <button class="ctrl-btn" id="btn-left">◀</button>
-        <button class="ctrl-btn" id="btn-right">▶</button>
-        <button class="ctrl-btn" id="btn-jump">▲</button>
-      </div>
-      <div class="ctrl-group" style="flex:1.4">
-        <button class="ctrl-btn ability ready" id="btn-ability">Способность</button>
-        <button class="ctrl-btn pause" id="btn-pause">⏸</button>
-      </div>
-    </div>
+    <div id="log"></div>
+    <div id="actions"></div>
   </div>
 
-  <!-- МОДАЛКА ПАУЗЫ -->
-  <div class="modal" id="pause-modal">
+  <div id="modal" class="modal">
     <div class="modal-content">
-      <h3>Пауза</h3>
-      <button id="btn-resume">Продолжить</button>
-      <button id="btn-respawn">Возродить персонажа</button>
-      <button id="btn-instr-pause">Инструкция</button>
-      <button id="btn-exit-menu">Выйти в меню</button>
+      <h3 id="modal-title"></h3>
+      <div id="modal-body"></div>
+      <button class="modal-close" id="modal-close">Закрыть</button>
     </div>
   </div>
 
-  <div id="toast"></div>
-</div>
+  <div id="death">
+    <h2>Ты погиб(ла)</h2>
+    <p id="death-reason"></p>
+    <button id="death-restart">Новая жизнь</button>
+  </div>
 
+</div>
 <script>
 (() => {
 'use strict';
 
-/* ================= КОНСТАНТЫ ================= */
-const EMPTY=0, SAND=1, WATER=2, STONE=3, WOOD=4, FIRE=5,
-      LAVA=6, ACID=7, STEAM=8, ICE=9, WALL=10,
-      OIL=11, PLANT=12, TNT=13, GLASS=14;
-
-const COLORS = [
-  [14,18,28],[194,178,128],[48,96,192],[128,128,128],[112,64,16],
-  [255,96,32],[255,48,0],[128,255,32],[224,224,255],[160,224,255],
-  [64,64,64],[58,42,20],[34,140,48],[180,40,40],[180,220,235]
-];
-const NAMES = ['Ластик','Песок','Вода','Камень','Дерево','Огонь','Лава',
-               'Кислота','Пар','Лёд','Стена','Нефть','Трава','Порох','Стекло'];
-const BASE_COST = {
-  [EMPTY]:0, [SAND]:1, [WATER]:2, [STONE]:3, [WOOD]:3, [FIRE]:2,
-  [LAVA]:8, [ACID]:6, [STEAM]:2, [ICE]:5, [WALL]:4, [OIL]:3,
-  [PLANT]:2, [TNT]:6, [GLASS]:5
-};
-const SOLID = new Set([SAND, STONE, WOOD, WALL, ICE, GLASS, PLANT, TNT]);
-
-const RACES = [
-  { id:'human', name:'Человек', desc:'Универсал. Все стихии −10%.',
-    color:'#d4a574', head:'#e8bc8a', hpMult:1, mpMult:1, costMult:0.9, affinity:[] },
-  { id:'elf', name:'Эльф', desc:'Вода и трава −40%. Мана +20%.',
-    color:'#7ba86b', head:'#a8d98e', hpMult:0.9, mpMult:1.2, costMult:1, affinity:['water','plant'] },
-  { id:'dwarf', name:'Гном', desc:'Камень и стена −40%. HP +30%.',
-    color:'#a06b3a', head:'#c9884a', hpMult:1.3, mpMult:0.9, costMult:1, affinity:['stone','wall'] },
-  { id:'orc', name:'Орк', desc:'Огонь и лава −40%. Мана −20%.',
-    color:'#5a8a2c', head:'#7a9c3c', hpMult:1.2, mpMult:0.8, costMult:1, affinity:['fire','lava'] },
-  { id:'demon', name:'Демон', desc:'Огонь и лава −40%. Огонь не ранит.',
-    color:'#a02a2a', head:'#c04040', hpMult:1.1, mpMult:1, costMult:1, affinity:['fire','lava'], fireImmune:true },
-  { id:'angel', name:'Ангел', desc:'Лёд и пар −40%. Мана +40%.',
-    color:'#8ab8d8', head:'#c0d8f0', hpMult:0.9, mpMult:1.4, costMult:1, affinity:['ice','steam'] },
-  { id:'elemental', name:'Элементаль', desc:'Все стихии −20%. Мана +10%.',
-    color:'#c9a227', head:'#e8c957', hpMult:1, mpMult:1.1, costMult:0.8, affinity:['fire','water','ice','steam','lava','acid'] }
-];
-
-const CLASSES = [
-  { id:'warrior', name:'Воин', desc:'Удар — разрушает блоки вокруг. HP +40%.',
-    hpMult:1.4, mpMult:0.8, costMult:1, affinity:[], ability:'punch', abilityCost:0, abilityCd:2000 },
-  { id:'mage', name:'Маг', desc:'Волна — создаёт воду. Все элементы −15%.',
-    hpMult:0.8, mpMult:1.4, costMult:0.85, affinity:[], ability:'wave', abilityCost:15, abilityCd:1500 },
-  { id:'alchemist', name:'Алхимик', desc:'Трансмутация — песок в стекло рядом.',
-    hpMult:1, mpMult:1, costMult:1, affinity:['glass'], ability:'transmute', abilityCost:30, abilityCd:3000 },
-  { id:'druid', name:'Друид', desc:'Рост — трава вокруг. Вода и трава −30%.',
-    hpMult:0.9, mpMult:1.2, costMult:1, affinity:['water','plant'], ability:'grow', abilityCost:20, abilityCd:2500 },
-  { id:'engineer', name:'Инженер', desc:'Башня — каменный столб. Камень/стена −25%.',
-    hpMult:1.1, mpMult:1, costMult:1, affinity:['stone','wall'], ability:'build', abilityCost:25, abilityCd:2500 },
-  { id:'necromancer', name:'Некромант', desc:'Тлен — кислота вокруг. Кислота −30%.',
-    hpMult:0.9, mpMult:1.3, costMult:1, affinity:['acid'], ability:'decay', abilityCost:25, abilityCd:2500 }
-];
-
-/* ================= СОСТОЯНИЕ ================= */
-let W = 0, H = 0, grid = null, life = null, img = null;
-let frame = 0;
-let paused = false;
-let currentScreen = 'menu';
-let sim = null;
-
-const CHAR_W = 3, CHAR_H = 4;
-const char = {
-  name:'Странник', race:'human', class:'warrior',
-  cx:0, cy:0, onGround:false,
-  hp:100, hpMax:100, mp:100, mpMax:100,
-  level:1, xp:0,
-  alive:true, jumpLeft:0,
-  abilityReadyAt:0
-};
-const input = { left:false, right:false, jump:false };
-
-const SOLID_BLOCK = SOLID;
-
-/* ================= DOM ================= */
-const $ = id => document.getElementById(id);
-const canvas = $('cvs');
-const ctx = canvas.getContext('2d', { alpha:false });
-const off = document.createElement('canvas');
-const octx = off.getContext('2d');
-const toastEl = $('toast');
-let toastTimer = null;
-
-function showToast(msg) {
-  toastEl.textContent = msg;
-  toastEl.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1600);
+/* ============ УТИЛИТЫ ============ */
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const chance = p => Math.random() < p;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const escapeHtml = s => String(s).replace(/[&<>"']/g, c => (
+  {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]
+));
+function hashStr(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function hashPick(seed, arr) {
+  return arr[hashStr(seed) % arr.length];
 }
 
-/* ================= ЭКРАНЫ ================= */
+/* ============ ДАННЫЕ ============ */
+const MALE_NAMES = ['Альдор','Бранн','Вейл','Гарен','Дариус','Ивар','Кай','Лорен','Маркус','Никос','Орлан','Перрин','Рейн','Саймон','Торвальд','Ульрих','Фарен','Хэл','Эдрик','Юлиан'];
+const FEMALE_NAMES = ['Айра','Белла','Веста','Галя','Дана','Ирия','Кассия','Лира','Мира','Нора','Ориэль','Полина','Рина','Сельма','Тиэра','Уна','Фрея','Хелена','Эллис','Юна'];
+const LAST_NAMES = ['Ольсен','Грейвуд','Марло','Дракен','Стоун','Фокс','Винд','Торн','Кроу','Лайт','Харт','Блэк','Стар','Вулф','Рейвен','Флэйм','Фрост','Свифт','Хоук','Мун'];
+
+const LOCATIONS = [
+  { id:'aldor', name:'Альдор', kind:'capital', desc:'Столица королевства Альдор. Башни, рынки, интриги.' },
+  { id:'port', name:'Порт-Вэйл', kind:'port', desc:'Шумный порт Торговой Лиги. Корабли, товары, слухи.' },
+  { id:'mine', name:'Каменный Лог', kind:'mine', desc:'Шахтёрский городок у Горных Кланов.' },
+  { id:'forest', name:'Тёмный Лес', kind:'forest', desc:'Древний лес Лесного Братства.' },
+  { id:'temple', name:'Обитель Света', kind:'temple', desc:'Монастырь Ордена Света на холме.' },
+  { id:'ruins', name:'Пустоши Мора', kind:'ruins', desc:'Руины и склепы Тёмного Ковена.' },
+];
+
+const REALMS = [
+  { id:'aldor', name:'Королевство Альдор', capital:'aldor' },
+  { id:'port', name:'Торговая Лига', capital:'port' },
+  { id:'clans', name:'Горные Кланы', capital:'mine' },
+  { id:'forest', name:'Лесное Братство', capital:'forest' },
+  { id:'order', name:'Орден Света', capital:'temple' },
+  { id:'coven', name:'Тёмный Ковен', capital:'ruins' },
+];
+
+const ORIGINS = [
+  { id:'peasant', name:'Крестьянин', desc:'Земля, труд, закалка.',
+    stats:{str:2, wil:1}, skills:{craft:5}, gold:5, rep:0, loc:'aldor' },
+  { id:'noble', name:'Дворянин', desc:'Воспитание, связи, деньги.',
+    stats:{cha:2, int:1}, skills:{intrigue:10}, gold:60, rep:15, loc:'aldor' },
+  { id:'orphan', name:'Сирота', desc:'Улица научила ловкости и хитрости.',
+    stats:{agi:2, wil:2}, skills:{}, gold:1, rep:-2, loc:'port' },
+  { id:'artisan', name:'Ремесленник', desc:'Руки знают ремесло.',
+    stats:{int:1, str:1, agi:1}, skills:{craft:15, trade:5}, gold:20, rep:5, loc:'mine' },
+  { id:'hermit', name:'Отшельник', desc:'Мудрость в уединении.',
+    stats:{int:2, wil:2}, skills:{magic:10}, gold:0, rep:10, loc:'temple' },
+  { id:'convict', name:'Беглый каторжник', desc:'Сила и безрассудство.',
+    stats:{str:2, agi:1}, skills:{sword:10}, gold:0, rep:-10, loc:'ruins' },
+];
+
+const DREAMS = [
+  { id:'king', name:'Стать королём', desc:'Трон будет твоим.', stats:{cha:1} },
+  { id:'mage', name:'Стать магом', desc:'Тайное знание манит.', stats:{int:1} },
+  { id:'general', name:'Стать полководцем', desc:'Вести армии в бой.', stats:{str:1} },
+  { id:'vampire', name:'Стать вампиром', desc:'Вечная ночь.', stats:{agi:1} },
+  { id:'hero', name:'Стать героем', desc:'Легенды о тебе.', stats:{str:1, cha:1} },
+  { id:'rich', name:'Разбогатеть', desc:'Золото решает всё.', stats:{}, gold:10 },
+  { id:'survive', name:'Просто выжить', desc:'Мир жесток.', stats:{wil:1} },
+];
+
+const FLAVOR = [
+  'Ветер гонит пыль по улицам.',
+  'Где-то далеко лает собака.',
+  'Стража лениво смотрит на прохожих.',
+  'Старуха шепчет молитву.',
+  'Дети бегут за телегой.',
+  'Из таверны доносится песня.',
+  'Дым костра тянется к небу.',
+];
+
+const MONTHS = ['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
+
+/* ============ СОСТОЯНИЕ ============ */
+let game = null;
+let NPC_ID = 1;
+
+let selGender = 'm';
+let selOrigin = 'peasant';
+let selDream = 'survive';
+let guideReturn = 'menu';
+
+/* ============ DOM ============ */
+const $ = id => document.getElementById(id);
+const logEl = $('log');
+const actionsEl = $('actions');
+
+/* ============ ХЕЛПЕРЫ ============ */
+function currentLoc() {
+  return LOCATIONS.find(l => l.id === game.player.locationId) || LOCATIONS[0];
+}
+function currentFaction() {
+  const loc = currentLoc();
+  return game.world.factions.find(f => f.capital === loc.id) || game.world.factions[0];
+}
+function roleName(r) {
+  return ({
+    peasant:'крестьянин', merchant:'купец', soldier:'солдат', noble:'дворянин',
+    mage:'маг', priest:'жрец', thief:'вор', smith:'кузнец', bard:'бард',
+    ruler:'правитель', vampire:'вампир'
+  })[r] || r;
+}
 function showScreen(id) {
-  currentScreen = id;
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   $('screen-' + id).classList.add('active');
-  if (id === 'game') {
-    paused = false;
-    resizeWorld(false);
-    updateHUD();
-    buildElements();
-    updateAbilityBtn();
+  if (id !== 'game') {
+    // сбросить оверлей смерти при уходе из игры
   }
 }
-
-/* ================= КООРДИНАТЫ ================= */
-const ix  = (x,y) => y*W + x;
-const inb = (x,y) => x>=0 && y>=0 && x<W && y<H;
-const swp = (a,b) => {
-  const t=grid[a]; grid[a]=grid[b]; grid[b]=t;
-  const l=life[a]; life[a]=life[b]; life[b]=l;
-};
-
-function isSolidAt(x, y) {
-  if (x < 0 || y < 0 || x >= W || y >= H) return true;
-  return SOLID_BLOCK.has(grid[y*W + x]);
+function openGuide(from) {
+  guideReturn = from || 'menu';
+  showScreen('guide');
+}
+function closeGuide() {
+  if (guideReturn === 'game' && game) showScreen('game');
+  else showScreen('menu');
 }
 
-function boxFree(cx, cy) {
-  for (let dy = 0; dy < CHAR_H; dy++) {
-    for (let dx = 0; dx < CHAR_W; dx++) {
-      if (isSolidAt(cx + dx, cy + dy)) return false;
-    }
-  }
-  return true;
+/* ============ ЛОГ ============ */
+function appendLogNode(e) {
+  const d = document.createElement('div');
+  d.className = 'log-' + e.k;
+  d.textContent = e.t;
+  logEl.appendChild(d);
+}
+function addLog(text, type) {
+  const e = { t: text, k: type || 'info' };
+  game.log.push(e);
+  if (game.log.length > 300) game.log.shift();
+  appendLogNode(e);
+  while (logEl.children.length > 300) logEl.removeChild(logEl.firstChild);
+  logEl.scrollTop = logEl.scrollHeight;
+}
+function rebuildLogDOM() {
+  logEl.innerHTML = '';
+  for (const e of game.log) appendLogNode(e);
+  logEl.scrollTop = logEl.scrollHeight;
 }
 
-/* ================= ФИЗИКА МИРА ================= */
-function step() {
-  const alt = (frame & 1) === 0;
-  for (let y = H-1; y >= 0; y--) {
-    for (let k = 0; k < W; k++) {
-      const x = alt ? k : W-1-k;
-      const p = ix(x,y), m = grid[p];
-      if      (m === SAND)  sand(x,y,p);
-      else if (m === WATER) water(x,y,p);
-      else if (m === OIL)   oil(x,y,p);
-      else if (m === ACID)  acid(x,y,p);
-      else if (m === LAVA)  lava(x,y,p);
-      else if (m === FIRE)  fire(x,y,p);
-      else if (m === ICE)   ice(x,y,p);
-      else if (m === PLANT) plant(x,y,p);
-      else if (m === TNT)   tnt(x,y,p);
-    }
-  }
-  for (let y = 0; y < H; y++) {
-    for (let k = 0; k < W; k++) {
-      const x = alt ? k : W-1-k;
-      const p = ix(x,y);
-      if (grid[p] === STEAM) steam(x,y,p);
-    }
-  }
-  frame++;
+/* ============ МИР ============ */
+function makeNPC(opts = {}) {
+  const gender = opts.gender || (chance(0.5) ? 'm' : 'f');
+  const first = gender === 'm' ? pick(MALE_NAMES) : pick(FEMALE_NAMES);
+  const last = pick(LAST_NAMES);
+  const age = opts.age != null ? opts.age : ri(16, 60);
+  return {
+    id: NPC_ID++,
+    name: first + ' ' + last,
+    gender,
+    ageMonths: age * 12,
+    factionId: opts.factionId || null,
+    locationId: opts.locationId || pick(LOCATIONS).id,
+    role: opts.role || 'peasant',
+    alive: true,
+    renown: opts.renown != null ? opts.renown : ri(0, 30),
+    isRuler: !!opts.isRuler,
+    isHero: false,
+    spouseId: null,
+    childrenIds: []
+  };
 }
 
-function sand(x,y,p){
-  if (y+1 >= H) return;
-  const b = ix(x,y+1), mb = grid[b];
-  if (mb===EMPTY || mb===WATER || mb===FIRE || mb===STEAM || mb===ACID || mb===OIL) { swp(p,b); return; }
-  const dx = Math.random() < 0.5 ? -1 : 1;
-  for (const d of [dx, -dx]) {
-    if (inb(x+d, y+1)) {
-      const q = ix(x+d, y+1), mq = grid[q];
-      if (mq===EMPTY || mq===WATER || mq===FIRE || mq===OIL) { swp(p,q); return; }
-    }
+function initWorld() {
+  NPC_ID = 1;
+  const npcs = [];
+
+  REALMS.forEach(realm => {
+    npcs.push(makeNPC({
+      age: ri(30, 60),
+      factionId: realm.id,
+      locationId: realm.capital,
+      role: 'ruler',
+      isRuler: true,
+      renown: ri(80, 150)
+    }));
+  });
+
+  for (let i = 0; i < 36; i++) {
+    npcs.push(makeNPC({
+      factionId: pick(REALMS).id,
+      locationId: pick(LOCATIONS).id,
+      role: pick(['peasant','merchant','soldier','noble','mage','priest','thief','smith','bard'])
+    }));
   }
+
+  for (let i = 0; i < 4; i++) {
+    const m = makeNPC({ gender:'m', age: ri(20, 40) });
+    const f = makeNPC({ gender:'f', age: ri(18, 38) });
+    m.spouseId = f.id; f.spouseId = m.id;
+    const loc = pick(LOCATIONS).id;
+    const fac = pick(REALMS).id;
+    m.locationId = f.locationId = loc;
+    m.factionId = f.factionId = fac;
+    npcs.push(m, f);
+  }
+
+  npcs.push(makeNPC({
+    factionId:'coven', locationId:'ruins', role:'vampire',
+    age: ri(120, 400), renown: 200, gender: chance(0.5) ? 'm' : 'f'
+  }));
+
+  const factions = REALMS.map(r => {
+    const ruler = npcs.find(n => n.isRuler && n.factionId === r.id);
+    return {
+      id: r.id, name: r.name, capital: r.capital,
+      army: ri(40, 90), wealth: ri(40, 90),
+      rulerId: ruler ? ruler.id : -1,
+      relations: {}, atWarWith: []
+    };
+  });
+  factions.forEach(f => {
+    factions.forEach(o => { if (o.id !== f.id) f.relations[o.id] = ri(-20, 40); });
+  });
+
+  return { npcs, factions };
 }
 
-function water(x,y,p){
-  for (const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1]]) {
-    if (!inb(x+dx,y+dy)) continue;
-    const q = ix(x+dx,y+dy);
-    if (grid[q] === LAVA) { grid[q] = STONE; grid[p] = STEAM; life[p]=0; return; }
-    if (grid[q] === FIRE) { grid[q] = EMPTY; grid[p] = STEAM; life[p]=0; return; }
-  }
-  if (y+1 < H) {
-    const b = ix(x,y+1), mb = grid[b];
-    if (mb===EMPTY || mb===STEAM || mb===OIL) { swp(p,b); return; }
-  }
-  const dx = Math.random() < 0.5 ? -1 : 1;
-  if (inb(x+dx,y) && grid[ix(x+dx,y)] === EMPTY) { swp(p, ix(x+dx,y)); return; }
-  if (inb(x-dx,y) && grid[ix(x-dx,y)] === EMPTY) { swp(p, ix(x-dx,y)); return; }
-  if (inb(x+dx,y+1) && (grid[ix(x+dx,y+1)]===EMPTY || grid[ix(x+dx,y+1)]===OIL)) { swp(p, ix(x+dx,y+1)); return; }
-  if (inb(x-dx,y+1) && (grid[ix(x-dx,y+1)]===EMPTY || grid[ix(x-dx,y+1)]===OIL)) { swp(p, ix(x-dx,y+1)); return; }
+/* ============ ИГРОК ============ */
+function makePlayer({ name, gender, originId, dreamId }) {
+  const o = ORIGINS.find(x => x.id === originId);
+  const d = DREAMS.find(x => x.id === dreamId);
+  const stats = { str:3, agi:3, int:3, cha:3, wil:3 };
+  Object.keys(o.stats).forEach(k => { if (stats[k] != null) stats[k] += o.stats[k]; });
+  Object.keys(d.stats).forEach(k => { if (stats[k] != null) stats[k] += d.stats[k]; });
+  const skills = { sword:0, magic:0, charm:0, trade:0, intrigue:0, craft:0 };
+  Object.keys(o.skills || {}).forEach(k => { skills[k] += o.skills[k]; });
+  const hpMax = 20 + stats.str * 2 + stats.wil * 2;
+  const mpMax = 10 + stats.int * 3;
+  return {
+    name, gender, originId, dreamId,
+    ageMonths: 18 * 12,
+    stats, skills,
+    hpMax, hp: hpMax, mpMax, mp: mpMax,
+    gold: (o.gold || 0) + (d.gold || 0),
+    rep: o.rep || 0,
+    rank: 0,
+    flags: { vampire:false, king:false, courtesan:0, drunk:0, battles:0 },
+    locationId: o.loc || 'aldor',
+    alive: true
+  };
 }
 
-function oil(x,y,p){
-  if (y > 0 && grid[ix(x,y-1)] === WATER) { swp(p, ix(x,y-1)); return; }
-  for (const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1]]) {
-    if (!inb(x+dx,y+dy)) continue;
-    const q = ix(x+dx,y+dy);
-    if (grid[q] === FIRE || grid[q] === LAVA) { grid[p] = FIRE; life[p]=0; return; }
-  }
-  if (y+1 < H && (grid[ix(x,y+1)]===EMPTY || grid[ix(x,y+1)]===STEAM)) { swp(p, ix(x,y+1)); return; }
-  const dx = Math.random() < 0.5 ? -1 : 1;
-  if (inb(x+dx,y) && grid[ix(x+dx,y)] === EMPTY) { swp(p, ix(x+dx,y)); return; }
-  if (inb(x-dx,y) && grid[ix(x-dx,y)] === EMPTY) { swp(p, ix(x-dx,y)); return; }
+function getTitles(p) {
+  const t = [];
+  if (p.flags.vampire) t.push('Вампир');
+  if (p.flags.king) t.push(p.gender === 'f' ? 'Королева' : 'Король');
+  if (p.rank >= 5) t.push('Полководец');
+  else if (p.rank >= 3) t.push('Офицер');
+  else if (p.rank >= 1) t.push('Солдат');
+  if (p.skills.magic >= 90) t.push('Архимаг');
+  else if (p.skills.magic >= 40) t.push('Маг');
+  if (p.skills.sword >= 60) t.push('Мастер меча');
+  else if (p.skills.sword >= 30) t.push('Воин');
+  if (p.flags.courtesan >= 5) t.push(p.gender === 'f' ? 'Шлюха' : 'Жиголо');
+  if (p.flags.drunk >= 12) t.push('Алкаш');
+  if (p.skills.intrigue >= 60) t.push('Интриган');
+  if (p.skills.trade >= 60) t.push('Купец');
+  if (p.rep >= 100) t.push('Герой');
+  if (t.length === 0) t.push('Безымянный');
+  return t;
 }
 
-function acid(x,y,p){
-  for (const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1]]) {
-    if (!inb(x+dx, y+dy)) continue;
-    const q = ix(x+dx, y+dy), m = grid[q];
-    if ((m===SAND||m===STONE||m===WOOD||m===ICE||m===PLANT||m===GLASS) && Math.random() < 0.18) {
-      grid[q] = EMPTY; grid[p] = EMPTY; return;
-    }
-    if (m===WATER && Math.random() < 0.05) { grid[p]=WATER; return; }
-  }
-  water(x,y,p);
+/* ============ МИРОВЫЕ СОБЫТИЯ ============ */
+function addWorldEvent(text) {
+  if (!game.history) game.history = [];
+  game.history.unshift(text);
+  if (game.history.length > 80) game.history.pop();
+  addLog(text, 'event');
 }
 
-function lava(x,y,p){
-  if (frame % 2) return;
-  for (const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1]]) {
-    if (!inb(x+dx, y+dy)) continue;
-    const q = ix(x+dx, y+dy), m = grid[q];
-    if (m===WOOD || m===OIL || m===PLANT) { grid[q] = FIRE; life[q] = 0; }
-    else if (m===WATER) { grid[q] = STEAM; life[q]=0; grid[p] = STONE; return; }
-    else if (m===SAND && Math.random() < 0.03) { grid[q] = GLASS; }
-    else if (m===TNT) { explode(x+dx, y+dy, 4); return; }
-  }
-  if (y+1 < H && (grid[ix(x,y+1)]===EMPTY || grid[ix(x,y+1)]===STEAM)) { swp(p, ix(x,y+1)); return; }
-  const dx = Math.random() < 0.5 ? -1 : 1;
-  if (inb(x+dx,y) && grid[ix(x+dx,y)] === EMPTY) { swp(p, ix(x+dx,y)); return; }
-}
+function tickWorld() {
+  const w = game.world;
+  const p = game.player;
 
-function fire(x,y,p){
-  life[p]++;
-  if (life[p] > 45) { grid[p] = EMPTY; life[p] = 0; return; }
-  for (const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1],[0,-2]]) {
-    if (!inb(x+dx, y+dy)) continue;
-    const q = ix(x+dx, y+dy), m = grid[q];
-    if ((m===WOOD || m===OIL || m===PLANT) && Math.random() < 0.08) { grid[q] = FIRE; life[q]=0; }
-    else if (m===WATER) { grid[p]=STEAM; life[p]=0; return; }
-    else if (m===ICE) { grid[q] = WATER; }
-    else if (m===TNT) { explode(x+dx, y+dy, 5); return; }
-  }
-  if (y > 0 && grid[ix(x,y-1)]===EMPTY && Math.random() < 0.3) swp(p, ix(x,y-1));
-}
-
-function ice(x,y,p){
-  for (const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1]]) {
-    if (!inb(x+dx, y+dy)) continue;
-    const q = ix(x+dx, y+dy);
-    if (grid[q] === FIRE || grid[q] === LAVA) { grid[p] = WATER; return; }
-  }
-}
-
-function plant(x,y,p){
-  if (Math.random() < 0.06) {
-    for (const [dx,dy] of [[0,1],[0,-1],[1,0],[-1,0]]) {
-      if (!inb(x+dx,y+dy)) continue;
-      const q = ix(x+dx,y+dy);
-      if (grid[q] === WATER) { grid[q] = PLANT; life[q]=0; return; }
-    }
-  }
-  if (y > 0 && grid[ix(x,y-1)]===EMPTY && Math.random() < 0.012) {
-    grid[ix(x,y-1)] = PLANT; life[ix(x,y-1)] = 0;
-  }
-}
-
-function tnt(x,y,p){
-  for (const [dx,dy] of [[0,1],[1,0],[-1,0],[0,-1]]) {
-    if (!inb(x+dx,y+dy)) continue;
-    const q = ix(x+dx,y+dy);
-    if (grid[q] === FIRE || grid[q] === LAVA) { explode(x,y,5); return; }
-  }
-}
-
-function explode(cx, cy, r){
-  for (let dy=-r; dy<=r; dy++){
-    for (let dx=-r; dx<=r; dx++){
-      if (dx*dx+dy*dy > r*r) continue;
-      const x=cx+dx, y=cy+dy;
-      if (!inb(x,y)) continue;
-      const p = ix(x,y);
-      if (grid[p] === WALL) continue;
-      grid[p] = Math.random() < 0.5 ? FIRE : EMPTY;
-      life[p] = 0;
-    }
-  }
-}
-
-function steam(x,y,p){
-  life[p]++;
-  if (life[p] > 260) { grid[p] = WATER; life[p] = 0; return; }
-  if (y > 0 && grid[ix(x,y-1)] === EMPTY) { swp(p, ix(x,y-1)); return; }
-  const dx = Math.random() < 0.5 ? -1 : 1;
-  if (inb(x+dx,y) && grid[ix(x+dx,y)] === EMPTY) { swp(p, ix(x+dx,y)); return; }
-}
-
-/* ================= ПЕРСОНАЖ ================= */
-const raceById = id => RACES.find(r => r.id === id);
-const classById = id => CLASSES.find(c => c.id === id);
-
-function elementCost(mat) {
-  const r = raceById(char.race);
-  const c = classById(char.class);
-  let cost = BASE_COST[mat] ?? 1;
-  cost *= (r.costMult || 1);
-  cost *= (c.costMult || 1);
-  if (r.affinity && r.affinity.includes(matName(mat))) cost *= 0.6;
-  if (c.affinity && c.affinity.includes(matName(mat))) cost *= 0.6;
-  return cost;
-}
-
-function matName(m) {
-  return {[WATER]:'water',[PLANT]:'plant',[STONE]:'stone',[WALL]:'wall',
-          [FIRE]:'fire',[LAVA]:'lava',[ICE]:'ice',[STEAM]:'steam',
-          [ACID]:'acid',[GLASS]:'glass'}[m] || '';
-}
-
-function createCharacter(name, raceId, classId) {
-  const r = raceById(raceId);
-  const c = classById(classId);
-  char.name = name || 'Странник';
-  char.race = raceId;
-  char.class = classId;
-  char.hpMax = Math.round(100 * r.hpMult * c.hpMult);
-  char.mpMax = Math.round(100 * r.mpMult * c.mpMult);
-  char.hp = char.hpMax;
-  char.mp = char.mpMax;
-  char.level = 1;
-  char.xp = 0;
-  char.alive = true;
-  char.jumpLeft = 0;
-  char.abilityReadyAt = 0;
-}
-
-function spawnCharacter() {
-  const cx = Math.floor(W / 2) - Math.floor(CHAR_W / 2);
-  for (let y = H - CHAR_H - 2; y >= 1; y--) {
-    if (boxFree(cx, y)) {
-      char.cx = cx;
-      char.cy = y;
-      char.onGround = false;
-      return;
-    }
-  }
-  char.cx = cx;
-  char.cy = 1;
-  char.onGround = false;
-}
-
-function respawnCharacter() {
-  char.hp = char.hpMax;
-  char.mp = char.mpMax;
-  char.alive = true;
-  spawnCharacter();
-  showToast('Возрождён!');
-}
-
-function tickCharacter() {
-  if (!char.alive) return;
-
-  // Горизонтальное движение
-  let move = 0;
-  if (input.left) move -= 1;
-  if (input.right) move += 1;
-  if (move !== 0) {
-    const nx = char.cx + move;
-    if (boxFree(nx, char.cy)) {
-      char.cx = nx;
-    } else if (char.onGround && boxFree(nx, char.cy - 1)) {
-      char.cx = nx; char.cy -= 1;
-    }
-  }
-
-  // Прыжок
-  if (input.jump && char.onGround) {
-    char.jumpLeft = 5;
-    char.onGround = false;
-    input.jump = false;
-  }
-  if (char.jumpLeft > 0) {
-    if (boxFree(char.cx, char.cy - 1)) {
-      char.cy -= 1;
-      char.jumpLeft -= 1;
-    } else {
-      char.jumpLeft = 0;
-    }
-  }
-
-  // Гравитация
-  if (char.jumpLeft === 0) {
-    if (boxFree(char.cx, char.cy + 1)) {
-      char.cy += 1;
-      char.onGround = false;
-    } else {
-      char.onGround = true;
-    }
-  }
-
-  // Урон от стихий
-  const r = raceById(char.race);
-  let dmg = 0;
-  for (let dy = 0; dy < CHAR_H; dy++) {
-    for (let dx = 0; dx < CHAR_W; dx++) {
-      const x = char.cx + dx, y = char.cy + dy;
-      if (!inb(x, y)) continue;
-      const m = grid[y*W + x];
-      if (m === LAVA) dmg += 2;
-      else if (m === FIRE && !r.fireImmune) dmg += 0.4;
-      else if (m === ACID) dmg += 1;
-    }
-  }
-  if (dmg > 0) {
-    char.hp -= dmg;
-    if (char.hp <= 0) {
-      char.hp = 0;
-      char.alive = false;
-      showToast('Персонаж погиб!');
-      setTimeout(() => { if (currentScreen === 'game') respawnCharacter(); }, 1500);
-    }
-  }
-
-  // Реген маны
-  if (char.mp < char.mpMax) {
-    char.mp = Math.min(char.mpMax, char.mp + 0.35);
-  }
-}
-
-function gainXP(amount) {
-  char.xp += amount;
-  const needed = char.level * 30;
-  if (char.xp >= needed) {
-    char.xp -= needed;
-    char.level += 1;
-    char.hpMax += 8;
-    char.mpMax += 4;
-    char.hp = Math.min(char.hpMax, char.hp + 8);
-    char.mp = Math.min(char.mpMax, char.mp + 4);
-    showToast('Уровень ' + char.level + '!');
-  }
-}
-
-/* ================= СПОСОБНОСТИ ================= */
-function useAbility() {
-  const c = classById(char.class);
-  const now = performance.now();
-  if (now < char.abilityReadyAt) {
-    showToast('Способность перезаряжается');
-    return;
-  }
-  if (char.mp < c.abilityCost) {
-    showToast('Мало маны (' + Math.floor(char.mp) + '/' + c.abilityCost + ')');
-    return;
-  }
-  char.mp -= c.abilityCost;
-
-  const cx = char.cx, cy = char.cy;
-  const cxCenter = cx + Math.floor(CHAR_W / 2);
-  const cyCenter = cy + Math.floor(CHAR_H / 2);
-
-  if (c.ability === 'punch') {
-    for (let dy = -4; dy <= 4; dy++) {
-      for (let dx = -4; dx <= 4; dx++) {
-        if (dx*dx + dy*dy > 16) continue;
-        const x = cxCenter + dx, y = cyCenter + dy;
-        if (!inb(x,y)) continue;
-        const p = ix(x,y);
-        if (grid[p] !== WALL) { grid[p] = EMPTY; life[p] = 0; }
-      }
-    }
-    showToast('Удар!');
-  } else if (c.ability === 'wave') {
-    const dir = (input.left ? -1 : 1);
-    for (let i = 1; i <= 8; i++) {
-      const x = cxCenter + dir * i;
-      for (let dy = -2; dy <= 2; dy++) {
-        const y = cyCenter + dy;
-        if (inb(x,y) && grid[ix(x,y)] === EMPTY) grid[ix(x,y)] = WATER;
-      }
-    }
-    showToast('Волна!');
-  } else if (c.ability === 'transmute') {
-    let n = 0;
-    for (let dy = -6; dy <= 6; dy++) {
-      for (let dx = -6; dx <= 6; dx++) {
-        const x = cxCenter + dx, y = cyCenter + dy;
-        if (!inb(x,y)) continue;
-        if (grid[ix(x,y)] === SAND) { grid[ix(x,y)] = GLASS; n++; }
-      }
-    }
-    showToast('Трансмутация: ' + n + ' клеток');
-  } else if (c.ability === 'grow') {
-    for (let dy = -6; dy <= 0; dy++) {
-      for (let dx = -6; dx <= 6; dx++) {
-        const x = cxCenter + dx, y = cyCenter + dy;
-        if (!inb(x,y)) continue;
-        const p = ix(x,y);
-        if (grid[p] === EMPTY && grid[ix(x, y+1)] !== EMPTY) {
-          grid[p] = PLANT; life[p] = 0;
+  // Старение NPC + смерти
+  for (const n of w.npcs) {
+    if (!n.alive) continue;
+    n.ageMonths += 1;
+    const age = n.ageMonths / 12;
+    let dc = 0.0004;
+    if (age > 70) dc += (age - 70) * 0.02;
+    if (age > 85) dc += 0.1;
+    if (chance(dc)) {
+      n.alive = false;
+      if (n.isRuler) {
+        const f = w.factions.find(x => x.rulerId === n.id);
+        if (f) {
+          const cands = w.npcs.filter(x => x.alive && x.factionId === f.id && !x.isRuler);
+          if (cands.length) {
+            cands.sort((a, b) => b.renown - a.renown);
+            const nr = cands[0];
+            nr.isRuler = true; nr.role = 'ruler';
+            f.rulerId = nr.id;
+            addWorldEvent(`В ${f.name}: умер${n.gender === 'f' ? 'ла' : ''} ${n.name}. Новый правитель — ${nr.name}.`);
+          }
         }
-      }
-    }
-    showToast('Рост!');
-  } else if (c.ability === 'build') {
-    for (let dy = 0; dy < 6; dy++) {
-      for (let dx = 0; dx < CHAR_W; dx++) {
-        const x = cx + dx, y = cy - dy;
-        if (inb(x,y) && grid[ix(x,y)] === EMPTY) grid[ix(x,y)] = STONE;
-      }
-    }
-    char.cy = Math.max(1, char.cy - 6);
-    showToast('Башня!');
-  } else if (c.ability === 'decay') {
-    for (let dy = -4; dy <= 4; dy++) {
-      for (let dx = -4; dx <= 4; dx++) {
-        if (dx*dx + dy*dy > 16) continue;
-        const x = cxCenter + dx, y = cyCenter + dy;
-        if (!inb(x,y)) continue;
-        if (grid[ix(x,y)] === EMPTY) grid[ix(x,y)] = ACID;
-      }
-    }
-    showToast('Тлен!');
-  }
-
-  char.abilityReadyAt = now + c.abilityCd;
-  updateAbilityBtn();
-}
-
-function updateAbilityBtn() {
-  const btn = $('btn-ability');
-  if (!btn) return;
-  const c = classById(char.class);
-  const now = performance.now();
-  const cd = char.abilityReadyAt - now;
-  btn.classList.remove('ready','cooldown');
-  if (cd > 0) {
-    btn.classList.add('cooldown');
-    btn.textContent = '⌛ ' + (cd/1000).toFixed(1) + 'с';
-  } else {
-    btn.classList.add('ready');
-    const names = {punch:'Удар', wave:'Волна', transmute:'Трансмут.', grow:'Рост', build:'Башня', decay:'Тлен'};
-    btn.textContent = names[c.ability] || 'Способность';
-  }
-}
-
-/* ================= РИСОВАНИЕ КИСТЬЮ ================= */
-let curMat = SAND;
-let brush = 3;
-let drawing = false, lastX = 0, lastY = 0, activePointer = null;
-
-function getGridXY(clientX, clientY) {
-  const r = canvas.getBoundingClientRect();
-  return [
-    Math.floor((clientX - r.left) / r.width  * W),
-    Math.floor((clientY - r.top ) / r.height * H)
-  ];
-}
-
-function stamp(gx, gy, mat) {
-  const r2 = brush * brush;
-  let count = 0;
-  for (let dy = -brush; dy <= brush; dy++) {
-    const y = gy + dy;
-    if (y < 0 || y >= H) continue;
-    for (let dx = -brush; dx <= brush; dx++) {
-      if (dx*dx + dy*dy > r2) continue;
-      const x = gx + dx;
-      if (x < 0 || x >= W) continue;
-      const p = y * W + x;
-      if (grid[p] !== mat) {
-        grid[p] = mat;
-        life[p] = 0;
-        count++;
+      } else if (n.isHero && chance(0.5)) {
+        addWorldEvent(`Гибель героя: ${n.name} ушёл${n.gender === 'f' ? 'ла' : ''} в иной мир.`);
       }
     }
   }
-  return count;
-}
 
-function paintCell(clientX, clientY) {
-  if (!char.alive) return;
-  const [gx, gy] = getGridXY(clientX, clientY);
-  const cost = elementCost(curMat);
-  const before = countCellsAround(gx, gy);
-  // Посчитать, сколько маны нужно (по количеству изменённых клеток)
-  // Проще: считаем по количеству клеток в круге кисти
-  const cells = Math.min(before, brush * brush * 3);
-  const drain = cells * cost * 0.01;
-  if (char.mp < 0.1 && cost > 0) {
-    showToast('Нет маны');
-    return;
-  }
-  const painted = stamp(gx, gy, curMat);
-  if (painted > 0) {
-    char.mp = Math.max(0, char.mp - drain);
-    gainXP(painted * 0.02);
-  }
-}
-
-function countCellsAround(gx, gy) {
-  let n = 0;
-  const r2 = brush * brush;
-  for (let dy = -brush; dy <= brush; dy++) {
-    for (let dx = -brush; dx <= brush; dx++) {
-      if (dx*dx + dy*dy <= r2) n++;
+  // Рождения
+  for (const n of w.npcs) {
+    if (!n.alive || n.gender !== 'f' || !n.spouseId) continue;
+    const sp = w.npcs.find(x => x.id === n.spouseId);
+    if (!sp || !sp.alive) continue;
+    const age = n.ageMonths / 12;
+    if (age >= 16 && age <= 45 && chance(0.06)) {
+      const cg = chance(0.5) ? 'm' : 'f';
+      const child = makeNPC({
+        age: 0, gender: cg,
+        factionId: n.factionId, locationId: n.locationId, role: 'peasant'
+      });
+      child.name = (cg === 'm' ? pick(MALE_NAMES) : pick(FEMALE_NAMES)) + ' ' + n.name.split(' ')[1];
+      n.childrenIds.push(child.id);
+      sp.childrenIds.push(child.id);
+      w.npcs.push(child);
+      if (chance(0.35)) addWorldEvent(`Родился ребёнок: ${child.name} (у ${sp.name} и ${n.name}).`);
     }
   }
-  return n;
-}
 
-function paintLine(x0, y0, x1, y1) {
-  const [gx0, gy0] = getGridXY(x0, y0);
-  const [gx1, gy1] = getGridXY(x1, y1);
-  const dx = gx1 - gx0, dy = gy1 - gy0;
-  const steps = Math.max(Math.abs(dx), Math.abs(dy), 1);
-  for (let i = 0; i <= steps; i++) {
-    const gx = gx0 + Math.round(dx * i / steps);
-    const gy = gy0 + Math.round(dy * i / steps);
-    paintCell(x0 + (x1-x0)*i/steps, y0 + (y1-y0)*i/steps);
+  // Свадьбы
+  const singles = w.npcs.filter(n => n.alive && !n.spouseId && n.ageMonths >= 18*12 && n.ageMonths <= 50*12);
+  if (singles.length > 2 && chance(0.12)) {
+    const a = pick(singles);
+    const bs = singles.filter(x => x.id !== a.id && x.gender !== a.gender);
+    if (bs.length) {
+      const b = pick(bs);
+      a.spouseId = b.id; b.spouseId = a.id;
+      if (chance(0.4)) addWorldEvent(`Свадьба: ${a.name} и ${b.name}.`);
+    }
+  }
+
+  // Герои
+  for (const n of w.npcs) {
+    if (!n.alive || n.isHero) continue;
+    n.renown += rnd(3) - 1;
+    if (n.renown >= 100 && chance(0.2)) {
+      n.isHero = true;
+      addWorldEvent(`Новый герой: ${n.name} (${roleName(n.role)}).`);
+    }
+  }
+
+  // Фракции
+  for (const f of w.factions) {
+    f.army = clamp(f.army + ri(-2, 3), 10, 150);
+    f.wealth = clamp(f.wealth + ri(-2, 3), 10, 150);
+    for (const o of w.factions) {
+      if (o.id === f.id) continue;
+      f.relations[o.id] = clamp((f.relations[o.id] || 0) + ri(-3, 3), -100, 100);
+    }
+  }
+
+  // Объявление войн
+  for (let i = 0; i < w.factions.length; i++) {
+    for (let j = i + 1; j < w.factions.length; j++) {
+      const a = w.factions[i], b = w.factions[j];
+      if (a.atWarWith.includes(b.id)) continue;
+      if ((a.relations[b.id] || 0) < -40 && chance(0.05)) {
+        a.atWarWith.push(b.id);
+        b.atWarWith.push(a.id);
+        addWorldEvent(`Война: ${a.name} объявило войну ${b.name}!`);
+      }
+    }
+  }
+
+  // Ход войн
+  for (let i = 0; i < w.factions.length; i++) {
+    const f = w.factions[i];
+    for (const enemyId of [...f.atWarWith]) {
+      if (f.id > enemyId) continue;
+      const e = w.factions.find(x => x.id === enemyId);
+      if (!e) continue;
+      const fLoss = ri(1, 6) + Math.floor(e.army / 30);
+      const eLoss = ri(1, 6) + Math.floor(f.army / 30);
+      f.army = Math.max(5, f.army - fLoss);
+      e.army = Math.max(5, e.army - eLoss);
+      if (chance(0.3)) addWorldEvent(`Битва: ${f.name} vs ${e.name}. Потери: ${fLoss}/${eLoss}.`);
+      if ((f.army < 15 || e.army < 15) && chance(0.5)) {
+        f.atWarWith = f.atWarWith.filter(x => x !== e.id);
+        e.atWarWith = e.atWarWith.filter(x => x !== f.id);
+        f.relations[e.id] = -10;
+        e.relations[f.id] = -10;
+        addWorldEvent(`Мир между ${f.name} и ${e.name}.`);
+      }
+    }
+  }
+
+  // Случайные события
+  if (chance(0.5)) randomGlobalEvent();
+
+  // Игрок: старение, реген, смерть от старости
+  p.ageMonths += 1;
+  p.hp = Math.min(p.hpMax, p.hp + 1);
+  p.mp = Math.min(p.mpMax, p.mp + 3);
+  const page = p.ageMonths / 12;
+  if (page > 70 && chance((page - 70) * 0.01)) {
+    p.alive = false;
+    addLog('Ты умер(ла) от старости. Конец пути.', 'bad');
+    showDeathOverlay('старость');
   }
 }
 
-function attachPaintEvents() {
-  if (window.PointerEvent) {
-    canvas.addEventListener('pointerdown', e => {
-      e.preventDefault();
-      drawing = true;
-      activePointer = e.pointerId;
-      lastX = e.clientX; lastY = e.clientY;
-      paintCell(lastX, lastY);
+function randomGlobalEvent() {
+  const w = game.world;
+  const p = game.player;
+  const loc = pick(LOCATIONS);
+  const here = p.locationId === loc.id;
+  const kind = pick(['festival','plague','bandits','omen','discovery','storm']);
+
+  if (kind === 'festival') {
+    addWorldEvent(`Праздник в ${loc.name}. Толпы, вино, песни.`);
+    if (here && chance(0.5)) p.hp = Math.min(p.hpMax, p.hp + 5);
+  } else if (kind === 'plague') {
+    addWorldEvent(`Мор в ${loc.name}. Люди умирают.`);
+    w.npcs.filter(n => n.alive && n.locationId === loc.id).slice(0, 3).forEach(n => {
+      if (chance(0.5)) n.alive = false;
     });
-    window.addEventListener('pointermove', e => {
-      if (!drawing) return;
-      if (activePointer !== null && e.pointerId !== activePointer && e.pointerType !== 'mouse') return;
-      e.preventDefault();
-      paintLine(lastX, lastY, e.clientX, e.clientY);
-      lastX = e.clientX; lastY = e.clientY;
-    });
-    window.addEventListener('pointerup', e => {
-      if (activePointer === null || e.pointerId === activePointer || e.pointerType === 'mouse') {
-        drawing = false; activePointer = null;
-      }
-    });
-    window.addEventListener('pointercancel', () => {
-      drawing = false; activePointer = null;
-    });
-  } else {
-    canvas.addEventListener('touchstart', e => {
-      e.preventDefault();
-      const t = e.touches[0];
-      drawing = true; lastX = t.clientX; lastY = t.clientY;
-      paintCell(lastX, lastY);
-    }, { passive:false });
-    canvas.addEventListener('touchmove', e => {
-      e.preventDefault();
-      if (!drawing) return;
-      const t = e.touches[0];
-      paintLine(lastX, lastY, t.clientX, t.clientY);
-      lastX = t.clientX; lastY = t.clientY;
-    }, { passive:false });
-    window.addEventListener('touchend', () => { drawing = false; });
-  }
-  canvas.addEventListener('contextmenu', e => e.preventDefault());
-  canvas.addEventListener('touchstart', e => e.preventDefault(), { passive:false });
-  canvas.addEventListener('touchmove',  e => e.preventDefault(), { passive:false });
-}
-
-/* ================= РЕНДЕР ================= */
-function render() {
-  const data = img.data;
-  for (let y = 0; y < H; y++) {
-    const skyT = y / H;
-    for (let x = 0; x < W; x++) {
-      const p = ix(x,y), m = grid[p];
-      let r, g, b;
-      if (m === EMPTY) {
-        r = 12 + Math.floor(skyT * 10);
-        g = 16 + Math.floor(skyT * 14);
-        b = 26 + Math.floor(skyT * 22);
+    if (here && chance(0.4)) {
+      const dmg = ri(2, 6);
+      p.hp = Math.max(0, p.hp - dmg);
+      addLog(`Ты чувствуешь недомогание (−${dmg} HP).`, 'bad');
+      if (p.hp <= 0) playerDie('болезнь');
+    }
+  } else if (kind === 'bandits') {
+    addWorldEvent(`Бандиты грабят окрестности ${loc.name}.`);
+    if (here && chance(0.4)) {
+      if (p.gold > 0) {
+        const loss = Math.min(p.gold, ri(5, 20));
+        p.gold -= loss;
+        addLog(`На тебя напали бандиты! Отдал(а) ${loss} золота.`, 'bad');
       } else {
-        const c = COLORS[m];
-        r=c[0]; g=c[1]; b=c[2];
-        if (m === FIRE) {
-          const t = life[p] / 45;
-          r = 255;
-          g = 96 + Math.floor(Math.sin(frame*0.4 + x*0.3) * 45) * (1-t);
-          b = Math.floor(35 * (1-t));
-        } else if (m === LAVA) {
-          const t = Math.sin(frame*0.08 + x*0.4 + y*0.2) * 0.5 + 0.5;
-          g = 48 + Math.floor(t * 110);
-          b = Math.floor(t * 26);
-        } else if (m === SAND) {
-          g = c[1] - ((x*7 + y*13) & 15);
-        } else if (m === WATER) {
-          b = 192 + ((x*3 + y*5 + frame) & 15);
-        } else if (m === PLANT) {
-          g = 140 + ((x + y + frame) & 15);
-        }
+        addLog('Бандиты обыскали тебя, но ничего не нашли.', 'info');
       }
-      const i = (y*W + x) * 4;
-      data[i]=r; data[i+1]=g; data[i+2]=b; data[i+3]=255;
     }
-  }
-  octx.putImageData(img, 0, 0);
-  ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(off, 0, 0, canvas.width, canvas.height);
-
-  // Персонаж
-  if (char.alive) {
-    drawCharacter();
-  }
-}
-
-function drawCharacter() {
-  const cellW = canvas.width / W;
-  const cellH = canvas.height / H;
-  const x = char.cx * cellW;
-  const y = char.cy * cellH;
-  const w = CHAR_W * cellW;
-  const h = CHAR_H * cellH;
-
-  const r = raceById(char.race);
-
-  // Тело
-  ctx.fillStyle = r.color;
-  ctx.fillRect(x + w*0.15, y + h*0.35, w*0.7, h*0.55);
-
-  // Голова
-  ctx.fillStyle = r.head;
-  ctx.fillRect(x + w*0.2, y + h*0.05, w*0.6, h*0.35);
-
-  // Глаза
-  ctx.fillStyle = '#111';
-  const eyeY = y + h*0.18;
-  const eyeSize = Math.max(1, cellW * 0.3);
-  ctx.fillRect(x + w*0.32, eyeY, eyeSize, eyeSize);
-  ctx.fillRect(x + w*0.55, eyeY, eyeSize, eyeSize);
-
-  // Маленькая HP-полоска над головой
-  const barW = w * 1.2;
-  const barH = Math.max(2, cellH * 0.25);
-  const barX = x + (w - barW) / 2;
-  const barY = y - barH - 2;
-  ctx.fillStyle = 'rgba(0,0,0,.6)';
-  ctx.fillRect(barX, barY, barW, barH);
-  ctx.fillStyle = '#c04040';
-  ctx.fillRect(barX, barY, barW * Math.max(0, char.hp / char.hpMax), barH);
-}
-
-/* ================= HUD ================= */
-function updateHUD() {
-  $('hud-name').textContent = char.name;
-  const r = raceById(char.race);
-  const c = classById(char.class);
-  $('hud-class').textContent = r.name + ' · ' + c.name;
-  $('hud-hp-fill').style.width = Math.max(0, char.hp / char.hpMax * 100) + '%';
-  $('hud-hp-text').textContent = Math.round(char.hp) + '/' + char.hpMax;
-  $('hud-mp-fill').style.width = Math.max(0, char.mp / char.mpMax * 100) + '%';
-  $('hud-mp-text').textContent = Math.round(char.mp) + '/' + char.mpMax;
-  $('hud-level').textContent = 'Lv.' + char.level;
-}
-
-/* ================= РАЗМЕР МИРА ================= */
-let lastAspect = 0;
-
-function resizeWorld(regenerate) {
-  const viewEl = $('view');
-  const r = viewEl.getBoundingClientRect();
-  if (r.width < 10 || r.height < 10) return;
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.max(1, Math.floor(r.width * dpr));
-  canvas.height = Math.max(1, Math.floor(r.height * dpr));
-  canvas.style.width = r.width + 'px';
-  canvas.style.height = r.height + 'px';
-
-  const aspect = r.width / r.height;
-  const aspectChanged = Math.abs(aspect - lastAspect) / (lastAspect || 1) > 0.3;
-
-  if (regenerate || !W || aspectChanged) {
-    const base = 90;
-    if (aspect >= 1) { H = base; W = Math.round(base * aspect); }
-    else             { W = base; H = Math.round(base / aspect); }
-    W = Math.max(60, Math.min(220, W));
-    H = Math.max(60, Math.min(260, H));
-    lastAspect = aspect;
-
-    grid = new Uint8Array(W * H);
-    life = new Uint8Array(W * H);
-    off.width = W; off.height = H;
-    img = octx.createImageData(W, H);
-    if (regenerate) {
-      genWorld();
-      spawnCharacter();
-    }
+  } else if (kind === 'omen') {
+    addWorldEvent(pick([
+      'Пророчество: «Кровь на троне — знак беды».',
+      'Знамение: комета в небе.',
+      'Слухи о древнем кладе ходят в тавернах.',
+      'Ночью над лесом видели тени.'
+    ]));
+  } else if (kind === 'discovery') {
+    const f = pick(w.factions);
+    f.wealth = clamp(f.wealth + ri(5, 15), 0, 200);
+    addWorldEvent(`${f.name} находит новый источник богатства.`);
+  } else if (kind === 'storm') {
+    addWorldEvent('Буря пронеслась над землями.');
+    if (here) p.hp = Math.max(1, p.hp - ri(1, 3));
   }
 }
 
-/* ================= ГЕНЕРАЦИЯ МИРА ================= */
-function genWorld() {
-  grid.fill(EMPTY);
-  life.fill(0);
-  const ground = Math.floor(H * 0.70);
+function playerDie(reason) {
+  const p = game.player;
+  p.alive = false;
+  addLog(`Ты погиб(ла): ${reason}. Конец пути.`, 'bad');
+  showDeathOverlay(reason);
+}
 
-  for (let x = 0; x < W; x++) {
-    const h = ground + Math.floor(
-      Math.sin(x * 0.08) * 5 +
-      Math.cos(x * 0.031 + 1.7) * 7 +
-      Math.sin(x * 0.19) * 2
-    );
-    for (let y = h; y < H; y++) {
-      const p = ix(x, y);
-      if (y >= H - 3) grid[p] = WALL;
-      else if (y >= h + 5) grid[p] = STONE;
-      else grid[p] = SAND;
-    }
+/* ============ ВРЕМЯ ============ */
+function advanceTime() {
+  game.month += 1;
+  if (game.month > 12) { game.month = 1; game.year += 1; }
+  game.turn += 1;
+}
+
+/* ============ ДЕЙСТВИЯ ============ */
+function doAction(fn) {
+  if (!game || !game.player.alive) return;
+  fn();
+  if (!game.player.alive) { renderAll(); saveGame(); return; }
+  advanceTime();
+  tickWorld();
+  renderAll();
+  saveGame();
+}
+
+function actRest() {
+  const p = game.player;
+  p.hp = Math.min(p.hpMax, p.hp + 8 + rnd(6));
+  p.mp = Math.min(p.mpMax, p.mp + 4 + rnd(4));
+  if (p.flags.drunk > 0) p.flags.drunk = Math.max(0, p.flags.drunk - 1);
+  addLog('Ты отдыхаешь. Силы возвращаются.', 'info');
+  if (chance(0.2)) addLog(pick(FLAVOR), 'info');
+}
+
+function actLook() {
+  const loc = currentLoc();
+  addLog(`Ты осматриваешься: ${loc.desc}`, 'info');
+  const locals = game.world.npcs.filter(n => n.alive && n.locationId === loc.id);
+  if (locals.length) {
+    const n = pick(locals);
+    addLog(`Видишь ${n.name} (${roleName(n.role)}).`, 'info');
+  } else {
+    addLog('Никого вокруг.', 'info');
   }
+  const f = currentFaction();
+  if (f.atWarWith.length) {
+    const e = game.world.factions.find(x => x.id === f.atWarWith[0]);
+    addLog(`Ходят слухи: ${f.name} воюет с ${e ? e.name : 'кем-то'}.`, 'event');
+  }
+  if (chance(0.25)) addLog(pick(FLAVOR), 'info');
+}
 
-  // Озёра
-  const lakes = [
-    { cx: Math.floor(W * 0.25), rw: Math.max(5, Math.floor(W * 0.13)), depth: Math.max(3, Math.floor(H * 0.05)) },
-    { cx: Math.floor(W * 0.75), rw: Math.max(4, Math.floor(W * 0.11)), depth: Math.max(3, Math.floor(H * 0.04)) }
+function actWork() {
+  const p = game.player;
+  const loc = currentLoc();
+  let gold = 0, sk = 'craft', msg = 'Ты работаешь';
+  if (loc.kind === 'capital' || loc.kind === 'port') { gold = ri(3, 8); sk = 'trade'; msg = 'Ты торгуешь и подрабатываешь'; }
+  else if (loc.kind === 'mine') { gold = ri(4, 10); sk = 'craft'; msg = 'Ты работаешь в шахте'; }
+  else if (loc.kind === 'forest') { gold = ri(2, 6); sk = 'craft'; msg = 'Ты работаешь в лесу'; }
+  else if (loc.kind === 'temple') { gold = ri(1, 4); sk = 'charm'; msg = 'Ты служишь в обители'; }
+  else if (loc.kind === 'ruins') { gold = ri(1, 5); sk = 'sword'; msg = 'Ты ищешь поживу в руинах'; }
+  gold += Math.floor((p.stats.str + p.stats.agi + p.skills[sk]) / 12);
+  p.gold += gold;
+  p.skills[sk] = Math.min(100, p.skills[sk] + ri(1, 2));
+  p.hp = Math.max(1, p.hp - ri(1, 3));
+  addLog(`${msg}. +${gold} золота.`, 'good');
+}
+
+function actTavern() {
+  const p = game.player;
+  if (p.gold < 2) { addLog('Нет денег даже на кружку.', 'bad'); return; }
+  p.gold -= 2;
+  p.flags.drunk += 1;
+  if (p.flags.drunk > 10 && chance(0.3)) {
+    p.stats.wil = Math.max(1, p.stats.wil - 1);
+    addLog('Вино туманит волю.', 'bad');
+  }
+  addLog('Ты сидишь в таверне. ' + makeRumor(), 'info');
+  if (chance(0.25)) {
+    p.skills.charm = Math.min(100, p.skills.charm + 1);
+    p.stats.cha = Math.min(20, p.stats.cha + (chance(0.4) ? 1 : 0));
+    addLog('Ты заводишь знакомства.', 'good');
+  }
+}
+
+function makeRumor() {
+  const w = game.world;
+  const f = pick(w.factions);
+  if (f.atWarWith.length) {
+    const e = w.factions.find(x => x.id === f.atWarWith[0]);
+    return `Говорят, ${f.name} воюет с ${e ? e.name : 'соседом'}.`;
+  }
+  const opts = [
+    `Говорят, ${f.name} копит силы.`,
+    `В ${f.name} тихо. Пока что.`,
+    'Купцы жалуются: цены растут.',
+    `В ${pick(LOCATIONS).name} снова неспокойно.`,
+    `В ${pick(LOCATIONS).name} видели героя.`,
+    'Старики вспоминают былые войны.',
+    'В руинах Мора по ночам горит свет.'
   ];
-  for (const lk of lakes) {
-    for (let dx = -lk.rw; dx <= lk.rw; dx++) {
-      const x = lk.cx + dx;
-      if (x < 2 || x >= W-2) continue;
-      const t = 1 - Math.abs(dx) / lk.rw;
-      const d = Math.floor(t * lk.depth);
-      if (d <= 0) continue;
-      let top = 0;
-      while (top < H && grid[ix(x, top)] === EMPTY) top++;
-      for (let y = top; y < top + d && y < H - 3; y++) {
-        grid[ix(x, y)] = WATER;
-      }
-    }
-  }
+  return pick(opts);
+}
 
-  // Деревья
-  const treeCount = Math.max(2, Math.floor(W / 22));
-  for (let i = 0; i < treeCount; i++) {
-    const tx = 6 + Math.floor(Math.random() * (W - 12));
-    let ty = 0;
-    while (ty < H && grid[ix(tx, ty)] === EMPTY) ty++;
-    if (ty >= H - 5 || ty < 5) continue;
-    if (grid[ix(tx, ty)] !== SAND && grid[ix(tx, ty)] !== STONE) continue;
-    const th = 5 + Math.floor(Math.random() * 5);
-    for (let k = 1; k <= th; k++) {
-      if (ty - k >= 0) grid[ix(tx, ty - k)] = WOOD;
-    }
-    for (let dy = -2; dy <= 1; dy++) {
-      for (let dx = -2; dx <= 2; dx++) {
-        if (dx*dx + dy*dy <= 5) {
-          const x = tx + dx, y = ty - th + dy;
-          if (inb(x,y) && grid[ix(x,y)] === EMPTY) grid[ix(x,y)] = PLANT;
-        }
-      }
-    }
+function actBrothel() {
+  const p = game.player;
+  const charm = p.skills.charm + Math.floor(p.stats.cha * 2);
+  const gold = 3 + Math.floor(charm / 4) + ri(0, 5);
+  p.gold += gold;
+  p.skills.charm = Math.min(100, p.skills.charm + ri(1, 3));
+  p.flags.courtesan += 1;
+  p.hp = Math.max(1, p.hp - 2);
+  addLog(`Ты работаешь в борделе. +${gold} золота.`, 'good');
+  if (chance(0.15)) {
+    const extra = ri(2, 8);
+    p.gold += extra;
+    addLog(`Клиент оказался щедр: ещё +${extra} золота.`, 'good');
   }
 }
 
-/* ================= UI: МЕНЮ ================= */
+function actArmy() {
+  const p = game.player;
+  const f = currentFaction();
+  if (f.atWarWith.length) {
+    const win = chance(0.5 + p.skills.sword / 200);
+    if (win) {
+      p.rank = Math.min(6, p.rank + 1);
+      p.rep += ri(3, 8);
+      p.gold += ri(5, 15);
+      p.skills.sword = Math.min(100, p.skills.sword + ri(2, 4));
+      p.flags.battles += 1;
+      addLog(`Бой в составе ${f.name}. Победа! +ранг, +репутация.`, 'good');
+    } else {
+      const dmg = ri(4, 10);
+      p.hp = Math.max(0, p.hp - dmg);
+      addLog(`Поражение в бою. Ты ранен(а) (−${dmg} HP).`, 'bad');
+      if (p.hp <= 0) { playerDie('бой'); return; }
+    }
+  } else {
+    p.skills.sword = Math.min(100, p.skills.sword + ri(1, 3));
+    p.stats.str = Math.min(20, p.stats.str + (chance(0.3) ? 1 : 0));
+    p.gold += ri(2, 5);
+    addLog('Служба в армии: тренировки, патрули. +навык меча, +золото.', 'info');
+  }
+}
+
+function actCommand() {
+  const p = game.player;
+  const f = currentFaction();
+  if (!f.atWarWith.length) { addLog('Мирное время. Войско скучает.', 'info'); return; }
+  const enemy = game.world.factions.find(x => x.id === f.atWarWith[0]);
+  if (!enemy) return;
+  const winChance = 0.4 + Math.min(0.4, f.army / 200) + p.skills.sword / 300;
+  if (chance(winChance)) {
+    enemy.army = Math.max(5, enemy.army - ri(10, 25));
+    f.army = Math.min(150, f.army + ri(2, 5));
+    p.rep += ri(10, 20);
+    p.gold += ri(20, 60);
+    addLog(`Ты командуешь войском ${f.name}. Победа над ${enemy.name}!`, 'good');
+  } else {
+    f.army = Math.max(5, f.army - ri(10, 20));
+    const dmg = ri(5, 12);
+    p.hp = Math.max(0, p.hp - dmg);
+    addLog(`Поражение в битве с ${enemy.name}.`, 'bad');
+    if (p.hp <= 0) { playerDie('битва'); return; }
+  }
+}
+
+function actClaim() {
+  const p = game.player;
+  const f = currentFaction();
+  if (p.flags.king) { addLog('Ты уже на троне.', 'info'); return; }
+  const score = p.rep + p.stats.cha * 5 + p.skills.intrigue + p.skills.charm;
+  if (score >= 120 && chance(0.6)) {
+    p.flags.king = true;
+    const old = game.world.npcs.find(n => n.isRuler && n.factionId === f.id);
+    if (old) { old.isRuler = false; old.role = 'noble'; }
+    f.rulerId = -1;
+    p.rep += 50;
+    addWorldEvent(`Ты взошёл(ла) на трон ${f.name}!`);
+  } else {
+    p.rep -= 10;
+    addLog('Твоя попытка захватить трон провалилась. Репутация упала.', 'bad');
+  }
+}
+
+function actDecree() {
+  const p = game.player;
+  const f = currentFaction();
+  const k = pick(['налог','праздник','казнь','помилование']);
+  if (k === 'налог') {
+    f.wealth += ri(10, 20); p.gold += ri(5, 15);
+    addLog('Ты вводишь новый налог. Казна растёт.', 'good');
+  } else if (k === 'праздник') {
+    f.wealth -= ri(5, 10); p.rep += ri(5, 10);
+    addLog('Ты устраиваешь праздник. Народ ликует.', 'good');
+  } else if (k === 'казнь') {
+    p.rep -= ri(5, 15);
+    addLog('Ты казнишь врага. Страх правит.', 'bad');
+  } else {
+    p.rep += ri(2, 6);
+    addLog('Ты милуешь заключённых.', 'good');
+  }
+}
+
+function actRuinsSearch() {
+  const p = game.player;
+  if (chance(0.5)) {
+    const gold = ri(5, 25);
+    p.gold += gold;
+    addLog(`Ты находишь в руинах ${gold} золота.`, 'good');
+  } else if (chance(0.4)) {
+    const dmg = ri(3, 10);
+    p.hp = Math.max(0, p.hp - dmg);
+    addLog(`Ловушка! Ты ранен(а) (−${dmg} HP).`, 'bad');
+    if (p.hp <= 0) playerDie('ловушка');
+  } else {
+    addLog('Ничего интересного, только пыль и кости.', 'info');
+  }
+}
+
+function actPray() {
+  const p = game.player;
+  p.mp = Math.min(p.mpMax, p.mp + ri(5, 15));
+  p.stats.wil = Math.min(20, p.stats.wil + (chance(0.2) ? 1 : 0));
+  addLog('Ты молишься. Внутренний свет крепнет.', 'good');
+}
+
+function actForage() {
+  const p = game.player;
+  p.gold += ri(1, 4);
+  p.skills.craft = Math.min(100, p.skills.craft + ri(1, 2));
+  addLog('Ты собираешь травы и ягоды.', 'good');
+  if (chance(0.1)) {
+    p.hp = Math.min(p.hpMax, p.hp + ri(3, 8));
+    addLog('Ты находишь целебную траву.', 'good');
+  }
+}
+
+function actDig() {
+  const p = game.player;
+  p.gold += ri(3, 9);
+  p.stats.str = Math.min(20, p.stats.str + (chance(0.2) ? 1 : 0));
+  addLog('Ты копаешь руду.', 'info');
+  if (chance(0.1)) {
+    p.gold += ri(10, 20);
+    addLog('Найден самоцвет!', 'good');
+  }
+}
+
+function actRitual() {
+  const p = game.player;
+  if (p.flags.vampire) { addLog('Ты уже вампир.', 'info'); return; }
+  if (p.skills.magic < 20) { addLog('Недостаточно знаний.', 'bad'); return; }
+  const cost = 50;
+  if (p.gold < cost) { addLog(`Нужно ${cost} золота для ритуала.`, 'bad'); return; }
+  p.gold -= cost;
+  if (chance(0.5 + p.skills.magic / 200)) {
+    p.flags.vampire = true;
+    p.hpMax += 20; p.hp = p.hpMax;
+    p.mpMax += 20; p.mp = p.mpMax;
+    p.stats.agi += 2;
+    addWorldEvent(`Ритуал Тьмы свершился. ${p.name} стал(а) вампиром!`);
+  } else {
+    const dmg = 20;
+    p.hp = Math.max(0, p.hp - dmg);
+    addLog('Ритуал провалился. Тьма отвергла тебя.', 'bad');
+    if (p.hp <= 0) playerDie('ритуал');
+  }
+}
+
+function actFeed() {
+  const p = game.player;
+  const alive = game.world.npcs.filter(n => n.alive && n.locationId === p.locationId);
+  if (!alive.length) { addLog('Здесь некого укусить.', 'info'); return; }
+  const victim = pick(alive);
+  const success = chance(0.7 + p.stats.agi / 30);
+  if (success) {
+    p.hp = Math.min(p.hpMax, p.hp + 10);
+    p.mp = Math.min(p.mpMax, p.mp + 10);
+    p.rep -= ri(2, 6);
+    if (chance(0.2)) {
+      victim.alive = false;
+      addLog(`${victim.name} погиб(ла) от твоих клыков.`, 'bad');
+    }
+    addLog(`Ты питаешься кровью ${victim.name}. +HP, +MP, −репутация.`, 'good');
+  } else {
+    p.rep -= 5;
+    addLog('Жертва вырвалась. Слухи поползли.', 'bad');
+  }
+}
+
+/* ============ МОДАЛКИ ============ */
+function openModal(title, options) {
+  $('modal-title').textContent = title;
+  const body = $('modal-body');
+  body.innerHTML = '';
+  for (const o of options) {
+    const b = document.createElement('button');
+    b.className = 'modal-opt';
+    b.textContent = o.label;
+    b.onclick = () => {
+      closeModal();
+      if (o.onClick) o.onClick();
+      else if (o.run) doAction(o.run);
+    };
+    body.appendChild(b);
+  }
+  $('modal').classList.add('show');
+}
+function closeModal() { $('modal').classList.remove('show'); }
+
+function openTrainModal() {
+  const options = [
+    { label:'Меч — + Сила, + навык меча', run: trainFn('sword') },
+    { label:'Магия — + Интеллект, + навык магии', run: trainFn('magic') },
+    { label:'Красноречие — + Харизма, + обаяние', run: trainFn('charm') },
+    { label:'Торговля — + Интеллект, + торговля', run: trainFn('trade') },
+    { label:'Интриги — + Воля, + интриги', run: trainFn('intrigue') },
+  ];
+  openModal('Тренировка', options);
+}
+
+function trainFn(sk) {
+  return () => {
+    const p = game.player;
+    const gain = ri(1, 3);
+    p.skills[sk] = Math.min(100, p.skills[sk] + gain);
+    if (sk === 'sword' && chance(0.5)) p.stats.str = Math.min(20, p.stats.str + 1);
+    if (sk === 'magic' && chance(0.5)) p.stats.int = Math.min(20, p.stats.int + 1);
+    if (sk === 'charm' && chance(0.5)) p.stats.cha = Math.min(20, p.stats.cha + 1);
+    if (sk === 'trade' && chance(0.3)) p.stats.int = Math.min(20, p.stats.int + 1);
+    if (sk === 'intrigue' && chance(0.4)) p.stats.wil = Math.min(20, p.stats.wil + 1);
+    p.hp = Math.max(1, p.hp - ri(0, 2));
+    p.hpMax = 20 + p.stats.str * 2 + p.stats.wil * 2;
+    p.mpMax = 10 + p.stats.int * 3;
+    p.hp = Math.min(p.hpMax, p.hp);
+    p.mp = Math.min(p.mpMax, p.mp);
+    addLog(`Тренировка: +${gain} к навыку.`, 'good');
+  };
+}
+
+function openTravelModal() {
+  const p = game.player;
+  const options = LOCATIONS.filter(l => l.id !== p.locationId).map(l => ({
+    label: l.name + ' — ' + l.desc,
+    run: () => {
+      p.locationId = l.id;
+      addLog(`Ты прибыл(а) в ${l.name}.`, 'info');
+      if (chance(0.3)) addLog(pick(FLAVOR), 'info');
+    }
+  }));
+  openModal('Куда направиться?', options);
+}
+
+function openHistoryModal() {
+  const items = (game.history || []).slice(0, 40);
+  $('modal-title').textContent = 'Хроники мира';
+  const body = $('modal-body');
+  body.innerHTML = '';
+  if (!items.length) {
+    const d = document.createElement('div');
+    d.className = 'hist-item';
+    d.textContent = 'Пока ничего важного не произошло.';
+    body.appendChild(d);
+  } else {
+    for (const t of items) {
+      const d = document.createElement('div');
+      d.className = 'hist-item';
+      d.textContent = t;
+      body.appendChild(d);
+    }
+  }
+  $('modal').classList.add('show');
+}
+
+/* ============ ДЕЙСТВИЯ UI ============ */
+function getActions() {
+  const p = game.player;
+  const loc = currentLoc();
+  const acts = [];
+  acts.push({ label:'Отдохнуть', run: actRest });
+  acts.push({ label:'Осмотреться', run: actLook });
+  acts.push({ label:'Работать', run: actWork });
+  acts.push({ label:'Тренироваться', modal:true, run: openTrainModal });
+  acts.push({ label:'Таверна', run: actTavern });
+  acts.push({ label:'В путь', modal:true, run: openTravelModal });
+  if (loc.kind === 'capital' || loc.kind === 'port') acts.push({ label:'Бордель', run: actBrothel });
+  if (loc.kind === 'capital' || loc.kind === 'mine') acts.push({ label:'Служба в армии', run: actArmy });
+  if (loc.kind === 'ruins') acts.push({ label:'Обыскать руины', run: actRuinsSearch });
+  if (loc.kind === 'temple') acts.push({ label:'Молиться', run: actPray });
+  if (loc.kind === 'forest') acts.push({ label:'Собирать травы', run: actForage });
+  if (loc.kind === 'mine') acts.push({ label:'Копать', run: actDig });
+  if (p.flags.vampire) acts.push({ label:'Охота (кровь)', run: actFeed });
+  if (p.rank >= 5) acts.push({ label:'Командовать войском', run: actCommand });
+  if (!p.flags.king && p.rep >= 80) acts.push({ label:'Заявить права на трон', run: actClaim });
+  if (p.flags.king) acts.push({ label:'Издать указ', run: actDecree });
+  if (!p.flags.vampire && loc.kind === 'ruins' && p.skills.magic >= 20) acts.push({ label:'Ритуал Тьмы', run: actRitual });
+  acts.push({ label:'Хроники', modal:true, run: openHistoryModal });
+  acts.push({ label:'Справка', modal:true, run: () => openGuide('game') });
+  return acts;
+}
+
+function renderActions() {
+  actionsEl.innerHTML = '';
+  for (const a of getActions()) {
+    const b = document.createElement('button');
+    b.className = 'action-btn';
+    b.textContent = a.label;
+    b.onclick = () => {
+      if (a.modal) a.run();
+      else doAction(a.run);
+    };
+    actionsEl.appendChild(b);
+  }
+}
+
+/* ============ РЕНДЕР ============ */
+function renderTopbar() {
+  const loc = currentLoc();
+  $('topbar').innerHTML =
+    `<div>Год <b>${game.year}</b> · ${MONTHS[game.month - 1]}</div>` +
+    `<div>${escapeHtml(loc.name)}</div>`;
+}
+
+function renderCharInfo() {
+  const p = game.player;
+  const titles = getTitles(p);
+  const age = Math.floor(p.ageMonths / 12);
+  const el = $('charinfo');
+  el.innerHTML =
+    `<div class="name">${escapeHtml(p.name)} <span style="color:#888;font-weight:400">· ${age} лет</span></div>` +
+    `<div class="titles">${titles.map(escapeHtml).join(' · ')}</div>` +
+    `<div class="bars">` +
+      `<div class="bar hp"><div class="f" style="width:${clamp(p.hp / p.hpMax * 100, 0, 100)}%"></div><span>${Math.round(p.hp)}/${p.hpMax}</span></div>` +
+      `<div class="bar mp"><div class="f" style="width:${clamp(p.mp / p.mpMax * 100, 0, 100)}%"></div><span>${Math.round(p.mp)}/${p.mpMax}</span></div>` +
+    `</div>` +
+    `<div class="stats">` +
+      `<span>Сил <b>${p.stats.str}</b></span>` +
+      `<span>Лов <b>${p.stats.agi}</b></span>` +
+      `<span>Инт <b>${p.stats.int}</b></span>` +
+      `<span>Хар <b>${p.stats.cha}</b></span>` +
+      `<span>Воля <b>${p.stats.wil}</b></span>` +
+      `<span>Зол <b>${p.gold}</b></span>` +
+    `</div>`;
+}
+
+function renderAll() {
+  if (!game) return;
+  renderTopbar();
+  renderCharInfo();
+  drawPortrait($('portrait'), game.player);
+  drawScene($('scene'), currentLoc().kind);
+  renderActions();
+  if (!game.player.alive) showDeathOverlay();
+}
+
+function showDeathOverlay(reason) {
+  $('death-reason').textContent = reason ? ('Причина: ' + reason) : '';
+  $('death').classList.add('show');
+}
+function hideDeathOverlay() { $('death').classList.remove('show'); }
+
+/* ============ ПИКСЕЛЬ-АРТ ============ */
+function px(ctx, x, y, w, h, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, w, h);
+}
+
+function drawPortrait(canvas, p) {
+  const ctx = canvas.getContext('2d');
+  const W = 32, H = 32;
+  canvas.width = W; canvas.height = H;
+  ctx.imageSmoothingEnabled = false;
+
+  const sky = p.flags.vampire ? '#1a0a2a' : p.flags.king ? '#2a1a0a' : '#101820';
+  px(ctx, 0, 0, W, H, sky);
+  px(ctx, 0, 26, W, 6, '#0a0a0a');
+
+  const skin = p.gender === 'f' ? '#e8c0a0' : '#d8b090';
+  const hair = hashPick(p.name, ['#2a1a0a','#6a3a1a','#a07040','#d8d0c0','#1a1a1a','#8a2a2a','#c9a227']);
+  let body;
+  if (p.flags.king) body = '#c9a227';
+  else if (p.flags.vampire) body = '#2a1030';
+  else if (p.originId === 'noble') body = '#4a2a6a';
+  else if (p.originId === 'peasant') body = '#5a4a2a';
+  else if (p.originId === 'hermit') body = '#4a5a4a';
+  else if (p.originId === 'convict') body = '#3a3a3a';
+  else if (p.originId === 'artisan') body = '#6a4a2a';
+  else body = '#3a4a5a';
+
+  // волосы сверху
+  px(ctx, 9, 4, 14, 4, hair);
+  // голова
+  px(ctx, 10, 6, 12, 10, skin);
+  // волосы по бокам
+  px(ctx, 8, 8, 2, 6, hair);
+  px(ctx, 22, 8, 2, 6, hair);
+  // глаза
+  px(ctx, 12, 10, 2, 2, '#111');
+  px(ctx, 18, 10, 2, 2, '#111');
+  // рот
+  px(ctx, 14, 14, 4, 1, '#a05050');
+  // шея
+  px(ctx, 14, 16, 4, 2, skin);
+  // торс
+  px(ctx, 8, 18, 16, 8, body);
+  // руки
+  px(ctx, 6, 18, 2, 8, body);
+  px(ctx, 24, 18, 2, 8, body);
+  // пояс
+  px(ctx, 8, 22, 16, 1, '#111');
+
+  // аксессуары
+  if (p.flags.king) {
+    px(ctx, 9, 2, 14, 2, '#c9a227');
+    px(ctx, 10, 1, 2, 1, '#c9a227');
+    px(ctx, 15, 1, 2, 1, '#c9a227');
+    px(ctx, 20, 1, 2, 1, '#c9a227');
+  } else if (p.flags.vampire) {
+    px(ctx, 12, 10, 2, 2, '#c00');
+    px(ctx, 18, 10, 2, 2, '#c00');
+    px(ctx, 13, 15, 1, 1, '#fff');
+    px(ctx, 18, 15, 1, 1, '#fff');
+  } else if (p.skills.magic >= 40) {
+    px(ctx, 11, 0, 10, 3, '#2a4a8a');
+    px(ctx, 10, 3, 12, 2, '#2a4a8a');
+  } else if (p.flags.courtesan >= 5) {
+    px(ctx, 14, 14, 4, 2, '#c00');
+    px(ctx, 22, 11, 1, 1, '#c9a227');
+  } else if (p.rank >= 5) {
+    px(ctx, 10, 4, 12, 4, '#888');
+    px(ctx, 15, 2, 2, 2, '#c00');
+  }
+
+  // оружие/предмет справа
+  if (p.skills.sword >= 20) {
+    px(ctx, 26, 12, 1, 14, '#d8d8d8');
+    px(ctx, 25, 24, 3, 1, '#6a4a1a');
+  } else if (p.skills.magic >= 20) {
+    px(ctx, 26, 8, 1, 18, '#6a4a1a');
+    px(ctx, 25, 6, 3, 3, '#8ad8ff');
+  } else if (p.flags.drunk >= 10) {
+    px(ctx, 26, 20, 2, 6, '#3a6a3a');
+    px(ctx, 26, 18, 2, 2, '#8a5a2a');
+  }
+}
+
+function drawScene(canvas, kind) {
+  const ctx = canvas.getContext('2d');
+  const W = 32, H = 32;
+  canvas.width = W; canvas.height = H;
+  ctx.imageSmoothingEnabled = false;
+
+  let sky = '#102030';
+  if (kind === 'ruins') sky = '#1a0a2a';
+  else if (kind === 'forest') sky = '#0a1a0a';
+  else if (kind === 'temple') sky = '#1a2a3a';
+  px(ctx, 0, 0, W, 20, sky);
+  px(ctx, 0, 20, W, 12, '#2a1a0a');
+
+  if (kind === 'capital') {
+    px(ctx, 6, 10, 6, 10, '#6a6a6a');
+    px(ctx, 16, 8, 8, 12, '#888');
+    px(ctx, 20, 4, 4, 4, '#888');
+    px(ctx, 13, 16, 4, 4, '#1a1a1a');
+    px(ctx, 8, 6, 2, 4, '#6a6a6a');
+    px(ctx, 14, 2, 2, 4, '#c9a227');
+  } else if (kind === 'port') {
+    px(ctx, 0, 20, 32, 4, '#1a4a8a');
+    px(ctx, 8, 12, 16, 4, '#5a3a1a');
+    px(ctx, 14, 6, 2, 6, '#5a3a1a');
+    px(ctx, 16, 6, 8, 6, '#d8d0b0');
+  } else if (kind === 'mine') {
+    px(ctx, 4, 8, 24, 12, '#5a5a5a');
+    px(ctx, 8, 14, 6, 6, '#111');
+    px(ctx, 18, 18, 4, 2, '#a06b3a');
+  } else if (kind === 'forest') {
+    for (let i = 0; i < 4; i++) {
+      const x = 2 + i * 7;
+      px(ctx, x + 2, 14, 2, 6, '#3a2a1a');
+      px(ctx, x, 8, 6, 6, '#2a6a2a');
+    }
+  } else if (kind === 'temple') {
+    px(ctx, 6, 10, 20, 10, '#d8d0b0');
+    px(ctx, 14, 4, 4, 6, '#d8d0b0');
+    px(ctx, 15, 0, 2, 4, '#c9a227');
+    px(ctx, 14, 16, 4, 4, '#5a4a2a');
+  } else if (kind === 'ruins') {
+    px(ctx, 4, 14, 4, 6, '#4a4a4a');
+    px(ctx, 12, 10, 4, 10, '#4a4a4a');
+    px(ctx, 22, 12, 4, 8, '#4a4a4a');
+    px(ctx, 26, 4, 2, 2, '#c9c9c9');
+  }
+}
+
+/* ============ СОХРАНЕНИЕ ============ */
+function saveGame() {
+  if (!game) return;
+  try {
+    localStorage.setItem('ami_chron_save', JSON.stringify(game));
+  } catch (e) { /* игнорируем */ }
+}
+function loadSave() {
+  try {
+    const s = localStorage.getItem('ami_chron_save');
+    if (!s) return false;
+    const g = JSON.parse(s);
+    if (!g || !g.player || !g.world) return false;
+    game = g;
+    if (!game.log) game.log = [];
+    if (!game.history) game.history = [];
+    rebuildLogDOM();
+    showScreen('game');
+    renderAll();
+    return true;
+  } catch (e) { return false; }
+}
 function updateContinueBtn() {
   try {
-    const hasSave = !!localStorage.getItem('ami_save_v3');
-    $('btn-continue').classList.toggle('hidden', !hasSave);
-  } catch(e) {
+    const has = !!localStorage.getItem('ami_chron_save');
+    $('btn-continue').classList.toggle('hidden', !has);
+  } catch (e) {
     $('btn-continue').classList.add('hidden');
   }
 }
 
-/* ================= UI: СОЗДАНИЕ ================= */
-let selectedRace = 'human';
-let selectedClass = 'warrior';
-
+/* ============ СОЗДАНИЕ ============ */
 function buildCreateUI() {
-  const rg = $('races-grid');
-  rg.innerHTML = '';
-  RACES.forEach(r => {
-    const card = document.createElement('div');
-    card.className = 'card' + (r.id === selectedRace ? ' selected' : '');
-    card.dataset.id = r.id;
-    card.innerHTML = '<div class="card-title">' + r.name + '</div><div class="card-desc">' + r.desc + '</div>';
-    card.onclick = () => {
-      selectedRace = r.id;
-      [...rg.children].forEach(c => c.classList.toggle('selected', c.dataset.id === r.id));
-      updatePreview();
-    };
-    rg.appendChild(card);
-  });
-
-  const cg = $('classes-grid');
-  cg.innerHTML = '';
-  CLASSES.forEach(c => {
-    const card = document.createElement('div');
-    card.className = 'card' + (c.id === selectedClass ? ' selected' : '');
-    card.dataset.id = c.id;
-    card.innerHTML = '<div class="card-title">' + c.name + '</div><div class="card-desc">' + c.desc + '</div>';
-    card.onclick = () => {
-      selectedClass = c.id;
-      [...cg.children].forEach(x => x.classList.toggle('selected', x.dataset.id === c.id));
-      updatePreview();
-    };
-    cg.appendChild(card);
-  });
-
-  updatePreview();
-}
-
-function updatePreview() {
-  const r = raceById(selectedRace);
-  const c = classById(selectedClass);
-  const hp = Math.round(100 * r.hpMult * c.hpMult);
-  const mp = Math.round(100 * r.mpMult * c.mpMult);
-  const name = ($('input-name').value || 'Странник').trim();
-
-  const el = $('preview');
-  el.innerHTML =
-    '<div class="row"><span>Имя</span><b>' + escapeHtml(name) + '</b></div>' +
-    '<div class="row"><span>Раса / Класс</span><b>' + r.name + ' · ' + c.name + '</b></div>' +
-    '<div class="row"><span>HP</span><b>' + hp + '</b></div>' +
-    '<div class="row"><span>MP</span><b>' + mp + '</b></div>' +
-    '<div class="row"><span>Способность</span><b>' + abilityLabel(c.ability) + ' (' + c.abilityCost + ' маны)</b></div>' +
-    '<div class="row"><span>Скидка на стихии</span><b>' + discountSummary(r, c) + '</b></div>';
-}
-
-function abilityLabel(a) {
-  return {punch:'Удар', wave:'Волна', transmute:'Трансмутация', grow:'Рост', build:'Башня', decay:'Тлен'}[a] || a;
-}
-
-function discountSummary(r, c) {
-  const aff = new Set([...(r.affinity||[]), ...(c.affinity||[])]);
-  if (aff.size === 0 && r.costMult === 1 && c.costMult === 1) return '—';
-  const parts = [];
-  if (r.costMult < 1) parts.push('раса −' + Math.round((1-r.costMult)*100) + '%');
-  if (c.costMult < 1) parts.push('класс −' + Math.round((1-c.costMult)*100) + '%');
-  if (aff.size > 0) parts.push([...aff].join(', ') + ' −40%');
-  return parts.join(' · ') || '—';
-}
-
-function escapeHtml(s) {
-  return s.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-}
-
-/* ================= UI: ПАНЕЛЬ ЭЛЕМЕНТОВ ================= */
-function buildElements() {
-  const bar = $('elements');
-  bar.innerHTML = '';
-  NAMES.forEach((name, m) => {
+  const gc = $('gender-chips');
+  gc.innerHTML = '';
+  [['m','Мужчина'], ['f','Женщина']].forEach(([id, label]) => {
     const b = document.createElement('button');
-    b.className = 'el-btn';
-    b.dataset.mat = m;
-    const cost = m === EMPTY ? 0 : elementCost(m);
-    const costStr = cost === 0 ? '' : ' ' + (Math.round(cost * 10) / 10);
-    b.textContent = name + costStr;
-    if (cost > 0 && cost <= 2) b.classList.add('cheap');
-    else if (cost > 2 && cost <= 5) b.classList.add('medium');
-    else if (cost > 5) b.classList.add('expensive');
-    if (m === curMat) b.classList.add('active');
-    b.onclick = () => {
-      curMat = m;
-      [...bar.children].forEach(x => x.classList.toggle('active', +x.dataset.mat === m));
-    };
-    bar.appendChild(b);
+    b.className = 'chip' + (id === selGender ? ' selected' : '');
+    b.textContent = label;
+    b.onclick = () => { selGender = id; buildCreateUI(); };
+    gc.appendChild(b);
   });
+
+  const oc = $('origin-cards');
+  oc.innerHTML = '';
+  ORIGINS.forEach(o => {
+    const c = document.createElement('div');
+    c.className = 'card' + (o.id === selOrigin ? ' selected' : '');
+    c.innerHTML = `<div class="card-title">${escapeHtml(o.name)}</div><div class="card-desc">${escapeHtml(o.desc)}</div>`;
+    c.onclick = () => { selOrigin = o.id; buildCreateUI(); };
+    oc.appendChild(c);
+  });
+
+  const dc = $('dream-cards');
+  dc.innerHTML = '';
+  DREAMS.forEach(d => {
+    const c = document.createElement('div');
+    c.className = 'card' + (d.id === selDream ? ' selected' : '');
+    c.innerHTML = `<div class="card-title">${escapeHtml(d.name)}</div><div class="card-desc">${escapeHtml(d.desc)}</div>`;
+    c.onclick = () => { selDream = d.id; buildCreateUI(); };
+    dc.appendChild(c);
+  });
+
+  updateCreatePreview();
 }
 
-/* ================= СОХРАНЕНИЕ / ЗАГРУЗКА ================= */
-function saveGame() {
-  if (!grid) return;
-  try {
-    localStorage.setItem('ami_save_v3', JSON.stringify({
-      v: 3,
-      char: {
-        name: char.name, race: char.race, class: char.class,
-        hp: char.hp, mp: char.mp, level: char.level, xp: char.xp,
-        cx: char.cx, cy: char.cy
-      },
-      world: {
-        W: W, H: H,
-        grid: Array.from(grid),
-        life: Array.from(life)
-      }
-    }));
-    showToast('Сохранено');
-  } catch(e) {
-    showToast('Ошибка сохранения');
-  }
+function updateCreatePreview() {
+  const o = ORIGINS.find(x => x.id === selOrigin);
+  const d = DREAMS.find(x => x.id === selDream);
+  const stats = { str:3, agi:3, int:3, cha:3, wil:3 };
+  Object.keys(o.stats).forEach(k => { stats[k] += o.stats[k]; });
+  Object.keys(d.stats).forEach(k => { if (stats[k] != null) stats[k] += d.stats[k]; });
+  const hp = 20 + stats.str * 2 + stats.wil * 2;
+  const mp = 10 + stats.int * 3;
+  const gold = (o.gold || 0) + (d.gold || 0);
+  $('create-preview').innerHTML =
+    `Происхождение: <b>${escapeHtml(o.name)}</b> · Мечта: <b>${escapeHtml(d.name)}</b><br>` +
+    `Сил <b>${stats.str}</b> · Лов <b>${stats.agi}</b> · Инт <b>${stats.int}</b> · Хар <b>${stats.cha}</b> · Воля <b>${stats.wil}</b><br>` +
+    `HP <b>${hp}</b> · MP <b>${mp}</b> · Золото <b>${gold}</b>`;
 }
 
-function loadGame() {
-  try {
-    const s = localStorage.getItem('ami_save_v3');
-    if (!s) { showToast('Нет сохранения'); return false; }
-    const d = JSON.parse(s);
-    if (!d || d.v !== 3) { showToast('Некорректное сохранение'); return false; }
-
-    // Восстановить персонажа
-    char.name = d.char.name;
-    char.race = d.char.race;
-    char.class = d.char.class;
-    char.level = d.char.level || 1;
-    char.xp = d.char.xp || 0;
-    const r = raceById(char.race);
-    const c = classById(char.class);
-    char.hpMax = Math.round(100 * r.hpMult * c.hpMult) + (char.level - 1) * 8;
-    char.mpMax = Math.round(100 * r.mpMult * c.mpMult) + (char.level - 1) * 4;
-    char.hp = Math.min(char.hpMax, d.char.hp);
-    char.mp = Math.min(char.mpMax, d.char.mp);
-    char.alive = true;
-    char.jumpLeft = 0;
-
-    // Восстановить мир
-    W = d.world.W;
-    H = d.world.H;
-    grid = new Uint8Array(d.world.grid);
-    life = new Uint8Array(d.world.life);
-    off.width = W; off.height = H;
-    img = octx.createImageData(W, H);
-
-    // Адаптировать канвас под экран, но сохранить соотношение мира
-    const viewEl = $('view');
-    const rect = viewEl.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-    canvas.style.width = rect.width + 'px';
-    canvas.style.height = rect.height + 'px';
-    lastAspect = W / H; // чтобы не пересоздавало мир
-
-    // Позиция персонажа
-    char.cx = d.char.cx;
-    char.cy = d.char.cy;
-    if (!boxFree(char.cx, char.cy)) spawnCharacter();
-
-    curMat = SAND;
-    showScreen('game');
-    return true;
-  } catch(e) {
-    showToast('Ошибка загрузки: ' + e.message);
-    return false;
-  }
-}
-
-/* ================= ЦИКЛ ================= */
-let lastTick = performance.now();
-
-function loop() {
-  const now = performance.now();
-  const dt = Math.min(0.1, (now - lastTick) / 1000);
-  lastTick = now;
-
-  if (currentScreen === 'game' && !paused) {
-    // Симуляция (2 шага в секунду за кадр для плавности)
-    step();
-    step();
-
-    // Персонаж
-    tickCharacter();
-
-    // Мана / XP / HUD
-    updateHUD();
-    updateAbilityBtn();
-
-    // Рендер
-    if (grid) render();
-  }
-
-  requestAnimationFrame(loop);
-}
-
-/* ================= ВВОД С КНОПОК ================= */
-function bindButtonHold(el, onDown, onUp) {
-  const set = v => { if (v) onDown(); else onUp(); };
-  el.addEventListener('pointerdown', e => { e.preventDefault(); set(true); el.classList.add('pressed'); });
-  el.addEventListener('pointerup',   e => { e.preventDefault(); set(false); el.classList.remove('pressed'); });
-  el.addEventListener('pointercancel', () => { set(false); el.classList.remove('pressed'); });
-  el.addEventListener('pointerleave', () => { set(false); el.classList.remove('pressed'); });
-}
-
-/* ================= СТАРТ ================= */
-function startGame() {
-  const name = ($('input-name').value || 'Странник').trim().slice(0, 20) || 'Странник';
-  createCharacter(name, selectedRace, selectedClass);
-  // resize с пересозданием мира
-  lastAspect = 0; // заставим пересоздать
-  const viewEl = $('view');
+function startNewGame(opts) {
+  const player = makePlayer(opts);
+  const world = initWorld();
+  game = {
+    turn: 0, year: 1000, month: 1,
+    player, world,
+    log: [],
+    history: []
+  };
+  logEl.innerHTML = '';
+  hideDeathOverlay();
+  addLog(`${player.name} отправляется в путь. Год 1000.`, 'event');
+  const oName = ORIGINS.find(o => o.id === opts.originId).name;
+  const dName = DREAMS.find(d => d.id === opts.dreamId).name;
+  addLog(`Ты — ${oName}. Мечта: ${dName}.`, 'info');
+  addWorldEvent(`Летопись начинается. ${player.name} выходит на дорогу.`);
+  saveGame();
   showScreen('game');
-  // форсируем генерацию мира после того, как экран стал активным
-  setTimeout(() => {
-    resizeWorld(true);
-    spawnCharacter();
-    curMat = SAND;
-    buildElements();
-    updateHUD();
-  }, 30);
+  renderAll();
 }
 
+/* ============ ИНИЦИАЛИЗАЦИЯ ============ */
 function init() {
-  // Меню
+  // меню
   $('btn-new').onclick = () => {
     buildCreateUI();
     showScreen('create');
   };
   $('btn-continue').onclick = () => {
-    loadGame();
+    if (!loadSave()) { /* ничего */ }
   };
-  $('btn-guide').onclick = () => {
-    showScreen('guide');
-  };
-  $('btn-back-menu').onclick = () => {
-    showScreen('menu');
-  };
-  $('btn-back-guide').onclick = () => {
-    // вернуться туда, откуда пришли
-    if (char.name && grid) showScreen('game');
-    else showScreen('menu');
-  };
-  $('btn-create').onclick = () => {
-    startGame();
-  };
+  $('btn-guide').onclick = () => openGuide('menu');
 
-  // Имя → обновление превью
-  $('input-name').addEventListener('input', updatePreview);
+  // создание
+  $('btn-back-create').onclick = () => showScreen('menu');
+  $('btn-start').onclick = () => {
+    const name = ($('inp-name').value || 'Странник').trim().slice(0, 20) || 'Странник';
+    startNewGame({ name, gender: selGender, originId: selOrigin, dreamId: selDream });
+  };
+  $('inp-name').addEventListener('input', updateCreatePreview);
 
-  // Игровые кнопки
-  bindButtonHold($('btn-left'),  () => { input.left = true;  }, () => { input.left = false;  });
-  bindButtonHold($('btn-right'), () => { input.right = true; }, () => { input.right = false; });
-  bindButtonHold($('btn-jump'),  () => { input.jump = true;  }, () => { input.jump = false;  });
+  // гайд
+  $('btn-back-guide').onclick = closeGuide;
 
-  $('btn-ability').onclick = useAbility;
-  $('btn-pause').onclick = () => {
-    paused = true;
-    $('pause-modal').classList.add('show');
-  };
-  $('btn-resume').onclick = () => {
-    paused = false;
-    $('pause-modal').classList.remove('show');
-  };
-  $('btn-respawn').onclick = () => {
-    paused = false;
-    $('pause-modal').classList.remove('show');
-    respawnCharacter();
-  };
-  $('btn-instr-pause').onclick = () => {
-    $('pause-modal').classList.remove('show');
-    showScreen('guide');
-  };
-  $('btn-exit-menu').onclick = () => {
-    $('pause-modal').classList.remove('show');
-    saveGame();
-    paused = false;
-    showScreen('menu');
+  // модалка
+  $('modal-close').onclick = closeModal;
+  $('modal').addEventListener('click', e => {
+    if (e.target === $('modal')) closeModal();
+  });
+
+  // смерть
+  $('death-restart').onclick = () => {
+    hideDeathOverlay();
+    try { localStorage.removeItem('ami_chron_save'); } catch (e) {}
     updateContinueBtn();
+    showScreen('menu');
   };
 
-  // Клавиатура (для ПК)
-  window.addEventListener('keydown', e => {
-    if (currentScreen !== 'game') return;
-    if (e.code === 'ArrowLeft'  || e.code === 'KeyA') input.left = true;
-    if (e.code === 'ArrowRight' || e.code === 'KeyD') input.right = true;
-    if (e.code === 'ArrowUp'    || e.code === 'KeyW' || e.code === 'Space') { e.preventDefault(); input.jump = true; }
-    if (e.code === 'KeyE') useAbility();
-  });
-  window.addEventListener('keyup', e => {
-    if (e.code === 'ArrowLeft'  || e.code === 'KeyA') input.left = false;
-    if (e.code === 'ArrowRight' || e.code === 'KeyD') input.right = false;
-    if (e.code === 'ArrowUp'    || e.code === 'KeyW' || e.code === 'Space') input.jump = false;
-  });
-
-  // Ресайз
-  window.addEventListener('resize', () => {
-    if (currentScreen === 'game') resizeWorld(false);
-  });
-  window.addEventListener('orientationchange', () => {
-    setTimeout(() => { if (currentScreen === 'game') resizeWorld(true); }, 200);
-  });
-
-  attachPaintEvents();
   updateContinueBtn();
-  loop();
 }
 
 init();
