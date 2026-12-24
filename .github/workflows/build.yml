@@ -1,0 +1,270 @@
+name: build-ami-apk
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ami.html'
+      - '.github/workflows/build.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v4
+
+      - name: SDK packages
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager --install "platform-tools" "platforms;android-34" "build-tools;34.0.0" > /dev/null
+
+      - name: Проверка ami.html
+        run: |
+          test -f ami.html || { echo "::error::В корне репозитория нет файла ami.html."; exit 1; }
+          echo "Размер игры: $(wc -c < ami.html) байт"
+
+      - name: Android-проект
+        run: |
+          set -e
+          mkdir -p src/main/java/ami/world src/main/assets src/main/res/drawable
+          cp ami.html src/main/assets/ami.html
+
+          cat > settings.gradle <<'EOF'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          rootProject.name = "Ami"
+          EOF
+
+          cat > gradle.properties <<'EOF'
+          org.gradle.jvmargs=-Xmx2560m
+          android.useAndroidX=true
+          android.nonTransitiveRClass=true
+          EOF
+
+          cat > build.gradle <<'EOF'
+          plugins { id 'com.android.application' version '8.5.2' }
+          android {
+              namespace 'ami.world'
+              compileSdk 34
+              defaultConfig {
+                  applicationId "ami.world"
+                  minSdk 24
+                  targetSdk 34
+                  versionCode 1
+                  versionName "1.0"
+              }
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+              lint { abortOnError false }
+          }
+          dependencies { implementation 'androidx.webkit:webkit:1.8.0' }
+          EOF
+
+          cat > src/main/AndroidManifest.xml <<'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28"/>
+              <application
+                  android:label="Ами"
+                  android:icon="@drawable/ic_launcher"
+                  android:roundIcon="@drawable/ic_launcher"
+                  android:allowBackup="true"
+                  android:hardwareAccelerated="true"
+                  android:usesCleartextTraffic="false"
+                  android:theme="@android:style/Theme.Material.NoActionBar">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true"
+                      android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+                      android:windowSoftInputMode="adjustResize">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN"/>
+                          <category android:name="android.intent.category.LAUNCHER"/>
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
+          cat > src/main/res/drawable/ic_launcher.xml <<'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="48dp" android:height="48dp"
+              android:viewportWidth="48" android:viewportHeight="48">
+              <path android:fillColor="#14100c" android:pathData="M0,0h48v48h-48z"/>
+              <path android:strokeColor="#c9a227" android:strokeWidth="2" android:fillColor="#00000000"
+                  android:pathData="M24,6 L39,15 L39,33 L24,42 L9,33 L9,15 Z"/>
+              <path android:strokeColor="#6d5419" android:strokeWidth="1" android:fillColor="#00000000"
+                  android:pathData="M24,14 L32,19 L32,29 L24,34 L16,29 L16,19 Z"/>
+              <path android:fillColor="#c9a227" android:pathData="M17,17h4v4h-4z M22,22h4v4h-4z M27,27h4v4h-4z"/>
+              <path android:fillColor="#c02a2a" android:pathData="M23,3h2v4h-2z"/>
+          </vector>
+          EOF
+
+          cat > src/main/java/ami/world/MainActivity.java <<'EOF'
+          package ami.world;
+          import android.app.Activity;
+          import android.content.ContentValues;
+          import android.net.Uri;
+          import android.os.Build;
+          import android.os.Bundle;
+          import android.os.Environment;
+          import android.provider.MediaStore;
+          import android.util.Base64;
+          import android.util.Log;
+          import android.view.WindowManager;
+          import android.webkit.ConsoleMessage;
+          import android.webkit.JavascriptInterface;
+          import android.webkit.WebChromeClient;
+          import android.webkit.WebResourceRequest;
+          import android.webkit.WebResourceResponse;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.widget.Toast;
+          import androidx.webkit.WebViewAssetLoader;
+          import androidx.webkit.WebViewClientCompat;
+          import java.io.File;
+          import java.io.FileOutputStream;
+          import java.io.OutputStream;
+
+          public class MainActivity extends Activity {
+              private WebView wv;
+
+              @Override protected void onCreate(Bundle b){
+                  super.onCreate(b);
+                  getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                  WebView.setWebContentsDebuggingEnabled(true);
+                  wv = new WebView(this);
+                  setContentView(wv);
+
+                  WebSettings s = wv.getSettings();
+                  s.setJavaScriptEnabled(true);
+                  s.setDomStorageEnabled(true);
+                  s.setDatabaseEnabled(true);
+                  s.setAllowFileAccess(false);
+                  s.setAllowContentAccess(true);
+                  s.setMediaPlaybackRequiresUserGesture(false);
+                  s.setSupportZoom(false);
+                  s.setBuiltInZoomControls(false);
+                  s.setUseWideViewPort(true);
+                  s.setLoadWithOverviewMode(true);
+                  s.setTextZoom(100);
+                  s.setCacheMode(WebSettings.LOAD_NO_CACHE);
+
+                  final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
+                      .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
+                      .build();
+
+                  wv.setWebViewClient(new WebViewClientCompat(){
+                      @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r){
+                          return loader.shouldInterceptRequest(r.getUrl());
+                      }
+                      @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r){
+                          return !"appassets.androidplatform.net".equals(r.getUrl().getHost());
+                      }
+                      @Override public void onPageFinished(WebView v, String url){
+                          v.evaluateJavascript(
+                              "window.toast=function(t){Android.toast(t)};" +
+                              "window.saveText=function(n,t){Android.saveFile(n,t)};" +
+                              "window.saveImage=function(n,d){Android.saveBase64(n,d)};", null);
+                      }
+                  });
+
+                  wv.setWebChromeClient(new WebChromeClient(){
+                      @Override public boolean onConsoleMessage(ConsoleMessage cm){
+                          Log.d("Ami", cm.message() + " @" + cm.lineNumber());
+                          return true;
+                      }
+                  });
+
+                  wv.addJavascriptInterface(new Bridge(), "Android");
+                  wv.loadUrl("https://appassets.androidplatform.net/assets/ami.html");
+              }
+
+              @Override public void onBackPressed(){
+                  finish();
+              }
+
+              private void say(final String t){
+                  runOnUiThread(() -> Toast.makeText(MainActivity.this, t, Toast.LENGTH_LONG).show());
+              }
+
+              private void writeBytes(String name, String mime, byte[] bytes) throws Exception {
+                  if (Build.VERSION.SDK_INT >= 29) {
+                      ContentValues cv = new ContentValues();
+                      cv.put(MediaStore.Downloads.DISPLAY_NAME, name);
+                      cv.put(MediaStore.Downloads.MIME_TYPE, mime);
+                      Uri u = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
+                      OutputStream os = getContentResolver().openOutputStream(u);
+                      os.write(bytes); os.close();
+                  } else {
+                      File dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+                      dir.mkdirs();
+                      FileOutputStream os = new FileOutputStream(new File(dir, name));
+                      os.write(bytes); os.close();
+                  }
+              }
+
+              class Bridge {
+                  @JavascriptInterface public void saveFile(String name, String text){
+                      try {
+                          String mime = name.endsWith(".json") ? "application/json" : "text/plain";
+                          writeBytes(name, mime, text.getBytes("UTF-8"));
+                          say("Сохранено: " + name);
+                      } catch (Exception e) { say("Ошибка: " + e); }
+                  }
+                  @JavascriptInterface public void saveBase64(String name, String dataUrl){
+                      try {
+                          int i = dataUrl.indexOf(',');
+                          String b64 = i >= 0 ? dataUrl.substring(i + 1) : dataUrl;
+                          byte[] bytes = Base64.decode(b64, Base64.DEFAULT);
+                          String mime = name.endsWith(".png") ? "image/png" : "application/octet-stream";
+                          writeBytes(name, mime, bytes);
+                          say("Сохранено: " + name);
+                      } catch (Exception e) { say("Ошибка: " + e); }
+                  }
+                  @JavascriptInterface public void toast(String t){ say(t); }
+              }
+          }
+          EOF
+
+          ls -R src | head -40
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Сборка APK
+        run: |
+          gradle wrapper --gradle-version 8.9
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Имя файла
+        run: |
+          APK=$(find build/outputs/apk/debug -name "*.apk" | head -n1)
+          cp "$APK" Ami.apk
+          ls -lh Ami.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ami-apk
+          path: Ami.apk
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Ами · сборка ${{ github.run_number }}
+          body: Установка — скачай Ami.apk ниже и открой файл.
+          files: Ami.apk
