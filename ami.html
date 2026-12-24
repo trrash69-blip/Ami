@@ -24,13 +24,15 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 #screen-menu .logo{font-size:72px;font-weight:900;letter-spacing:.16em;
   background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
   font-family:system-ui,sans-serif}
-#screen-menu .sub{color:var(--faint);letter-spacing:.25em;font-size:11px;text-transform:uppercase;margin:6px 0 40px;font-family:system-ui,sans-serif}
+#screen-menu .sub{color:var(--faint);letter-spacing:.25em;font-size:11px;text-transform:uppercase;margin:6px 0 36px;font-family:system-ui,sans-serif}
 .menu-btn{width:min(320px,88vw);padding:14px;margin-bottom:10px;background:var(--surface);
   border:1px solid var(--line);color:var(--ink);border-radius:10px;
   font:15px system-ui,sans-serif;cursor:pointer;transition:.12s}
 .menu-btn:hover{border-color:var(--amber)}
 .menu-btn.primary{background:var(--grad);color:#160f04;border:none;font-weight:800}
 .menu-btn.hidden{display:none}
+.menu-btn small{display:block;font-size:10.5px;color:var(--faint);font-weight:400;margin-top:3px;letter-spacing:.02em}
+.menu-btn small.on{color:var(--moss)}
 
 .header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg2);
   border-bottom:1px solid var(--line);flex:0 0 auto;font-family:system-ui,sans-serif}
@@ -41,11 +43,12 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
 .label{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:14px 0 6px}
 .label:first-child{margin-top:0}
 .txt{width:100%;padding:11px;background:var(--surface);border:1px solid var(--line);
-  color:var(--ink);border-radius:8px;font:14px system-ui,sans-serif;outline:none}
+  color:var(--ink);border-radius:8px;font:13.5px system-ui,sans-serif;outline:none}
 .txt:focus{border-color:var(--amber)}
+.hint{font-size:11px;color:var(--faint);line-height:1.5;margin-top:5px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
-.chip{flex:1;min-width:84px;padding:9px;background:var(--surface);border:1px solid var(--line);
-  color:var(--ink);border-radius:8px;font:13px system-ui,sans-serif;cursor:pointer;text-align:center}
+.chip{flex:1;min-width:78px;padding:9px;background:var(--surface);border:1px solid var(--line);
+  color:var(--ink);border-radius:8px;font:12.5px system-ui,sans-serif;cursor:pointer;text-align:center}
 .chip.selected{background:#2b2410;border-color:var(--amber);color:var(--amber2)}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
 @media(min-width:540px){.cards{grid-template-columns:repeat(3,1fr)}}
@@ -119,6 +122,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
     <button class="menu-btn primary" id="btn-new">Новая жизнь</button>
     <button class="menu-btn hidden" id="btn-continue">Продолжить</button>
     <button class="menu-btn" id="btn-guide">Как играть</button>
+    <button class="menu-btn" id="btn-settings">Настройки ИИ<small id="ai-status-menu">выключен</small></button>
   </div>
 
   <div id="screen-create" class="screen">
@@ -141,7 +145,7 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
   <div id="screen-guide" class="screen">
     <div class="header"><button class="back-btn" id="btn-back-guide">←</button><h2>Как играть</h2></div>
     <div class="body guide-body">
-      <h3>Это чистая текстовая игра</h3>
+      <h3>Это текстовая игра</h3>
       <p>Пиши в строке ввода — мир отвечает. Кнопок действий нет.</p>
       <h3>Основные команды</h3>
       <ul>
@@ -149,22 +153,59 @@ html,body{margin:0;padding:0;height:100%;overflow:hidden;background:var(--bg);co
         <li><code>иду в Альдор</code> / <code>в Альдор</code> — в путь</li>
         <li><code>поговорить с Бранном</code> / <code>Бранн, привет</code></li>
         <li><code>работать</code>, <code>отдохнуть</code>, <code>молиться</code>, <code>выступить</code></li>
-        <li><code>собирать</code> — добыть травы/руду/дерево (зависит от места)</li>
-        <li><code>создать зелье лечения</code>, <code>рецепты</code> — крафт</li>
+        <li><code>собирать</code>, <code>создать зелье лечения</code>, <code>рецепты</code></li>
         <li><code>магазин</code>, <code>купить зелье</code>, <code>продать хлеб</code></li>
         <li><code>инвентарь</code>, <code>надеть меч</code>, <code>выпить зелье</code></li>
         <li><code>персонаж</code>, <code>карта</code>, <code>хроники</code></li>
-        <li><code>пить</code>, <code>напиться</code>, <code>просидеть 7 дней</code> — в таверне</li>
+        <li><code>пить</code>, <code>просидеть 7 дней</code> — в таверне</li>
         <li><code>краду</code>, <code>поджигаю</code>, <code>атакую Бранна</code></li>
-        <li>Свободные действия: <code>залезаю на крышу и кричу, что я король</code></li>
+        <li>Свободные действия: <code>залезаю на крышу и кричу что я король</code></li>
       </ul>
       <h3>Бой</h3>
       <p>Пиши: <code>атака</code>, <code>удар мечом</code>, <code>заклинание</code>, <code>зелье</code>, <code>защита</code>, <code>бежать</code>, <code>пощадить</code>.</p>
       <h3>Осада</h3>
-      <p>Орки иногда ходят в набеги. За 2 дня приходит предупреждение. Если ты в городе, когда они пришли — режим осады: <code>сражаться</code>, <code>бежать</code>, <code>спрятаться</code>. Тебя могут убить.</p>
-      <h3>Жизнь NPC</h3>
-      <p>Каждый день NPC что-то делают: подходят, ссорятся, дерутся, меняют профессии, влюбляются, женятся, рожают детей, умирают. Они помнят твои поступки (кражу, оскорбления, подарки). У них есть <b>любовь</b> и <b>ненависть</b> к тебе.</p>
+      <p>Орки иногда ходят в набеги. За 2 дня приходит предупреждение. Если ты в городе — <code>сражаться</code>, <code>бежать</code>, <code>спрятаться</code>.</p>
+      <h3>ИИ (опционально)</h3>
+      <p>В <b>Настройках ИИ</b> можно вставить API-ключ DeepSeek/Qwen/Mistral — тогда NPC будут отвечать живой речью через нейросеть, а свободные действия — живописно описываться. Без ключа всё работает на локальном движке. Ключ хранится только на этом устройстве.</p>
     </div>
+  </div>
+
+  <div id="screen-settings" class="screen">
+    <div class="header"><button class="back-btn" id="btn-back-settings">←</button><h2>Настройки ИИ</h2></div>
+    <div class="body">
+      <div class="label">Сервис (пресет)</div>
+      <div class="chips" id="preset-chips">
+        <button class="chip" data-preset="deepseek">DeepSeek</button>
+        <button class="chip" data-preset="qwen">Qwen</button>
+        <button class="chip" data-preset="mistral">Mistral</button>
+        <button class="chip" data-preset="custom">Свой</button>
+      </div>
+      <div class="hint">DeepSeek: platform.deepseek.com · Qwen: dashscope.aliyuncs.com · Mistral: console.mistral.ai</div>
+
+      <div class="label">API-адрес</div>
+      <input class="txt" id="set-url" placeholder="https://api.deepseek.com/v1/chat/completions">
+      <div class="label">API-ключ</div>
+      <input class="txt" id="set-key" type="password" placeholder="sk-...">
+      <div class="hint">Ключ хранится только на этом устройстве. Никуда не отправляется, кроме самого сервиса.</div>
+      <div class="label">Модель</div>
+      <input class="txt" id="set-model" placeholder="deepseek-chat">
+
+      <div class="label">Режим использования</div>
+      <div class="chips" id="set-use">
+        <button class="chip" data-use="off">Выкл</button>
+        <button class="chip" data-use="dialogue">Диалоги</button>
+        <button class="chip" data-use="all">Диалоги + действия</button>
+      </div>
+      <div class="hint">«Выкл» — только локальный движок. «Диалоги» — NPC через ИИ, механика локально. «Диалоги + действия» — ИИ также описывает свободные действия.</div>
+
+      <div class="label">Проверка</div>
+      <button class="menu-btn" style="width:100%;margin-bottom:0" id="btn-test-ai">Проверить соединение</button>
+      <div id="test-result" style="font-size:12px;margin-top:8px;line-height:1.5"></div>
+
+      <div class="label">Сброс</div>
+      <button class="menu-btn" style="width:100%;margin-bottom:0" id="btn-forget-key">Забыть ключ</button>
+    </div>
+    <div class="footer"><button class="primary-btn" id="btn-save-settings">Сохранить</button></div>
   </div>
 
   <div id="screen-game" class="screen">
@@ -230,6 +271,97 @@ function sfx(type){
   } catch(e){}
 }
 
+/* ================= SETTINGS + AI ================= */
+let settings = {
+  apiUrl: 'https://api.deepseek.com/v1/chat/completions',
+  apiKey: '',
+  model: 'deepseek-chat',
+  use: 'dialogue'
+};
+try {
+  const s = JSON.parse(localStorage.getItem('ami_ai_settings') || '{}');
+  Object.assign(settings, s);
+} catch(e){}
+function saveAISettings(){
+  try { localStorage.setItem('ami_ai_settings', JSON.stringify(settings)); } catch(e){}
+}
+function aiEnabledFor(what){
+  if (!settings.apiKey) return false;
+  if (settings.use === 'off') return false;
+  if (settings.use === 'dialogue') return what === 'dialogue';
+  return true;
+}
+function aiStatusText(){
+  if (!settings.apiKey) return 'выключен (нет ключа)';
+  if (settings.use === 'off') return 'выключен (ключ сохранён)';
+  if (settings.use === 'dialogue') return 'включён: диалоги';
+  return 'включён: всё';
+}
+function updateAIStatus(){
+  const el = $('ai-status-menu');
+  if (!el) return;
+  el.textContent = aiStatusText();
+  el.classList.toggle('on', !!settings.apiKey && settings.use !== 'off');
+}
+function applyPreset(name){
+  if (name === 'deepseek'){
+    $('set-url').value = 'https://api.deepseek.com/v1/chat/completions';
+    $('set-model').value = 'deepseek-chat';
+  } else if (name === 'qwen'){
+    $('set-url').value = 'https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions';
+    $('set-model').value = 'qwen-plus';
+  } else if (name === 'mistral'){
+    $('set-url').value = 'https://api.mistral.ai/v1/chat/completions';
+    $('set-model').value = 'mistral-small-latest';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#preset-chips .chip'), function(c){
+    c.classList.toggle('selected', c.dataset.preset === name);
+  });
+}
+
+async function callAI(messages, opts){
+  opts = opts || {};
+  if (!settings.apiKey) throw new Error('Нет API-ключа');
+  const url = settings.apiUrl || 'https://api.deepseek.com/v1/chat/completions';
+  const controller = new AbortController();
+  const to = setTimeout(function(){ controller.abort(); }, 30000);
+  try {
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + settings.apiKey
+      },
+      body: JSON.stringify({
+        model: settings.model || 'deepseek-chat',
+        messages: messages,
+        max_tokens: opts.maxTokens || 220,
+        temperature: opts.temperature != null ? opts.temperature : 0.85
+      }),
+      signal: controller.signal
+    });
+    if (!r.ok){
+      let txt = '';
+      try { txt = await r.text(); } catch(e){}
+      if (r.status === 401) throw new Error('Неверный API-ключ (401)');
+      if (r.status === 402) throw new Error('Кончились средства на балансе (402)');
+      if (r.status === 429) throw new Error('Слишком много запросов (429)');
+      throw new Error('HTTP ' + r.status + (txt ? ': ' + txt.slice(0, 120) : ''));
+    }
+    const j = await r.json();
+    if (!j.choices || !j.choices[0] || !j.choices[0].message) throw new Error('Пустой ответ от API');
+    return String(j.choices[0].message.content || '').trim();
+  } catch(err){
+    if (err && err.name === 'AbortError') throw new Error('Таймаут 30 секунд');
+    if (err instanceof TypeError) throw new Error('Нет соединения (проверь интернет и адрес API)');
+    throw err;
+  } finally {
+    clearTimeout(to);
+  }
+}
+
+let aiThinking = false;
+
 /* ================= DATA ================= */
 const MONTHS = ['Января','Февраля','Марта','Апреля','Мая','Июня','Июля','Августа','Сентября','Октября','Ноября','Декабря'];
 const F_NAMES = ['Айра','Белла','Веста','Галя','Дана','Ирия','Кассия','Лира','Мира','Нора','Ориэль','Полина','Рина','Сельма','Тиэра','Уна','Фрея','Хелена','Эллис','Юна'];
@@ -237,16 +369,15 @@ const M_NAMES = ['Альдор','Бранн','Вейл','Гарен','Дариу
 const LAST = ['Ольсен','Грейвуд','Марло','Дракен','Стоун','Фокс','Винд','Торн','Кроу','Лайт','Харт','Блэк','Стар','Вулф','Рейвен','Флэйм','Фрост','Свифт','Хоук','Мун'];
 
 const WEATHER = {
-  clear:  { n:'ясно', i:'☀', dg:1, rg:1, d:['Небо чистое, свет ровный.','Солнце стоит высоко.','Сухой тёплый ветер.'] },
-  cloudy: { n:'пасмурно', i:'☁', dg:1, rg:1, d:['Серые тучи висят низко.','Небо затянуто пеленой.','Пасмурно и тихо.'] },
-  rain:   { n:'дождь', i:'🌧', dg:.9, rg:.95, d:['Моросит мелкий дождь.','Капли стучат по камням и крышам.','Сыро, лужи под ногами.'] },
-  storm:  { n:'гроза', i:'⛈', dg:1.2, rg:.9, d:['Гремит гром, вспыхивают молнии.','Гроза разошлась не на шутку.','Ветер рвёт и гнёт деревья.'] },
-  fog:    { n:'туман', i:'🌫', dg:1.3, rg:1, d:['Густой туман скрадывает очертания.','Молочная мгла стоит стеной.','В тумане слышны только шаги.'] },
-  snow:   { n:'снег', i:'❄', dg:1, rg:.9, d:['Медленно падает снег.','Всё вокруг припорошено белым.','Морозно и тихо.'] },
-  blizzard:{n:'метель', i:'🌪', dg:1.3, rg:.85, d:['Метель сбивает с ног.','Ветер швыряет снег в лицо.','Ни зги не видно.'] },
-  heat:   { n:'зной', i:'🔥', dg:1.1, rg:.95, d:['Солнце печёт нещадно.','Воздух дрожит от жара.','Душно, хоть выжимай.'] }
+  clear:{n:'ясно',i:'☀',dg:1,rg:1,d:['Небо чистое, свет ровный.','Солнце стоит высоко.','Сухой тёплый ветер.']},
+  cloudy:{n:'пасмурно',i:'☁',dg:1,rg:1,d:['Серые тучи висят низко.','Небо затянуто пеленой.','Пасмурно и тихо.']},
+  rain:{n:'дождь',i:'🌧',dg:.9,rg:.95,d:['Моросит мелкий дождь.','Капли стучат по камням и крышам.','Сыро, лужи под ногами.']},
+  storm:{n:'гроза',i:'⛈',dg:1.2,rg:.9,d:['Гремит гром, вспыхивают молнии.','Гроза разошлась не на шутку.','Ветер рвёт и гнёт деревья.']},
+  fog:{n:'туман',i:'🌫',dg:1.3,rg:1,d:['Густой туман скрадывает очертания.','Молочная мгла стоит стеной.','В тумане слышны только шаги.']},
+  snow:{n:'снег',i:'❄',dg:1,rg:.9,d:['Медленно падает снег.','Всё вокруг припорошено белым.','Морозно и тихо.']},
+  blizzard:{n:'метель',i:'🌪',dg:1.3,rg:.85,d:['Метель сбивает с ног.','Ветер швыряет снег в лицо.','Ни зги не видно.']},
+  heat:{n:'зной',i:'🔥',dg:1.1,rg:.95,d:['Солнце печёт нещадно.','Воздух дрожит от жара.','Душно, хоть выжимай.']}
 };
-
 const RACES = [
   {id:'human',name:'Человек',desc:'Универсал.',stats:{str:1,agi:1,int:1,cha:1,wil:1,lck:1}},
   {id:'elf',name:'Эльф',desc:'+Инт,+Лов,−Сил.',stats:{int:2,agi:2,str:-1,wil:1}},
@@ -405,143 +536,23 @@ const MOTIVATIONS = [
   {k:'mad',t:'спорит сам с собой'}
 ];
 
-/* ================= SPEECH STYLES ================= */
+/* ================= SPEECH (local fallback) ================= */
 const SPEECH = {
-  peasant:{
-    g:['Здорово, {p}.','Эй, {p}, чего надо?','Ох, {p}... дни-то тяжёлые.','Здрав будь, {p}.'],
-    t:['Урожай нынче {topic}.','Батрак я, {p}, мне бы хлеба да каши.','{rumor} Вот ведь дела-то.','Спина болит — работать не могу.'],
-    thx:['Спасибо, {p}, век не забуду!','Добро-то! Спасибо.','Вот это по-нашему.'],
-    ang:['Пошёл вон, {p}!','Не трожь меня, а то как дам!','Уходи подобру-поздорову!'],
-    fo:['Ой, {p}... я ж не барышня... *краснеет*','Хи-хи... ты славный, {p}.','Да ну тебя... *смущается*'],
-    fn:['Тьфу! Иди проспись, {p}.','Не до тебя, {p}.','Мне бы жениха с землёй, а не тебя.'],
-    ask:['А ты откуда будешь, {p}?','А сам-то чем живёшь?','Что, в бегах, али как?','А ты чей будешь-то?']
-  },
-  noble:{
-    g:['Мой почтительный поклон, {p}.','Рад вас видеть, {p}.','А, {p}. Приятная встреча.'],
-    t:['Положение дел, увы, {topic}.','Двор полон интриг, {p}. {rumor}','Честь семьи превыше всего, не находите?'],
-    thx:['Вы оказали услугу, {p}. Я в долгу.','Благодарю, {p}. Это благородно.'],
-    ang:['Извольте покинуть меня, {p}!','Ваша дерзость непростительна!'],
-    fo:['Вы умеете очаровать, {p}...','Моё сердце редко тает, но вы...'],
-    fn:['Фамильярность неуместна, {p}.','Вы забываетесь.'],
-    ask:['Позвольте спросить, {p} — откуда вы родом?','Вы, я вижу, не из простых. Кто ваш род?','Чем вы промышляете, {p}?']
-  },
-  ruler:{
-    g:['Говори, {p}. Мы слушаем.','Кто таков? А, {p}. Подойди.','{p}. Твоё имя нам знакомо.'],
-    t:['Держава наша {topic}.','Корона тяжела, {p}. {rumor}','Народ ждёт мудрости, {p}.'],
-    thx:['Корона помнит услуги, {p}.','Ты заслужил нашу милость.'],
-    ang:['Стража! Взять наглеца!','Ты смеешь, {p}?!'],
-    fo:['Дерзко... но трону не чужды страсти.','Ты играешь с огнём, {p}.'],
-    fn:['Держи себя в руках. Это трон, не трактир.'],
-    ask:['Чего ты ищешь при дворе, {p}?','Ты пришёл просить или предлагать?','Какое дело привело тебя к трону?']
-  },
-  merchant:{
-    g:['О, {p}! Заходи, всё по честной цене!','{p}, друг мой! Товар есть!','Деньги не спят, {p}.'],
-    t:['Торговля идёт {topic}.','{rumor} На этом можно заработать!','Спрос рождает предложение, {p}.'],
-    thx:['Вот это по-деловому! Спасибо!','Запишу в книгу добрых клиентов.'],
-    ang:['Вор! Караул! {p} грабит!','Пошёл прочь от товара!'],
-    fo:['А ты выгодная партия, {p}...','Сердце занято... но для тебя скидка.'],
-    fn:['Не мешай торговле, {p}.','Любовь любовью, товар по расписанию.'],
-    ask:['А что тебе по карману, {p}?','Может, что купить хочешь?','С чем пришёл, {p} — продать или купить?']
-  },
-  soldier:{
-    g:['Стой. Кто идёт? А, {p}. Проходи.','{p}. Порядок есть порядок.','Здорово, {p}. Служба идёт.'],
-    t:['Служба {topic}. Приказ есть приказ.','{rumor} Готовимся к худшему.','Клинок наточен, щит крепок.'],
-    thx:['Служу! Спасибо, {p}.','Запомню. Солдат слова не бросает.'],
-    ang:['Руки прочь! Ещё шаг — применю силу!','Ты задержан, {p}!'],
-    fo:['Устав не регламентирует... но я не против.','Ты мне нравишься. Только тс-с.'],
-    fn:['Отставить, {p}. Я на службе.'],
-    ask:['С какой целью в городе, {p}?','Ты не из беглых будешь?','Что-то ты зачастил сюда...']
-  },
-  guard:{
-    g:['Стой! Кто идёт? А, {p}. Проходи.','Именем закона! Что надо?','{p}. Стой, я тебя знаю?'],
-    t:['Порядок превыше всего.','{rumor} Слышал, беглый каторжник объявился.','Нынче тихо. Тьфу-тьфу.'],
-    thx:['Служба. Спасибо, {p}.','Запомню.'],
-    ang:['Стой! Ты арестован!','Именем короля, сдавайся!'],
-    fo:['Не по уставу... но ты мне нравишься.','Только тихо, {p}.'],
-    fn:['Не при исполнении, {p}.'],
-    ask:['Документы есть, {p}?','Зачем пожаловал в город?','Что-то ты мне не нравишься, {p}.']
-  },
-  priest:{
-    g:['Свет да пребудет с тобой, {p}.','Мир тебе, {p}.','Дитя моё, {p}. Что привело?'],
-    t:['Паства ропщет: {topic}.','{rumor} Молимся о мире.','Гордыня — корень зла, {p}.'],
-    thx:['Благодарю. Свет воздаст тебе.','Добро записано в Книге.'],
-    ang:['Одумайся! Тьма не спасёт!','Святотатство! Прочь!'],
-    fo:['Плотские чувства... но сердце не камень.','Я должен молиться об искушении...'],
-    fn:['Уйми страсти, {p}. Иди с миром.'],
-    ask:['Не тяготит ли душу грех, {p}?','Ты крещён в вере нашей?','О чём молишься по ночам, {p}?']
-  },
-  mage:{
-    g:['Хм? А, {p}. Ты нарушил концентрацию.','{p}. Любопытная аура.','Приветствую. Звёзды беспокойны.'],
-    t:['Потоки маны {topic}.','{rumor} Это неспроста.','Реальность тоньше, чем кажется.'],
-    thx:['Благодарю. Неожиданно приятно.','Ты помог исследованию. Я в долгу.'],
-    ang:['Не трогай артефакты! Испепелю!','Прочь, невежда!'],
-    fo:['Сердечная резонанция... интересно.','Ты смутил мой разум... приятно.'],
-    fn:['Мои чувства заняты наукой.'],
-    ask:['Ты чувствуешь магию вокруг, {p}?','Ты не из Ордена? Откуда знание?','Сколько тебе лет, {p}? Судя по ауре...']
-  },
-  thief:{
-    g:['Тс-с, {p}. Не шуми. Чё надо?','О, {p}. Свои?','Смотри по сторонам. Тут уши.'],
-    t:['Дела идут {topic}.','{rumor} Скоро будет работа.','Стража нынче злая. Не попадись.'],
-    thx:['Тебе — верну, {p}.','Своих не забываем.'],
-    ang:['Шухер! {p} крыса!','Не пали контору, а то зарежу!'],
-    fo:['Опасная натура... мне нравится.','Крадёшь сердца? Профессионал.'],
-    fn:['Не до того, {p}. Дела.'],
-    ask:['Ты за делом или так, поглазеть?','На дело пойдёшь, {p}? Доля честная.','Ты где промышляешь, {p}?']
-  },
-  bard:{
-    g:['О, {p}! Муза шепчет твоё имя!','Слушай, я сложил куплет!','{p}! Герой моей баллады?'],
-    t:['В песнях поют: {topic}.','{rumor} Отличная строфа!','Мир — сцена, мы — актёры.'],
-    thx:['Спасибо! Ты войдёшь в песню!','Щедрость — сестра таланта!'],
-    ang:['Диссонанс! Уйди, ты портишь мелодию!','Твоя душа глуха!'],
-    fo:['Ты — припев моей песни...','Дуэт сердец! Ах!'],
-    fn:['Эта песня не для тебя.'],
-    ask:['А что ты за герой будешь, {p}?','Спой со мной, {p}?','Твоя история — для баллады?']
-  },
-  beggar:{
-    g:['Подайте, Христа ради...','Копеечку, {p}...','Монетку, добрый человек...'],
-    t:['Видел я, как казначей крадёт.','Война всех разорила.','Были и у меня деньги, были...'],
-    thx:['О, спасибо! Благослови тебя Бог!','Вот это по-христиански.'],
-    ang:['Пошёл ты!','Не твоего ума дело!'],
-    fo:['Хи-хи... я не по этой части.','Ты добрый, {p}.'],
-    fn:['Некогда, {p}.'],
-    ask:['А у тебя есть хоть монетка, {p}?','Ты сам-то не бедствуешь?','Откуда идёшь, {p}?']
-  },
-  vampire:{
-    g:['Смертный...','Кровь твоя пахнет сладко.','Ты забрёл не туда.'],
-    t:['Века не меняют ничего.','Я помню времена до твоей прабабки.','Смерть — это скучно.'],
-    thx:['Забавно. Благодарю.','Ты удивил меня, смертный.'],
-    ang:['Ты пожалеешь!','Я выпью тебя до дна!'],
-    fo:['О, редкий гость. Заходи, здесь уютно.','Ты мне нравишься. Не бойся, я не кусаюсь... часто.'],
-    fn:['Я старше твоих чувств.'],
-    ask:['Ты боишься, {p}? Чувствую по пульсу.','Зачем пришёл, {p}? Или тебя привело любопытство?','Твоя кровь... откуда ты?']
-  },
-  orc:{
-    g:['Хрр. Ты кто такой?','Мясо само пришло.','Хочешь жить — говори.'],
-    t:['Война. Добыча. Кровь.','Много добычи в городах.','Наш вождь ведёт нас.'],
-    thx:['Хм. Ладно.','Хорошо.'],
-    ang:['Ты умрёшь!','Кровь! Кровь!'],
-    fo:['Хрр... забавно.','Сильная кровь. Нравится.'],
-    fn:['Не сейчас. Не до тебя.'],
-    ask:['Ты силён? Драться умеешь?']
-  },
-  child:{
-    g:['Ой, дядя {p}!','Ты кто? {p}? Хи-хи!','Смотри, что я нашёл!'],
-    t:['Я вырасту и стану героем!','Мама говорит, {topic}.'],
-    thx:['Ура! Спасибо, {p}!','Ты добрый!'],
-    ang:['Мама!! Этот {p} плохой!','Уйди, злой!'],
-    fo:['Фу, целоваться! Гадость!','Хи-хи, ты смешной.'],
-    fn:['Я скажу маме!'],
-    ask:['А ты видел дракона? Я почти!','Ты играть умеешь?']
-  },
-  default:{
-    g:['Здравствуй.','Что надо?'],
-    t:['Так, ничего особенного.','{rumor}'],
-    thx:['Спасибо.'],
-    ang:['Уходи!'],
-    fo:['Не сейчас.'],
-    fn:['Не до тебя.'],
-    ask:['А ты кто будешь?']
-  }
+  peasant:{g:['Здорово, {p}.','Эй, {p}, чего надо?','Ох, {p}... дни-то тяжёлые.','Здрав будь, {p}.'],t:['Урожай нынче {topic}.','Батрак я, {p}, мне бы хлеба да каши.','{rumor} Вот ведь дела-то.','Спина болит — работать не могу.'],thx:['Спасибо, {p}, век не забуду!','Добро-то! Спасибо.','Вот это по-нашему.'],ang:['Пошёл вон, {p}!','Не трожь меня, а то как дам!','Уходи подобру-поздорову!'],fo:['Ой, {p}... я ж не барышня... *краснеет*','Хи-хи... ты славный, {p}.'],fn:['Тьфу! Иди проспись, {p}.','Не до тебя, {p}.'],ask:['А ты откуда будешь, {p}?','А сам-то чем живёшь?','Что, в бегах, али как?']},
+  noble:{g:['Мой почтительный поклон, {p}.','Рад вас видеть, {p}.','А, {p}. Приятная встреча.'],t:['Положение дел, увы, {topic}.','Двор полон интриг, {p}. {rumor}','Честь семьи превыше всего, не находите?'],thx:['Вы оказали услугу, {p}. Я в долгу.','Благодарю, {p}. Это благородно.'],ang:['Извольте покинуть меня, {p}!','Ваша дерзость непростительна!'],fo:['Вы умеете очаровать, {p}...','Моё сердце редко тает, но вы...'],fn:['Фамильярность неуместна, {p}.','Вы забываетесь.'],ask:['Позвольте спросить, {p} — откуда вы родом?','Вы, я вижу, не из простых. Кто ваш род?']},
+  ruler:{g:['Говори, {p}. Мы слушаем.','Кто таков? А, {p}. Подойди.','{p}. Твоё имя нам знакомо.'],t:['Держава наша {topic}.','Корона тяжела, {p}. {rumor}','Народ ждёт мудрости, {p}.'],thx:['Корона помнит услуги, {p}.','Ты заслужил нашу милость.'],ang:['Стража! Взять наглеца!','Ты смеешь, {p}?!'],fo:['Дерзко... но трону не чужды страсти.','Ты играешь с огнём, {p}.'],fn:['Держи себя в руках. Это трон, не трактир.'],ask:['Чего ты ищешь при дворе, {p}?','Ты пришёл просить или предлагать?']},
+  merchant:{g:['О, {p}! Заходи, всё по честной цене!','{p}, друг мой! Товар есть!','Деньги не спят, {p}.'],t:['Торговля идёт {topic}.','{rumor} На этом можно заработать!','Спрос рождает предложение, {p}.'],thx:['Вот это по-деловому! Спасибо!','Запишу в книгу добрых клиентов.'],ang:['Вор! Караул! {p} грабит!','Пошёл прочь от товара!'],fo:['А ты выгодная партия, {p}...','Сердце занято... но для тебя скидка.'],fn:['Не мешай торговле, {p}.','Любовь любовью, товар по расписанию.'],ask:['А что тебе по карману, {p}?','Может, что купить хочешь?']},
+  soldier:{g:['Стой. Кто идёт? А, {p}. Проходи.','{p}. Порядок есть порядок.','Здорово, {p}. Служба идёт.'],t:['Служба {topic}. Приказ есть приказ.','{rumor} Готовимся к худшему.','Клинок наточен, щит крепок.'],thx:['Служу! Спасибо, {p}.','Запомню. Солдат слова не бросает.'],ang:['Руки прочь! Ещё шаг — применю силу!','Ты задержан, {p}!'],fo:['Устав не регламентирует... но я не против.','Ты мне нравишься. Только тс-с.'],fn:['Отставить, {p}. Я на службе.'],ask:['С какой целью в городе, {p}?','Ты не из беглых будешь?']},
+  guard:{g:['Стой! Кто идёт? А, {p}. Проходи.','Именем закона! Что надо?','{p}. Стой, я тебя знаю?'],t:['Порядок превыше всего.','{rumor} Слышал, беглый каторжник объявился.','Нынче тихо. Тьфу-тьфу.'],thx:['Служба. Спасибо, {p}.','Запомню.'],ang:['Стой! Ты арестован!','Именем короля, сдавайся!'],fo:['Не по уставу... но ты мне нравишься.','Только тихо, {p}.'],fn:['Не при исполнении, {p}.'],ask:['Документы есть, {p}?','Зачем пожаловал в город?']},
+  priest:{g:['Свет да пребудет с тобой, {p}.','Мир тебе, {p}.','Дитя моё, {p}. Что привело?'],t:['Паства ропщет: {topic}.','{rumor} Молимся о мире.','Гордыня — корень зла, {p}.'],thx:['Благодарю. Свет воздаст тебе.','Добро записано в Книге.'],ang:['Одумайся! Тьма не спасёт!','Святотатство! Прочь!'],fo:['Плотские чувства... но сердце не камень.','Я должен молиться об искушении...'],fn:['Уйми страсти, {p}. Иди с миром.'],ask:['Не тяготит ли душу грех, {p}?','Ты крещён в вере нашей?']},
+  mage:{g:['Хм? А, {p}. Ты нарушил концентрацию.','{p}. Любопытная аура.','Приветствую. Звёзды беспокойны.'],t:['Потоки маны {topic}.','{rumor} Это неспроста.','Реальность тоньше, чем кажется.'],thx:['Благодарю. Неожиданно приятно.','Ты помог исследованию. Я в долгу.'],ang:['Не трогай артефакты! Испепелю!','Прочь, невежда!'],fo:['Сердечная резонанция... интересно.','Ты смутил мой разум... приятно.'],fn:['Мои чувства заняты наукой.'],ask:['Ты чувствуешь магию вокруг, {p}?','Сколько тебе лет, {p}? Судя по ауре...']},
+  thief:{g:['Тс-с, {p}. Не шуми. Чё надо?','О, {p}. Свои?','Смотри по сторонам. Тут уши.'],t:['Дела идут {topic}.','{rumor} Скоро будет работа.','Стража нынче злая. Не попадись.'],thx:['Тебе — верну, {p}.','Своих не забываем.'],ang:['Шухер! {p} крыса!','Не пали контору, а то зарежу!'],fo:['Опасная натура... мне нравится.','Крадёшь сердца? Профессионал.'],fn:['Не до того, {p}. Дела.'],ask:['Ты за делом или так, поглазеть?','На дело пойдёшь, {p}? Доля честная.']},
+  bard:{g:['О, {p}! Муза шепчет твоё имя!','Слушай, я сложил куплет!','{p}! Герой моей баллады?'],t:['В песнях поют: {topic}.','{rumor} Отличная строфа!','Мир — сцена, мы — актёры.'],thx:['Спасибо! Ты войдёшь в песню!','Щедрость — сестра таланта!'],ang:['Диссонанс! Уйди, ты портишь мелодию!','Твоя душа глуха!'],fo:['Ты — припев моей песни...','Дуэт сердец! Ах!'],fn:['Эта песня не для тебя.'],ask:['А что ты за герой будешь, {p}?','Спой со мной, {p}?']},
+  beggar:{g:['Подайте, Христа ради...','Копеечку, {p}...','Монетку, добрый человек...'],t:['Видел я, как казначей крадёт.','Война всех разорила.','Были и у меня деньги, были...'],thx:['О, спасибо! Благослови тебя Бог!','Вот это по-христиански.'],ang:['Пошёл ты!','Не твоего ума дело!'],fo:['Хи-хи... я не по этой части.','Ты добрый, {p}.'],fn:['Некогда, {p}.'],ask:['А у тебя есть хоть монетка, {p}?','Ты сам-то не бедствуешь?']},
+  vampire:{g:['Смертный...','Кровь твоя пахнет сладко.','Ты забрёл не туда.'],t:['Века не меняют ничего.','Я помню времена до твоей прабабки.','Смерть — это скучно.'],thx:['Забавно. Благодарю.','Ты удивил меня, смертный.'],ang:['Ты пожалеешь!','Я выпью тебя до дна!'],fo:['О, редкий гость. Заходи, здесь уютно.','Ты мне нравишься. Не бойся, я не кусаюсь... часто.'],fn:['Я старше твоих чувств.'],ask:['Ты боишься, {p}? Чувствую по пульсу.','Зачем пришёл, {p}?']},
+  orc:{g:['Хрр. Ты кто такой?','Мясо само пришло.','Хочешь жить — говори.'],t:['Война. Добыча. Кровь.','Много добычи в городах.','Наш вождь ведёт нас.'],thx:['Хм. Ладно.','Хорошо.'],ang:['Ты умрёшь!','Кровь! Кровь!'],fo:['Хрр... забавно.','Сильная кровь. Нравится.'],fn:['Не сейчас. Не до тебя.'],ask:['Ты силён? Драться умеешь?']},
+  child:{g:['Ой, дядя {p}!','Ты кто? {p}? Хи-хи!','Смотри, что я нашёл!'],t:['Я вырасту и стану героем!','Мама говорит, {topic}.'],thx:['Ура! Спасибо, {p}!','Ты добрый!'],ang:['Мама!! Этот {p} плохой!','Уйди, злой!'],fo:['Фу, целоваться! Гадость!','Хи-хи, ты смешной.'],fn:['Я скажу маме!'],ask:['А ты видел дракона? Я почти!','Ты играть умеешь?']},
+  default:{g:['Здравствуй.','Что надо?'],t:['Так, ничего особенного.','{rumor}'],thx:['Спасибо.'],ang:['Уходи!'],fo:['Не сейчас.'],fn:['Не до тебя.'],ask:['А ты кто будешь?']}
 };
 
 /* ================= STATE ================= */
@@ -595,9 +606,7 @@ function showScreen(id){
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   $('screen-'+id).classList.add('active');
 }
-function isTavernLoc(loc){
-  return ['capital','port','town','mine'].includes(loc.kind) && loc.state !== 'ruined';
-}
+function isTavernLoc(loc){ return ['capital','port','town','mine'].includes(loc.kind) && loc.state !== 'ruined'; }
 
 /* ================= NPC ================= */
 function makeNPC(opts = {}){
@@ -626,6 +635,7 @@ function makeNPC(opts = {}){
     mood: ri(-20,25),
     memory: [],
     recentReplies: [],
+    conversation: [],
     isRefugee: !!opts.isRefugee,
     fromLocation: opts.fromLocation || null
   };
@@ -653,7 +663,6 @@ function remember(npc, text){
   npc.memory.unshift(text);
   if(npc.memory.length > 6) npc.memory.pop();
 }
-
 function initWorld(){
   NPC_ID = 1;
   const npcs = [];
@@ -729,8 +738,7 @@ function makePlayer(o){
     inventory:(c.startItems||[]).slice(),
     equipment:{weapon:(c.startItems||[])[0]||null, armor:null},
     spouseId:null, childrenIds:[],
-    alive:true, level:1, xp:0,
-    shopHere:false
+    alive:true, level:1, xp:0
   };
 }
 function getTitles(p){
@@ -790,11 +798,7 @@ function addWorldEvent(text){
   game.world.history.unshift(text);
   if(game.world.history.length > 200) game.world.history.pop();
 }
-function travelDays(a,b){
-  return Math.max(1, Math.ceil(dist(a,b)/15));
-}
-
-/* ================= NPC KILL ================= */
+function travelDays(a,b){ return Math.max(1, Math.ceil(dist(a,b)/15)); }
 function killNPC(n, why){
   n.alive = false;
   if(n.isRuler){
@@ -826,7 +830,6 @@ function tickWorld(){
     if(age > 85) dc += .06;
     if(chance(dc)){ killNPC(n,'старость'); continue; }
     n.mood = clamp(n.mood + ri(-3,3), -100, 100);
-    // Role transitions
     if(n.role === 'peasant' && n.gold > 200 && chance(.05)){
       n.role = 'merchant';
       addWorldEvent(`Говорят, ${n.name} разбогател и открыл лавку.`);
@@ -849,7 +852,6 @@ function tickWorld(){
     else if(n.role==='beggar') n.gold = Math.max(0, n.gold-1);
     else n.gold += ri(-1,4);
   }
-  // Births
   for(const n of w.npcs){
     if(!n.alive || n.gender!=='f' || n.spouseId==null) continue;
     const sp = w.npcs.find(x=>x.id===n.spouseId);
@@ -863,7 +865,6 @@ function tickWorld(){
       if(chance(.25)) addWorldEvent(`В семье ${sp.firstName} ${sp.lastName} родился ребёнок — ${child.firstName}.`);
     }
   }
-  // Marriages
   const singles = w.npcs.filter(n=>n.alive && n.spouseId==null && n.ageMonths>=216 && n.ageMonths<=600 && n.role!=='vampire' && n.role!=='child' && n.role!=='orc');
   if(singles.length>4 && chance(.08)){
     const a = pick(singles);
@@ -874,7 +875,6 @@ function tickWorld(){
       if(chance(.3)) addWorldEvent(`Свадьба: ${a.name} и ${b.name}.`);
     }
   }
-  // Heroes
   for(const n of w.npcs){
     if(!n.alive || n.isHero || n.role==='vampire' || n.role==='orc') continue;
     n.renown += rnd(3)-1;
@@ -883,7 +883,6 @@ function tickWorld(){
       addWorldEvent(`Новый герой: ${n.name} (${roleName(n.role)}).`);
     }
   }
-  // Factions
   for(const f of w.factions){
     f.army = clamp(f.army + ri(-2,3), 10, 150);
     f.wealth = clamp(f.wealth + ri(-2,3), 10, 150);
@@ -892,7 +891,6 @@ function tickWorld(){
       f.relations[o.id] = clamp((f.relations[o.id]||0) + ri(-2,2), -100, 100);
     }
   }
-  // Orc war with everyone
   const orcF = w.factions.find(f=>f.id==='orcs');
   if(orcF){
     for(const o of w.factions){
@@ -904,19 +902,17 @@ function tickWorld(){
       }
     }
   }
-  // Other wars
   for(let i=0;i<w.factions.length;i++){
     for(let j=i+1;j<w.factions.length;j++){
       const a=w.factions[i], b=w.factions[j];
       if(a.atWarWith.includes(b.id)) continue;
-      if(a.id==='orcs' || b.id==='orcs') continue; // orcs handled above
+      if(a.id==='orcs' || b.id==='orcs') continue;
       if((a.relations[b.id]||0) < -45 && chance(.04)){
         a.atWarWith.push(b.id); b.atWarWith.push(a.id);
         addWorldEvent(`⚔ Война: ${a.name} объявляет войну ${b.name}!`);
       }
     }
   }
-  // Wars resolve
   for(const f of w.factions){
     for(const eid of f.atWarWith.slice()){
       if(f.id > eid) continue;
@@ -942,9 +938,7 @@ function tickWorld(){
         if(cap) cap.refugees = (cap.refugees||0)+refs.length;
         addWorldEvent(`Армия ${ (loser===f?e:f).name } разоряет ${t.name}. Беженцы бегут в ${cap?cap.name:'столицу'}.`);
       }
-      if(chance(.25)){
-        addWorldEvent(`⚔ ${f.name} и ${e.name} сражаются. Потери: ${fl}/${el}.`);
-      }
+      if(chance(.25)) addWorldEvent(`⚔ ${f.name} и ${e.name} сражаются. Потери: ${fl}/${el}.`);
       if((f.army<15 || e.army<15) && chance(.35)){
         f.atWarWith = f.atWarWith.filter(x=>x!==e.id);
         e.atWarWith = e.atWarWith.filter(x=>x!==f.id);
@@ -953,34 +947,23 @@ function tickWorld(){
       }
     }
   }
-  // Orc warband spawn (monthly)
   if(!game.warband || !game.warband.active){
     if(chance(.35)){
       const targets = game.world.locations.filter(l=> (l.kind==='town'||l.kind==='port'||l.kind==='capital') && l.state!=='ruined' && l.faction!=='orcs');
       if(targets.length){
         const t = pick(targets);
-        game.warband = {
-          locationId: 'orc_camp',
-          strength: ri(50,90),
-          targetId: t.id,
-          daysToArrival: ri(5,10),
-          active: true
-        };
+        game.warband = { locationId:'orc_camp', strength: ri(50,90), targetId:t.id, daysToArrival: ri(5,10), active:true };
         addWorldEvent(`Орочья орда выступила в поход на ${t.name}!`);
       }
     }
   }
-  // Prosperity
   for(const l of w.locations){
     const f = l.faction ? w.factions.find(x=>x.id===l.faction) : null;
     if(f && f.atWarWith.length) l.prosperity = Math.max(10, l.prosperity - ri(0,2));
     else l.prosperity = Math.min(95, l.prosperity + ri(0,2));
   }
-  // Wanted decay
   Object.keys(p.wanted).forEach(k=>{ p.wanted[k] = Math.max(0, p.wanted[k] - ri(2,5)); });
-  // Random event
   if(chance(.35)) randomWorldEvent();
-  // Player aging
   p.ageMonths++;
   const we = wth();
   if(p.sick<=0 && p.hunger<80) p.hp = Math.min(p.hpMax, p.hp + Math.round(we.rg));
@@ -1036,28 +1019,20 @@ function randomWorldEvent(){
 /* ================= DAILY TICK ================= */
 function dailyTick(){
   if(!game || !game.player.alive) return;
-  // Warband movement
   if(game.warband && game.warband.active){
     game.warband.daysToArrival--;
     const target = findLoc(game.warband.targetId);
-    if(!target || target.state === 'ruined'){
-      game.warband.active = false;
-      return;
-    }
+    if(!target || target.state === 'ruined'){ game.warband.active = false; return; }
     if(game.warband.daysToArrival === 2){
       const isHere = game.player.locationId === target.id;
       logLine(`⚠ Гонец принёс весть: орочья орда идёт на ${target.name}! Через 2 дня они будут у стен.`, 'event');
       if(!isHere) addWorldEvent(`Орочья орда подходит к ${target.name}.`);
     }
     if(game.warband.daysToArrival <= 0){
-      if(game.player.locationId === target.id){
-        startSiege();
-      } else {
-        resolveSiegeOutside(target);
-      }
+      if(game.player.locationId === target.id) startSiege();
+      else resolveSiegeOutside(target);
     }
   }
-  // NPC daily initiative
   if(!siegeState && !combatState) npcInitiative();
 }
 
@@ -1066,21 +1041,13 @@ function npcInitiative(){
   if(!game || !game.player.alive) return;
   const p = game.player, loc = currentLoc();
   const here = game.world.npcs.filter(n => n.alive && n.locationId === loc.id && n.id !== (dialogueState?dialogueState.npcId:null));
-  if(!here.length) return;
-  if(loc.state === 'ruined') return;
+  if(!here.length || loc.state === 'ruined') return;
   if(!chance(.45)) return;
-
   const npc = pick(here);
   const roll = Math.random();
   if(roll < .18){
-    // NPC approaches
-    const lines = [
-      `${npc.name} подходит к тебе. «${npcLine(npc, 'g')}»`,
-      `${npc.name} окликает тебя: «${npcLine(npc, 'g')}»`
-    ];
-    logLine(pick(lines), 'npc');
+    logLine(`${npc.name} подходит к тебе. «${npcLine(npc, 'g')}»`, 'npc');
   } else if(roll < .35){
-    // Ambient actions
     const actions = [
       `${npc.name} бранится с кем-то у лавки.`,
       `${npc.name} торопливо проходит мимо, пряча что-то под плащом.`,
@@ -1092,10 +1059,8 @@ function npcInitiative(){
     ];
     logLine(pick(actions), 'world');
   } else if(roll < .5 && npc.gold < 5){
-    // Beggar asks
-    logLine(`${npc.name} подходит, протягивая руку: «Подай, {p}, Христа ради...»`.replace(/\{p\}/g, p.name), 'npc');
+    logLine(`${npc.name} подходит, протягивая руку: «Подай, ${p.name}, Христа ради...»`, 'npc');
   } else if(roll < .62 && here.length >= 2){
-    // Interaction between two NPCs
     const npc2 = pick(here.filter(n => n.id !== npc.id));
     if(npc2){
       const interactions = [
@@ -1108,18 +1073,15 @@ function npcInitiative(){
       logLine(pick(interactions), 'world');
     }
   } else if(roll < .72 && here.length >= 2){
-    // Possible fight
     const npc2 = pick(here.filter(n => n.id !== npc.id));
     if(npc2 && chance(.3)){
       logLine(`${npc.name} и ${npc2.name} сцепляются в драке! Кто-то зовёт стражу.`, 'event');
-      // Could result in injury
       if(chance(.3)){
         const victim = chance(.5)?npc:npc2;
         victim.mood = clamp(victim.mood - 20, -100, 100);
       }
     }
   } else if(roll < .85){
-    // NPC does something notable — change role
     if(chance(.15)){
       const newRole = pick(['soldier', 'merchant', 'peasant', 'thief']);
       if(npc.role !== newRole && npc.role !== 'ruler' && npc.role !== 'orc'){
@@ -1137,7 +1099,6 @@ function npcInitiative(){
       logLine(pick(smallEvents), 'world');
     }
   }
-  // Check for NPC-on-NPC kills (rare)
   if(chance(.03) && here.length >= 2){
     const a = pick(here);
     const b = pick(here.filter(n => n.id !== a.id));
@@ -1157,7 +1118,6 @@ function resolveSiegeOutside(target){
   else if(chance(.5)) target.state = 'ruined';
   const npcsHere = w.npcs.filter(n=>n.alive && n.locationId===target.id);
   npcsHere.slice(0, 3).forEach(n=>{ if(chance(.5)) killNPC(n, 'осада'); });
-  // Refugees
   const cap = target.faction ? findLoc(w.factions.find(f=>f.id===target.faction)?.capital) : null;
   if(cap && cap.id !== target.id){
     const refs = npcsHere.filter(n=>n.alive).slice(0, 2);
@@ -1176,14 +1136,10 @@ function resolveSiegeOutside(target){
 }
 function startSiege(){
   const loc = currentLoc();
-  siegeState = {
-    locationId: loc.id,
-    warbandStrength: game.warband ? game.warband.strength : 70,
-    turns: 0
-  };
+  siegeState = { locationId: loc.id, warbandStrength: game.warband ? game.warband.strength : 70, turns: 0 };
   logHeader(`⚔ Осада ${loc.name}!`);
   logLine('Орочья орда у стен. Крики, рёв рогов, дым поднимается к небу. Ты внутри города.', 'siege');
-  logThink('Что ты делаешь? Пиши: сражаться, бежать, спрятаться, договориться');
+  logThink('Что ты делаешь? Пиши: сражаться, бежать, спрятаться' + (game.player.rep['orcs'] >= 30 ? ', договориться' : ''));
   sfx('warhorn');
   renderHUD();
 }
@@ -1194,7 +1150,6 @@ function handleSiegeInput(text){
   const loc = currentLoc();
   logLine(`Вы: «${text}»`, 'me');
   siegeState.turns++;
-
   if(hasAny(t, ['сраж','бороться','биться','защищ','драться','бой','оружие','меч','атака'])){
     logLine('Ты берёшь оружие и бросаешься в бой!', 'siege');
     sfx('warhorn');
@@ -1225,7 +1180,6 @@ function handleSiegeInput(text){
     if(chance(.55)){
       logLine('Ты прячешься в подвале. Сверху — топот, крики, звон. Но тебя не находят.', 'bad');
       scarLocation(loc.id, 'raid', `Город разорён орочьей ордой.`);
-      // Take small damage from the chaos
       p.hp = Math.max(1, p.hp - ri(2,5));
       endSiege();
     } else {
@@ -1258,23 +1212,18 @@ function handleSiegeInput(text){
   }
   logThink('Пиши: сражаться, бежать, спрятаться' + (p.rep['orcs']>=30 ? ', договориться' : ''));
 }
-function endSiege(){
-  siegeState = null;
-  renderHUD();
-}
+function endSiege(){ siegeState = null; renderHUD(); }
 function scarLocation(locId, kind, text){
   const loc = findLoc(locId);
   if(!loc) return;
   loc.scars.push({kind, text, year: game.year, month: game.month});
   if(loc.scars.length > 20) loc.scars.shift();
   addWorldEvent(`${loc.name}: ${text}`);
-  // Spread refugees
   if(kind === 'raid' || kind === 'fire' || kind === 'battle'){
     const neighbors = (loc.connections||[]).map(findLoc).filter(Boolean);
     for(const nb of neighbors){
       if(nb.state === 'ruined') continue;
-      const num = ri(1,3);
-      nb.refugees = (nb.refugees||0) + num;
+      nb.refugees = (nb.refugees||0) + ri(1,3);
     }
   }
   if(loc.state === 'intact') loc.state = 'damaged';
@@ -1288,8 +1237,7 @@ function advanceTime(){
   tickWeather();
   dailyTick();
   if(!game.player.alive) return;
-  if(siegeState) return; // Don't tick more while in siege - time will advance when player resolves
-
+  if(siegeState) return;
   const p = game.player;
   p.hunger = clamp(p.hunger+4, 0, 100);
   if(p.hunger===75) logLine('Живот сводит от голода. Неплохо бы поесть.', 'bad');
@@ -1327,13 +1275,9 @@ function describeLocation(loc){
   const w = wth();
   const stateStr = loc.state==='ruined' ? ' — пепелище' : loc.state==='damaged' ? ' — разорено' : '';
   logHeader(`━━━ ${loc.name} (${locKindName(loc.kind)}, ${dangerLabel(loc.danger)})${stateStr} ━━━`);
-  if(loc.state==='ruined'){
-    logLine('Здесь не осталось живого места. Обугленные стены, кости, вороны. Ветер гоняет пепел.', 'bad');
-  } else if(loc.state==='damaged'){
-    logLine(loc.desc + ' Следы недавней беды: обугленные стены, разбитые окна, настороженные взгляды.', 'info');
-  } else {
-    logLine(loc.desc, 'info');
-  }
+  if(loc.state==='ruined') logLine('Здесь не осталось живого места. Обугленные стены, кости, вороны. Ветер гоняет пепел.', 'bad');
+  else if(loc.state==='damaged') logLine(loc.desc + ' Следы недавней беды: обугленные стены, разбитые окна, настороженные взгляды.', 'info');
+  else logLine(loc.desc, 'info');
   logThink(`На улице ${w.n}. ${pick(w.d)}`);
   if(loc.refugees>0) logLine(`У дороги стоят палатки беженцев — ${loc.refugees} чел. Слышны детские голоса.`, 'npc');
   if(loc.burning>0) logLine('Город горит. Дым застилает небо.', 'bad');
@@ -1351,9 +1295,7 @@ function describeLocation(loc){
     const shown = shuffle(npcs).slice(0,6);
     const parts = shown.map(n=>`${n.firstName} ${n.lastName} (${roleName(n.role)}${n.isRefugee?', беженец':''})`);
     logLine('Здесь ты видишь: ' + parts.join(', ') + (npcs.length>shown.length ? ` и ещё ${npcs.length-shown.length} человек.` : '.'), 'npc');
-  } else {
-    logLine('Людей поблизости не видно.', 'info');
-  }
+  } else logLine('Людей поблизости не видно.', 'info');
   const roads = (loc.connections||[]).map(findLoc).filter(Boolean);
   if(roads.length){
     const parts = roads.map(nb=>{
@@ -1369,10 +1311,8 @@ function describeLocation(loc){
 function classifyIntent(text){
   const t = norm(text);
   if(!t) return {type:'empty'};
-
   if(hasAny(t, ['пока','прощай','до встречи','бывай','уйти','выйти','хватит','отстань','оставь меня'])) return {type:'farewell'};
   if(/^(привет|здравствуй|добрый день|добрый вечер|доброе утро|здорово|приветствую|хай|салют)$/.test(t)) return {type:'greet_standalone'};
-
   if(hasAny(t, ['осмотреться','осмотреть','оглядеться','что вокруг','что здесь','что тут','где я','рассмотреть','озираюсь','глянуть','осмотр'])) return {type:'look'};
   if(hasAny(t, ['персонаж','статы','характеристики','кто я','обо мне','мой статус','статус'])) return {type:'sheet'};
   if(hasAny(t, ['инвентарь','сумка','вещи','что у меня','мои вещи','рюкзак'])) return {type:'inventory'};
@@ -1380,45 +1320,33 @@ function classifyIntent(text){
   if(hasAny(t, ['спросить дорогу','дорогу спросить','как пройти','как добраться','куда идти','куда пойти'])) return {type:'ask_directions'};
   if(hasAny(t, ['хроники','история мира','летопись','что в мире'])) return {type:'history'};
   if(hasAny(t, ['помощь','справка','как играть','команды','что делать'])) return {type:'help'};
-
   if(hasAny(t, ['рецепт','что можно сделать','что создать'])) return {type:'recipes'};
   if(hasAny(t, ['создать','скрафтить','сварить','смастерить','изготовить','сделать','приготовить'])) return {type:'craft', raw:t};
   if(hasAny(t, ['собирать','собрать','поискать травы','добыть','накопать','нарубить','поохотиться','поискать руду'])) return {type:'gather'};
-
   if(hasAny(t, ['магазин','лавка','рынок','лавочник','торговля','торговать'])) return {type:'shop'};
   if(hasAny(t, ['купить','покупаю','приобрести'])) return {type:'buy', raw:t};
   if(hasAny(t, ['продать','продаю','сбыть'])) return {type:'sell', raw:t};
-
   if(hasAny(t, ['надеть','экипировать','вооружиться','взять в руки','облачиться'])) return {type:'equip', raw:t};
   if(hasAny(t, ['использовать','выпить','съесть','поесть','покушать','перекусить','применить','принять'])) return {type:'use_or_eat', raw:t};
   if(hasAny(t, ['хочу есть','хочу поесть','еда','голоден','голодна','проголодался'])) return {type:'use_or_eat', raw:'поесть'};
-
   if(hasAny(t, ['пить','выпить','напиться','бухать','заказать эль','заказать вино','кружку','пьян','накидаться'])) return {type:'drink'};
   if(hasAny(t, ['просидеть','посидеть','провести','потусить']) || /\b\d+\s*дн/.test(t)) return {type:'spend_days', raw:t};
-
   if(hasAny(t, ['отдохнуть','поспать','передохнуть','ночевать','прилечь','лечь спать','отдыхаю','переночевать'])) return {type:'rest'};
-  if(hasAny(t, ['работать','поработать','заработать','трудиться','ищу работу','наняться','подработка','поработать'])) return {type:'work'};
+  if(hasAny(t, ['работать','поработать','заработать','трудиться','ищу работу','наняться','подработка'])) return {type:'work'};
   if(hasAny(t, ['исследовать','обыскать','поискать','обследовать','побродить','бродить'])) return {type:'explore'};
   if(hasAny(t, ['молиться','помолиться','молитва','молюсь','поклониться'])) return {type:'pray'};
   if(hasAny(t, ['спеть','сыграть','выступить','станцевать','спою','играю','спой'])) return {type:'perform'};
-
   if(hasAny(t, ['украсть','краду','красть','стащить','обокрасть','обчистить','срезать кошелек','срезать кошель','спиздить','стырить'])) return {type:'steal', raw:t};
   if(hasAny(t, ['поджечь','сжечь','поджигаю','спалить','зажечь'])) return {type:'burn', raw:t};
   if(hasAny(t, ['атакую','нападаю','атаковать','напасть','убить','убиваю','бью','ударить','режу','стреляю','режь','бей'])) return {type:'attack', raw:t};
-
   if(hasAny(t, ['ждать','подождать','стою','сижу','пропустить день'])) return {type:'wait'};
-
   if(hasAny(t, ['иду в','идти в','пойду в','пойти в','пойду-ка в','отправиться в','еду в','еду к','двигаюсь в','в путь','иду по дороге','идти по дороге','иду на','пойду на','хочу в','хочу пойти в','хочу отправиться в'])) return {type:'travel', raw:t};
   for(const loc of game.world.locations){
     if(loc.id === game.player.locationId) continue;
     const ln = norm(loc.name);
-    if(t === ln || t === 'в '+ln || t === 'к '+ln || t.startsWith('идти '+ln) || t.startsWith('пойти '+ln)){
-      return {type:'travel_direct', locId:loc.id};
-    }
+    if(t === ln || t === 'в '+ln || t === 'к '+ln || t.startsWith('идти '+ln) || t.startsWith('пойти '+ln)) return {type:'travel_direct', locId:loc.id};
   }
-
   if(hasAny(t, ['поговорить','сказать','спросить','обратиться','окликнуть','подойти к','заговорить','пообщаться','поболтать'])) return {type:'talk', raw:t};
-
   return {type:'free', raw:t};
 }
 
@@ -1452,13 +1380,7 @@ function makeRumor(){
   const poor = w.locations.find(l=>l.prosperity<35);
   if(poor && chance(.3)) return `В ${poor.name} голодно. Цены взлетели.`;
   const hero = w.npcs.find(n=>n.isHero && n.alive);
-  return pick([
-    'Купцы жалуются: цены растут.',
-    hero ? `Герой ${hero.name} снова в деле.` : 'Говорят, скоро явится герой.',
-    'Старики вспоминают былые войны.',
-    'В руинах Мора по ночам горит свет.',
-    'Беженцы всё идут с юга.'
-  ]);
+  return pick(['Купцы жалуются: цены растут.', hero ? `Герой ${hero.name} снова в деле.` : 'Говорят, скоро явится герой.', 'Старики вспоминают былые войны.', 'В руинах Мора по ночам горит свет.', 'Беженцы всё идут с юга.']);
 }
 function npcLine(n, kind){
   const st = SPEECH[speechStyle(n)] || SPEECH.default;
@@ -1469,9 +1391,7 @@ function npcLine(n, kind){
   if(!n.recentReplies) n.recentReplies = [];
   n.recentReplies.push(s);
   if(n.recentReplies.length > 3) n.recentReplies.shift();
-  s = s.replace(/\{p\}/g, game.player.name)
-       .replace(/\{topic\}/g, topicPhrase())
-       .replace(/\{rumor\}/g, makeRumor());
+  s = s.replace(/\{p\}/g, game.player.name).replace(/\{topic\}/g, topicPhrase()).replace(/\{rumor\}/g, makeRumor());
   if(hasTrait(n,'drunkard') && chance(.3)) s += ' *ик*';
   if(hasTrait(n,'grumpy') && chance(.3)) s = 'Хм. ' + s;
   if(hasTrait(n,'merry') && chance(.25)) s += ' Хи-хи!';
@@ -1488,25 +1408,12 @@ function findNPCInLocation(query){
   const q = norm(query);
   if(!q) return null;
   const roleWords = {
-    ruler:['король','королева','правитель','монарх'],
-    merchant:['купец','торговец','лавочник'],
-    soldier:['солдат','воин','легионер'],
-    guard:['стражник','страж','гвардеец'],
-    smith:['кузнец'],
-    mage:['маг','волшебник'],
-    priest:['жрец','священник','монах'],
-    monk:['монах','жрец'],
-    thief:['вор','карманник'],
-    bard:['бард','певец'],
-    hunter:['охотник'],
-    innkeeper:['трактирщик','кабатчик'],
-    farmer:['фермер','крестьянин'],
-    miner:['шахтер','рудокоп'],
-    beggar:['нищий','попрошайка'],
-    child:['ребенок','дитя'],
-    vampire:['вампир'],
-    noble:['дворянин','аристократ'],
-    orc:['орк','орка']
+    ruler:['король','королева','правитель','монарх'],merchant:['купец','торговец','лавочник'],
+    soldier:['солдат','воин','легионер'],guard:['стражник','страж','гвардеец'],
+    smith:['кузнец'],mage:['маг','волшебник'],priest:['жрец','священник','монах'],monk:['монах','жрец'],
+    thief:['вор','карманник'],bard:['бард','певец'],hunter:['охотник'],innkeeper:['трактирщик','кабатчик'],
+    farmer:['фермер','крестьянин'],miner:['шахтер','рудокоп'],beggar:['нищий','попрошайка'],
+    child:['ребенок','дитя'],vampire:['вампир'],noble:['дворянин','аристократ'],orc:['орк','орка']
   };
   for(const n of here){
     if(q === norm(n.firstName) || q.includes(norm(n.firstName)) || q.includes(norm(n.lastName))) return n;
@@ -1515,9 +1422,7 @@ function findNPCInLocation(query){
     const rw = roleWords[n.role] || [roleName(n.role)];
     if(rw.some(w => q.includes(w))) return n;
   }
-  for(const n of here){
-    if(n.isRefugee && q.includes('бежен')) return n;
-  }
+  for(const n of here){ if(n.isRefugee && q.includes('бежен')) return n; }
   return null;
 }
 function startDialogue(npc){
@@ -1528,6 +1433,9 @@ function startDialogue(npc){
   logThink(`Ты замечаешь: ${npc.quirk}. Сейчас он ${emotionOf(npc)}.${known}`);
   const greeting = npcLine(npc, 'g');
   logLine(`${npc.name}: «${greeting}»`, 'npc');
+  if(!npc.conversation) npc.conversation = [];
+  npc.conversation.push({ who: 'npc', text: greeting });
+  if(npc.conversation.length > 20) npc.conversation = npc.conversation.slice(-20);
   renderHUD();
 }
 function endDialogue(silent){
@@ -1565,7 +1473,6 @@ function classifyDialogueIntent(text){
   if(t.endsWith('?') || /^(что|кто|где|когда|как|почему|зачем|сколько|какой|какая|какие|куда|откуда)\b/.test(t)) return 'question';
   return 'unknown';
 }
-
 function generateNPCReply(npc, intent, text){
   const p = game.player;
   const st = SPEECH[speechStyle(npc)] || SPEECH.default;
@@ -1576,21 +1483,13 @@ function generateNPCReply(npc, intent, text){
     const bs = npc.backstory ? npc.backstory.charAt(0).toUpperCase()+npc.backstory.slice(1)+'.' : '';
     reply = pick([`Я ${npc.name}. ${bs}`, `Зовут ${npc.name}. ${bs} А тебя как величать?`]);
   }
-  else if(intent === 'ask_life'){
-    reply = npcLine(npc, 't');
-    dialogueState.topic = 'life';
-  }
-  else if(intent === 'ask_rumor'){
-    const rumor = makeRumor();
-    reply = `Слыхал я... ${rumor} ` + (chance(.35)?pick(['Сам не видел, но люди болтают.','За что купил, за то и продаю.','Может, и врёт молва.']):'');
-    dialogueState.topic = 'rumor';
-  }
+  else if(intent === 'ask_life'){ reply = npcLine(npc, 't'); if(dialogueState) dialogueState.topic = 'life'; }
+  else if(intent === 'ask_rumor'){ reply = `Слыхал я... ${makeRumor()} ` + (chance(.35)?pick(['Сам не видел, но люди болтают.','За что купил, за то и продаю.','Может, и врёт молва.']):''); if(dialogueState) dialogueState.topic = 'rumor'; }
   else if(intent === 'ask_place'){
     const loc = currentLoc();
     const roads = (loc.connections||[]).map(findLoc).filter(Boolean);
     const rs = roads.map(r=>`${r.name} (${travelDays(loc,r)} дн.)`).join(', ');
     reply = `Ты сейчас в ${loc.name}. Дороги отсюда: ${rs||'ничего примечательного'}.`;
-    dialogueState.topic = 'place';
   }
   else if(intent === 'ask_who'){
     const ls = game.world.npcs.filter(n=>n.alive && n.locationId===p.locationId && n.id!==npc.id);
@@ -1600,47 +1499,35 @@ function generateNPCReply(npc, intent, text){
   else if(intent === 'ask_what'){
     if(npc.isRefugee){
       const src = findLoc(npc.fromLocation);
-      reply = pick([
-        `Я был(а) в ${src?src.name:'тех землях'}, когда всё началось. Огонь. Крики. Мы бежали.`,
-        'Они пришли ночью. Я успел(а) схватить только самое необходимое.',
-        'Сначала дым. Потом — тишина. Я до сих пор не знаю, кто там выжил.'
-      ]);
-    } else {
-      reply = pick(['Да так, всякое бывало.','Долгая история, приятель.','Не о чем особо говорить.','Живу, как могу.']);
-    }
+      reply = pick([`Я был(а) в ${src?src.name:'тех землях'}, когда всё началось. Огонь. Крики. Мы бежали.`, 'Они пришли ночью. Я успел(а) схватить только самое необходимое.', 'Сначала дым. Потом — тишина. Я до сих пор не знаю, кто там выжил.']);
+    } else reply = pick(['Да так, всякое бывало.','Долгая история, приятель.','Не о чем особо говорить.','Живу, как могу.']);
   }
   else if(intent === 'followup'){
-    if(dialogueState.topic === 'rumor') reply = makeRumor() + ' ' + pick(['Вот такие дела.','Больше не слышал.','Так говорят.']);
-    else if(dialogueState.topic === 'life') reply = `Что тут ещё скажешь... ${npc.backstory}. Да и ${pick(['годы берут своё','нынче времена не те','война всё портит'])}.`;
+    if(dialogueState && dialogueState.topic === 'rumor') reply = makeRumor() + ' ' + pick(['Вот такие дела.','Больше не слышал.','Так говорят.']);
+    else if(dialogueState && dialogueState.topic === 'life') reply = `Что тут ещё скажешь... ${npc.backstory}. Да и ${pick(['годы берут своё','нынче времена не те','война всё портит'])}.`;
     else reply = npcLine(npc, 't') + ' А ты что думаешь?';
   }
   else if(intent === 'ask_work'){
     const can = ['capital','port','town','mine'].includes(currentLoc().kind) && currentLoc().state!=='ruined';
-    if(can){
-      reply = pick(['Работа найдётся всегда. Ступай на рынок или в лавку — там спроси.','Есть работа. Не богатая, но на хлеб хватит. Попробуй поработать.','Да вот, руки нужны. Напиши «работать» — авось возьмут.']);
-    } else reply = 'В этой глуши работы отродясь не было.';
+    if(can) reply = pick(['Работа найдётся всегда. Ступай на рынок или в лавку — там спроси.','Есть работа. Не богатая, но на хлеб хватит. Попробуй поработать.','Да вот, руки нужны. Напиши «работать» — авось возьмут.']);
+    else reply = 'В этой глуши работы отродясь не было.';
   }
   else if(intent === 'ask_give'){
     const ok = chance(.2 + npc.relation/200 + (hasTrait(npc,'kind')?.25:0));
     if(ok && npc.gold>5){
-      const g = Math.min(npc.gold, ri(2,12));
-      npc.gold -= g; p.gold += g;
+      const g = Math.min(npc.gold, ri(2,12)); npc.gold -= g; p.gold += g;
       logLine(`Ты получаешь ${g} золота.`, 'good');
       reply = `Держи ${g} золота. Больше нет, не обессудь.`;
-    } else {
-      reply = pick(['У меня нет лишнего.','Не могу, сам на мели.','Золото не капает с неба.','Спроси у кого побогаче.']);
-    }
+    } else reply = pick(['У меня нет лишнего.','Не могу, сам на мели.','Золото не капает с неба.','Спроси у кого побогаче.']);
   }
   else if(intent === 'give_gift'){
-    if(p.gold < 5){ reply = 'Что это? У тебя пусто в карманах.'; }
+    if(p.gold < 5) reply = 'Что это? У тебя пусто в карманах.';
     else {
       p.gold -= 5;
       npc.relation = clamp(npc.relation + ri(8,15), -100, 100);
-      npc.mood += 20;
-      npc.love = clamp(npc.love + 5, 0, 100);
+      npc.mood += 20; npc.love = clamp(npc.love + 5, 0, 100);
       remember(npc, 'Ты дал мне золото.');
-      logLine('Ты отдаёшь 5 золота.', 'good');
-      sfx('coin');
+      logLine('Ты отдаёшь 5 золота.', 'good'); sfx('coin');
       reply = pick(['О, спасибо!','Благодарю.','Ты щедр(а).','Вот это по-нашему.']);
     }
   }
@@ -1648,7 +1535,6 @@ function generateNPCReply(npc, intent, text){
     if(npc.role !== 'merchant') reply = pick(['Я не торгую.','Я тебе не купец.','Товара у меня нет.']);
     else {
       reply = 'А, покупатель! Сейчас покажу товар.';
-      dialogueState.topic = 'trade';
       setTimeout(()=>{ if(dialogueState && dialogueState.npcId===npc.id){ endDialogue(true); showShopText(); } }, 600);
     }
   }
@@ -1659,142 +1545,205 @@ function generateNPCReply(npc, intent, text){
       npc.love = clamp(npc.love + ri(8,15), 0, 100);
       npc.mood += 15;
       reply = npcLine(npc, 'fo');
-      // Check other NPCs in location for jealousy
       const others = game.world.npcs.filter(n=>n.alive && n.locationId===p.locationId && n.id!==npc.id && n.love > 40 && n.id !== p.spouseId);
-      for(const other of others){
-        if(chance(.4)){
-          other.jealousy += ri(10,20);
-          logLine(`${other.name} замечает это и хмурится.`, 'npc');
-        }
-      }
+      for(const other of others){ if(chance(.4)){ other.jealousy += ri(10,20); logLine(`${other.name} замечает это и хмурится.`, 'npc'); } }
       if(npc.love > 60 && !npc.spouseId && !p.spouseId && npc.gender!==p.gender && chance(.4)){
-        npc.spouseId = p.spouseId || npc.id;
-        p.spouseId = npc.id;
+        npc.spouseId = p.spouseId || npc.id; p.spouseId = npc.id;
         logLine(`Вы сближаетесь. Кажется, между вами вспыхнуло чувство.`, 'event');
       }
-    } else {
-      npc.relation = clamp(npc.relation - 3, -100, 100);
-      reply = npcLine(npc, 'fn');
-    }
+    } else { npc.relation = clamp(npc.relation - 3, -100, 100); reply = npcLine(npc, 'fn'); }
   }
   else if(intent === 'praise'){
     const ok = chance(.5 + (hasTrait(npc,'kind')?.2:0) - (hasTrait(npc,'grumpy')?.2:0));
-    if(ok){
-      npc.relation = clamp(npc.relation + ri(3,7), -100, 100);
-      npc.mood += 10;
-      npc.love = clamp(npc.love + 3, 0, 100);
-      reply = pick(['О, благодарю!','Приятно слышать.','Ты умеешь говорить.','Спасибо на добром слове.']);
-    } else {
-      npc.relation = clamp(npc.relation - 2, -100, 100);
-      reply = pick(['Хм. Не льсти мне.','Подозрительно это.','Что тебе надо?']);
-    }
+    if(ok){ npc.relation = clamp(npc.relation + ri(3,7), -100, 100); npc.mood += 10; npc.love = clamp(npc.love + 3, 0, 100); reply = pick(['О, благодарю!','Приятно слышать.','Ты умеешь говорить.','Спасибо на добром слове.']); }
+    else { npc.relation = clamp(npc.relation - 2, -100, 100); reply = pick(['Хм. Не льсти мне.','Подозрительно это.','Что тебе надо?']); }
   }
   else if(intent === 'insult'){
     npc.relation = clamp(npc.relation - ri(10,25), -100, 100);
     npc.hate = clamp(npc.hate + ri(15,30), 0, 100);
     npc.love = Math.max(0, npc.love - ri(10,25));
-    npc.mood -= 30;
-    remember(npc, 'Ты оскорбил меня.');
-    const f = currentFaction();
-    if(f) p.wanted[f.id] = clamp((p.wanted[f.id]||0)+5, 0, 100);
+    npc.mood -= 30; remember(npc, 'Ты оскорбил меня.');
+    const f = currentFaction(); if(f) p.wanted[f.id] = clamp((p.wanted[f.id]||0)+5, 0, 100);
     if(chance(.35 + (hasTrait(npc,'hothead')?.3:0))){
       reply = pick(['Как ты смеешь!','Ты за это ответишь!','Стража! Сюда!']);
-      setTimeout(()=>{
-        if(dialogueState && dialogueState.npcId===npc.id){
-          endDialogue(true);
-          logLine(`${npc.name} бросается на тебя!`, 'bad');
-          startCombat({id:'npc_'+npc.id, name:npc.name, hp:16, atk:5, def:1, xp:12, gold:Math.min(npc.gold,20), kind:'human'}, npc.id);
-        }
-      }, 600);
+      setTimeout(()=>{ if(dialogueState && dialogueState.npcId===npc.id){ endDialogue(true); logLine(`${npc.name} бросается на тебя!`, 'bad'); startCombat({id:'npc_'+npc.id, name:npc.name, hp:16, atk:5, def:1, xp:12, gold:Math.min(npc.gold,20), kind:'human'}, npc.id); } }, 600);
     } else reply = npcLine(npc, 'ang');
   }
   else if(intent === 'threat'){
     const power = p.stats.str + p.skills.sword/3 + p.stats.cha/3;
     const resist = (hasTrait(npc,'brave')?15:5) + (hasTrait(npc,'shy')?-5:0) + (npc.role==='guard'?15:0) + rnd(10);
     if(power > resist){
-      npc.relation = clamp(npc.relation - 15, -100, 100);
-      npc.hate = clamp(npc.hate + 30, 0, 100);
-      npc.mood -= 20;
+      npc.relation = clamp(npc.relation - 15, -100, 100); npc.hate = clamp(npc.hate + 30, 0, 100); npc.mood -= 20;
       if(npc.gold>5){ const g=Math.min(npc.gold, ri(5,20)); npc.gold-=g; p.gold+=g; logLine(`Ты забрал ${g} золота.`, 'good'); }
-      const f = currentFaction();
-      if(f) p.wanted[f.id] = clamp((p.wanted[f.id]||0)+15, 0, 100);
+      const f = currentFaction(); if(f) p.wanted[f.id] = clamp((p.wanted[f.id]||0)+15, 0, 100);
       reply = pick(['Ладно, ладно! Только не бей!','Что тебе нужно?','Я сделаю, как скажешь.']);
     } else {
-      npc.mood -= 40;
-      npc.hate = clamp(npc.hate + 40, 0, 100);
-      npc.relation = clamp(npc.relation - 20, -100, 100);
-      const f = currentFaction();
-      if(f) p.wanted[f.id] = clamp((p.wanted[f.id]||0)+20, 0, 100);
+      npc.mood -= 40; npc.hate = clamp(npc.hate + 40, 0, 100); npc.relation = clamp(npc.relation - 20, -100, 100);
+      const f = currentFaction(); if(f) p.wanted[f.id] = clamp((p.wanted[f.id]||0)+20, 0, 100);
       if(chance(.5)){
         reply = pick(['Стража! Сюда!','Ты поплатишься!','Помогите!']);
-        setTimeout(()=>{
-          if(dialogueState && dialogueState.npcId===npc.id){
-            endDialogue(true);
-            startCombat({id:'npc_'+npc.id, name:npc.name, hp:18, atk:6, def:2, xp:15, gold:Math.min(npc.gold,25), kind:'human'}, npc.id);
-          }
-        }, 600);
+        setTimeout(()=>{ if(dialogueState && dialogueState.npcId===npc.id){ endDialogue(true); startCombat({id:'npc_'+npc.id, name:npc.name, hp:18, atk:6, def:2, xp:15, gold:Math.min(npc.gold,25), kind:'human'}, npc.id); } }, 600);
       } else reply = pick(['Ты мне не страшен.','Попробуй.','Угрожаешь мне?']);
     }
   }
   else if(intent === 'attack'){
     reply = pick(['Ты пожалеешь!','Стража!','Стой!']);
-    const f = currentFaction();
-    if(f) p.wanted[f.id] = clamp((p.wanted[f.id]||0)+30, 0, 100);
+    const f = currentFaction(); if(f) p.wanted[f.id] = clamp((p.wanted[f.id]||0)+30, 0, 100);
     remember(npc, 'Ты напал на меня.');
-    setTimeout(()=>{
-      if(dialogueState && dialogueState.npcId===npc.id){
-        endDialogue(true);
-        startCombat({id:'npc_'+npc.id, name:npc.name, hp:18, atk:6, def:2, xp:15, gold:Math.min(npc.gold,25), kind:'human'}, npc.id);
-      }
-    }, 500);
+    setTimeout(()=>{ if(dialogueState && dialogueState.npcId===npc.id){ endDialogue(true); startCombat({id:'npc_'+npc.id, name:npc.name, hp:18, atk:6, def:2, xp:15, gold:Math.min(npc.gold,25), kind:'human'}, npc.id); } }, 500);
   }
   else if(intent === 'help'){
-    if(hasTrait(npc,'kind') && npc.relation>10){
-      const g = ri(2,8); p.gold += g; logLine(`Ты получаешь ${g} золота.`, 'good');
-      reply = `Помогу. Вот ${g} золота — держи.`;
-    } else reply = pick(['Ничем не могу помочь.','Сам не богат.','Попробуй в другом месте.','Спроси у стражника.']);
+    if(hasTrait(npc,'kind') && npc.relation>10){ const g = ri(2,8); p.gold += g; logLine(`Ты получаешь ${g} золота.`, 'good'); reply = `Помогу. Вот ${g} золота — держи.`; }
+    else reply = pick(['Ничем не могу помочь.','Сам не богат.','Попробуй в другом месте.','Спроси у стражника.']);
   }
   else if(intent === 'apology'){
     npc.relation = clamp(npc.relation + ri(2,5), -100, 100);
     npc.hate = Math.max(0, npc.hate - ri(5,15));
     reply = pick(['Ладно, забыли.','Не держу зла.','Ну хорошо.']);
   }
-  else if(intent === 'question'){
-    reply = pick(['А сам как думаешь?','Не знаю.','Тёмное дело.','Не по моей части.','Мне неведомо.','Откуда мне знать?']);
-  }
-  else {
-    reply = pick(['Что?','Не понял.','О чём ты?','Говори понятнее.','Хм...']);
-  }
+  else if(intent === 'question') reply = pick(['А сам как думаешь?','Не знаю.','Тёмное дело.','Не по моей части.','Мне неведомо.','Откуда мне знать?']);
+  else reply = pick(['Что?','Не понял.','О чём ты?','Говори понятнее.','Хм...']);
   if(!['greet','ask_life','ask_name','farewell'].includes(intent) && chance(.3)){
     const askPool = st.ask;
-    if(askPool && askPool.length){
-      reply += ' ' + pick(askPool).replace(/\{p\}/g, p.name);
-    }
+    if(askPool && askPool.length) reply += ' ' + pick(askPool).replace(/\{p\}/g, p.name);
   }
   return reply;
 }
 
-function handleDialogueInput(text){
+/* ================= AI PROMPTS ================= */
+function buildDialogueMessages(npc, playerText){
+  const p = game.player, loc = currentLoc(), w = wth();
+  const race = RACES.find(function(r){ return r.id === npc.raceId; }) || RACES[0];
+  const cls = CLASSES.find(function(c){ return c.id === npc.classId; }) || CLASSES[0];
+  const traitNames = (npc.traits || []).map(function(id){ const t = TRAITS.find(function(x){ return x.id === id; }); return t ? t.n : ''; }).filter(Boolean).join(', ') || 'без ярких черт';
+  const mot = MOTIVATIONS.find(function(m){ return m.k === npc.motivation; });
+  const memStr = (npc.memory && npc.memory.length) ? 'Ты помнишь о собеседнике: ' + npc.memory.slice(0, 3).join(' ') : '';
+  const fac = npc.factionId ? game.world.factions.find(function(f){ return f.id === npc.factionId; }) : null;
+  let worldLine = '';
+  if(fac && fac.atWarWith.length){
+    const e = game.world.factions.find(function(f){ return f.id === fac.atWarWith[0]; });
+    worldLine = 'Твоя страна воюет с ' + (e ? e.name : 'соседом') + '.';
+  }
+  if(game.warband && game.warband.active && game.warband.targetId === loc.id) worldLine += ' Орда орков идёт на город.';
+  const pRace = RACES.find(function(r){ return r.id === p.raceId; });
+  const pCls = CLASSES.find(function(c){ return c.id === p.classId; });
+  const pDesc = p.name + ' (' + (pRace ? pRace.name : '?') + ', ' + (pCls ? pCls.name : '?') + ')';
+  const att = npc.relation || 0;
+  const attLine = att > 30 ? 'Он тебе нравится' : (att < -30 ? 'Он тебя раздражает' : 'Ты относишься к нему нейтрально');
+  const loveLine = npc.love > 50 ? ' Ты к нему неравнодушен(на).' : '';
+  const hateLine = npc.hate > 50 ? ' Ты его ненавидишь.' : '';
+  const sys = 'Ты — ' + npc.name + ', ' + roleName(npc.role) + ', живёшь в мире Ами (средневековое фэнтези).\n' +
+    'Возраст: ' + Math.floor(npc.ageMonths / 12) + ' лет. Раса: ' + race.name + '. Класс: ' + cls.name + '.\n' +
+    'Характер: ' + traitNames + '.\n' +
+    'Причуда: ' + npc.quirk + '.\n' +
+    'Биография: ' + npc.backstory + '.\n' +
+    'Настроение сейчас: ' + emotionOf(npc) + '.\n' +
+    (mot ? 'Главная забота: ' + mot.t + '.\n' : '') +
+    (worldLine ? worldLine + '\n' : '') +
+    (memStr ? memStr + '\n' : '') +
+    'Отношение к собеседнику (' + pDesc + '): ' + attLine + ' (' + att + ').' + loveLine + hateLine + '\n\n' +
+    'Сейчас: ' + loc.name + ' (' + locKindName(loc.kind) + '), ' + MONTHS[game.month - 1] + ' ' + game.year + ', ' + w.n.toLowerCase() + '.\n\n' +
+    'ПРАВИЛА:\n' +
+    '- Отвечай КОРОТКО (1–2 предложения, максимум 3).\n' +
+    '- Говори от первого лица, в стиле своего класса: крестьянин простонародно («чаво», «ох, дела»), дворянин вычурно («сударь», «извольте»), король властно («мы слушаем», «говори, смертный»), вор сленгово («тс-с», «не гони волну»), жрец с молитвами («свет да пребудет»), маг заумно («адепт», «потоки маны»), бард с песнями, стражник официально («именем закона»), вампир холодно («смертный», «кровь пахнет сладко»), орк грубо («хрр», «мясо само пришло»).\n' +
+    '- Учитывай характер и настроение.\n' +
+    '- Если оскорбили — злись. Если угрожают — бойся или злись (по характеру). Если флиртуют — реагируй по характеру. Если хвалят — радуйся.\n' +
+    '- Если спрашивают о слухах — расскажи про войну/орков/пожар/мор/розыск.\n' +
+    '- Если о жизни — расскажи про биографию и/или заботу.\n' +
+    '- Если непонятный вопрос — удивись или переспроси по-своему.\n' +
+    '- Не пиши «Я ИИ», не отказывайся от роли, не используй эмодзи.\n' +
+    '- НИКОГДА не пиши реплики за собеседника, не добавляй «Он ответил:», «Вы сказали:». Только свою реплику.';
+  const msgs = [{ role: 'system', content: sys }];
+  if (npc.conversation && npc.conversation.length){
+    const recent = npc.conversation.slice(-10);
+    for (let i = 0; i < recent.length; i++){
+      const turn = recent[i];
+      msgs.push({ role: turn.who === 'player' ? 'user' : 'assistant', content: turn.text });
+    }
+  }
+  msgs.push({ role: 'user', content: playerText });
+  return msgs;
+}
+function buildActionPrompt(text){
+  const p = game.player, loc = currentLoc(), w = wth();
+  const rRace = RACES.find(function(r){ return r.id === p.raceId; });
+  const rCls = CLASSES.find(function(c){ return c.id === p.classId; });
+  let recentStr = '';
+  if (game.world.history && game.world.history.length) recentStr = game.world.history.slice(0, 3).join('\n');
+  return 'Ты — рассказчик текстовой RPG в мире Ами (средневековое фэнтези, без современности).\n' +
+    'Герой: ' + p.name + ' (' + (rRace ? rRace.name : '?') + ', ' + (rCls ? rCls.name : '?') + ', ' + Math.floor(p.ageMonths / 12) + ' лет). HP ' + Math.round(p.hp) + '/' + p.hpMax + ', золото ' + p.gold + '.\n' +
+    'Место: ' + loc.name + ' (' + locKindName(loc.kind) + ', ' + dangerLabel(loc.danger) + '). ' + loc.desc + '\n' +
+    'Погода: ' + w.n + '. Время: ' + MONTHS[game.month - 1] + ' ' + game.year + '.\n' +
+    (loc.state === 'ruined' ? 'Место в пепелище.\n' : '') +
+    (loc.burning > 0 ? 'Город горит.\n' : '') +
+    (loc.sick > 0 ? 'В городе мор.\n' : '') +
+    (loc.refugees > 0 ? 'У дороги беженцы: ' + loc.refugees + ' чел.\n' : '') +
+    (recentStr ? 'События в мире:\n' + recentStr + '\n' : '') +
+    '\nИгрок пытается: «' + text + '»\n\n' +
+    'Опиши результат КРАТКО (1–3 предложения). Стиль — сухой, атмосферный, как мастер настолки.\n' +
+    'Если действие нелепо — опиши комичный провал. Если невозможно — скажи почему.\n' +
+    'НЕ пиши «+5 золота», «HP −3» и прочие числа — только описание.\n' +
+    'Не используй эмодзи. Не добавляй префиксы вроде «Мастер:», «Ты:». Только само описание.';
+}
+
+async function handleDialogueInput(text){
   const npc = dialogueNPC();
   if(!npc || !npc.alive){ endDialogue(true); return; }
+  if(aiThinking){ logThink('Подожди, ' + npc.name + ' ещё думает...'); return; }
   logLine(`Вы: «${text}»`, 'me');
   const intent = classifyDialogueIntent(text);
-  dialogueState.turns++;
+  if(dialogueState) dialogueState.turns++;
   if(intent === 'farewell'){
     const line = pick(['Иди с миром.','До встречи.','Бывай.','Прощай, путник.']);
     logLine(`${npc.name}: «${line}»`, 'npc');
     endDialogue(false);
     return;
   }
-  const reply = generateNPCReply(npc, intent, text);
+  // Mechanical — всегда локально
+  const mechanicalIntents = ['insult','threat','attack','trade','ask_give','give_gift','flirt'];
+  if(mechanicalIntents.indexOf(intent) >= 0){
+    const reply = generateNPCReply(npc, intent, text);
+    if(reply) logLine(`${npc.name}: «${reply}»`, 'npc');
+    if(!npc.conversation) npc.conversation = [];
+    npc.conversation.push({ who: 'player', text: text });
+    npc.conversation.push({ who: 'npc', text: reply || '...' });
+    if(npc.conversation.length > 20) npc.conversation = npc.conversation.slice(-20);
+    renderHUD();
+    return;
+  }
+  // Try AI
+  let reply = null;
+  if(aiEnabledFor('dialogue')){
+    aiThinking = true;
+    const thinkEl = document.createElement('p');
+    thinkEl.className = 'thought';
+    thinkEl.textContent = '— ' + npc.name + ' думает...';
+    $('log').appendChild(thinkEl);
+    $('log').scrollTop = $('log').scrollHeight;
+    $('send').disabled = true;
+    try {
+      const msgs = buildDialogueMessages(npc, text);
+      reply = await callAI(msgs, { maxTokens: 220 });
+    } catch(e){
+      logThink('Нейросеть: ' + e.message + '. Отвечаю локально.');
+      reply = null;
+    }
+    if(thinkEl.parentNode) thinkEl.parentNode.removeChild(thinkEl);
+    $('send').disabled = false;
+    aiThinking = false;
+  }
+  if(!reply) reply = generateNPCReply(npc, intent, text);
   if(reply) logLine(`${npc.name}: «${reply}»`, 'npc');
-  // Check NPC hate to auto-attack
-  if(npc.hate > 70 && chance(.15)){
-    setTimeout(()=>{
-      if(dialogueState && dialogueState.npcId===npc.id){
+  if(!npc.conversation) npc.conversation = [];
+  npc.conversation.push({ who: 'player', text: text });
+  npc.conversation.push({ who: 'npc', text: reply || '...' });
+  if(npc.conversation.length > 20) npc.conversation = npc.conversation.slice(-20);
+  if(npc.hate > 70 && chance(0.15)){
+    setTimeout(function(){
+      if(dialogueState && dialogueState.npcId === npc.id){
         endDialogue(true);
         logLine(`${npc.name} не выдерживает и бросается на тебя!`, 'bad');
-        startCombat({id:'npc_'+npc.id, name:npc.name, hp:16, atk:6, def:2, xp:15, gold:Math.min(npc.gold,20), kind:'human'}, npc.id);
+        startCombat({ id: 'npc_' + npc.id, name: npc.name, hp: 16, atk: 6, def: 2, xp: 15, gold: Math.min(npc.gold, 20), kind: 'human' }, npc.id);
       }
     }, 800);
   }
@@ -1819,31 +1768,21 @@ function startCombat(enemy, npcId, isSiege){
   const scale = 1 + Math.floor(p.ageMonths/12/15)*.5;
   combatState = {
     enemy: Object.assign({}, enemy, {
-      hp: Math.round(enemy.hp*scale),
-      hpMax: Math.round(enemy.hp*scale),
-      atk: Math.round(enemy.atk*(.8+scale*.2)),
-      def: enemy.def,
-      xp: Math.round((enemy.xp||10)*scale),
-      gold: Math.round((enemy.gold||0)*scale),
-      npcId: npcId || null,
-      isSiege: !!isSiege
+      hp: Math.round(enemy.hp*scale), hpMax: Math.round(enemy.hp*scale),
+      atk: Math.round(enemy.atk*(.8+scale*.2)), def: enemy.def,
+      xp: Math.round((enemy.xp||10)*scale), gold: Math.round((enemy.gold||0)*scale),
+      npcId: npcId || null, isSiege: !!isSiege
     }),
-    turn: 1,
-    defending: false
+    turn: 1, defending: false
   };
   logHeader(`Бой: ${combatState.enemy.name}`);
-  const intro = pick([
-    `Внезапно перед тобой вырастает ${combatState.enemy.name}!`,
-    `${combatState.enemy.name[0].toUpperCase()+combatState.enemy.name.slice(1)} преграждает путь!`,
-    `На тебя нападает ${combatState.enemy.name}!`
-  ]);
+  const intro = pick([`Внезапно перед тобой вырастает ${combatState.enemy.name}!`, `${combatState.enemy.name[0].toUpperCase()+combatState.enemy.name.slice(1)} преграждает путь!`, `На тебя нападает ${combatState.enemy.name}!`]);
   logLine(intro, 'combat');
   logThink(`У противника ${combatState.enemy.hp} HP. Пиши: атака, удар, заклинание, зелье, защита, бежать.`);
   renderHUD();
 }
 function playerAtk(){ const p=game.player; return 4 + p.stats.str + (ITEMS[p.equipment.weapon]?.atk||0) + Math.floor(p.skills.sword/15); }
 function playerDef(){ const p=game.player; return 2 + p.stats.agi + (ITEMS[p.equipment.armor]?.def||0); }
-
 function handleCombatInput(text){
   if(!combatState) return;
   const t = norm(text);
@@ -1852,108 +1791,59 @@ function handleCombatInput(text){
   let actionTaken = false;
   if(hasAny(t, ['убежать','бежать','побег','отступить','свалить','спастись'])){
     const ok = chance(.4 + p.stats.agi/40);
-    if(ok){
-      logLine('Ты ловко разрываешь дистанцию и исчезаешь в переулках.', 'good');
-      endCombat(false);
-      return;
-    } else {
-      logLine('Побег не удался — враг перекрывает путь!', 'bad');
-      actionTaken = true;
-    }
+    if(ok){ logLine('Ты ловко разрываешь дистанцию и исчезаешь в переулках.', 'good'); endCombat(false); return; }
+    else { logLine('Побег не удался — враг перекрывает путь!', 'bad'); actionTaken = true; }
   } else if(hasAny(t, ['пощадить','отпустить','сдаюсь','переговоры','стоп'])){
-    if(e.kind==='human' && chance(.35)){
-      logLine(`${e.name} опускает оружие и отступает.`, 'good');
-      addRep(p, currentLoc().faction, 5);
-      endCombat(false);
-      return;
-    } else {
-      logLine(`${e.name} не желает слышать тебя.`, 'bad');
-      actionTaken = true;
-    }
+    if(e.kind==='human' && chance(.35)){ logLine(`${e.name} опускает оружие и отступает.`, 'good'); addRep(p, currentLoc().faction, 5); endCombat(false); return; }
+    else { logLine(`${e.name} не желает слышать тебя.`, 'bad'); actionTaken = true; }
   } else if(hasAny(t, ['защита','блок','уклон','прикрыться','защищаться'])){
-    combatState.defending = true;
-    logLine('Ты принимаешь защитную стойку, готовясь отразить удар.', 'combat');
-    actionTaken = true;
+    combatState.defending = true; logLine('Ты принимаешь защитную стойку, готовясь отразить удар.', 'combat'); actionTaken = true;
   } else if(hasAny(t, ['зелье','аптечка','использовать','выпить'])){
     const idx = p.inventory.findIndex(i=>ITEMS[i]?.type==='consumable');
     if(idx >= 0){
-      const itId = p.inventory.splice(idx,1)[0];
-      const it = ITEMS[itId];
-      if(it.heal){ p.hp = Math.min(p.hpMax, p.hp + it.heal); }
-      if(it.mana){ p.mp = Math.min(p.mpMax, p.mp + it.mana); }
-      if(it.food){ p.hunger = Math.max(0, p.hunger - it.food); }
-      logLine(`Ты используешь ${it.name}.`, 'good');
-      sfx('heal');
-      actionTaken = true;
-    } else {
-      logLine('У тебя нет подходящих зелий или еды!', 'bad');
-      return;
-    }
-  } else if(hasAny(t, ['магия','заклинание','огненный шар','файербол','колдую','чары','магией','кастани','колдуй','фаербол'])) {
+      const itId = p.inventory.splice(idx,1)[0]; const it = ITEMS[itId];
+      if(it.heal) p.hp = Math.min(p.hpMax, p.hp + it.heal);
+      if(it.mana) p.mp = Math.min(p.mpMax, p.mp + it.mana);
+      if(it.food) p.hunger = Math.max(0, p.hunger - it.food);
+      logLine(`Ты используешь ${it.name}.`, 'good'); sfx('heal'); actionTaken = true;
+    } else { logLine('У тебя нет подходящих зелий или еды!', 'bad'); return; }
+  } else if(hasAny(t, ['магия','заклинание','огненный шар','файербол','колдую','чары','магией','кастани','колдуй','фаербол'])){
     if(p.mp < 5){ logLine('Маны не хватает.', 'bad'); return; }
     p.mp -= 5;
     const dmg = Math.max(1, 6 + p.stats.int + Math.floor(p.skills.magic/10) + rnd(6) - Math.floor(e.def/2));
     e.hp = Math.max(0, e.hp - dmg);
     logLine(`Ты выпускаешь сгусток огня в ${e.name}. Тот отшатывается: −${dmg} HP (осталось ${e.hp}).`, 'combat');
-    sfx('fire');
-    actionTaken = true;
-  } else if(hasAny(t, ['атака','удар','бей','меч','руби','коло','стреля','режу','топор','кинжал','посох','лук','ударь'])) {
+    sfx('fire'); actionTaken = true;
+  } else if(hasAny(t, ['атака','удар','бей','меч','руби','коло','стреля','режу','топор','кинжал','посох','лук','ударь'])){
     const dmg = Math.max(1, playerAtk() + rnd(4) - e.def);
     e.hp = Math.max(0, e.hp - dmg);
     logLine(`Ты наносишь удар ${e.name}: −${dmg} HP (осталось ${e.hp}).`, 'combat');
-    sfx('hit');
-    actionTaken = true;
+    sfx('hit'); actionTaken = true;
   } else {
-    const creative = pick([
-      `Ты пытаешься сделать что-то неожиданное, но ${e.name} не даёт застать себя врасплох.`,
-      `Твой манёвр сбивает ${e.name} с толку, но без ощутимого вреда.`,
-      `${e.name} уворачивается от твоей уловки.`
-    ]);
-    logLine(creative, 'info');
-    actionTaken = true;
+    const creative = pick([`Ты пытаешься сделать что-то неожиданное, но ${e.name} не даёт застать себя врасплох.`, `Твой манёвр сбивает ${e.name} с толку, но без ощутимого вреда.`, `${e.name} уворачивается от твоей уловки.`]);
+    logLine(creative, 'info'); actionTaken = true;
   }
-
-  if(e.hp <= 0){
-    combatWin();
-    return;
-  }
-  if(actionTaken){
-    enemyTurn();
-  }
+  if(e.hp <= 0){ combatWin(); return; }
+  if(actionTaken) enemyTurn();
 }
 function enemyTurn(){
   if(!combatState) return;
   const p = game.player, e = combatState.enemy;
   let dmg = Math.max(1, e.atk + rnd(4) - playerDef());
-  if(combatState.defending){
-    dmg = Math.max(0, Math.floor(dmg/2));
-    combatState.defending = false;
-  }
+  if(combatState.defending){ dmg = Math.max(0, Math.floor(dmg/2)); combatState.defending = false; }
   p.hp = Math.max(0, p.hp - dmg);
   logLine(`${e.name} атакует тебя: −${dmg} HP (у тебя ${p.hp}/${p.hpMax}).`, 'bad');
   sfx('hurt');
-  if(p.hp <= 0){
-    logLine('Ты падаешь без сил...', 'bad');
-    endCombat(true, true);
-    return;
-  }
+  if(p.hp <= 0){ logLine('Ты падаешь без сил...', 'bad'); endCombat(true, true); return; }
   combatState.turn++;
   renderHUD();
 }
 function combatWin(){
   const p = game.player, e = combatState.enemy;
-  p.gold += e.gold;
-  p.skills.sword = Math.min(100, p.skills.sword + ri(1,3));
-  p.flags.kills++;
+  p.gold += e.gold; p.skills.sword = Math.min(100, p.skills.sword + ri(1,3)); p.flags.kills++;
   logLine(`Победа! ${e.name} повержен(а). Ты получаешь ${e.gold} золота и ${e.xp} опыта.`, 'good');
-  sfx('level');
-  gainXP(e.xp);
-  // If NPC was killed, mark dead
-  if(e.npcId){
-    const n = game.world.npcs.find(x=>x.id===e.npcId);
-    if(n) killNPC(n, 'бой');
-  }
-  // Siege victory?
+  sfx('level'); gainXP(e.xp);
+  if(e.npcId){ const n = game.world.npcs.find(x=>x.id===e.npcId); if(n) killNPC(n, 'бой'); }
   const wasSiege = e.isSiege;
   endCombat(false);
   if(wasSiege && siegeState){
@@ -1968,11 +1858,9 @@ function gainXP(amount){
   p.xp += amount;
   const needed = p.level*30;
   if(p.xp >= needed){
-    p.xp -= needed;
-    p.level++;
+    p.xp -= needed; p.level++;
     p.hpMax += 8; p.mpMax += 4;
-    p.hp = Math.min(p.hpMax, p.hp+8);
-    p.mp = Math.min(p.mpMax, p.mp+4);
+    p.hp = Math.min(p.hpMax, p.hp+8); p.mp = Math.min(p.mpMax, p.mp+4);
     logLine(`Ты чувствуешь, как становишься сильнее. Уровень ${p.level}!`, 'good');
     sfx('level');
   }
@@ -1983,7 +1871,6 @@ function endCombat(lost, died){
   if(died){ die('бой'); return; }
   if(lost){
     logLine('Ты сбежал(а) с поля боя.', 'info');
-    // If siege combat and player fled, city falls
     if(wasSiege && siegeState){
       const loc = currentLoc();
       const roads = (loc.connections||[]).map(findLoc).filter(Boolean).filter(l=>l.state!=='ruined');
@@ -1991,8 +1878,7 @@ function endCombat(lost, died){
         const newLoc = pick(roads);
         game.player.locationId = newLoc.id;
         scarLocation(loc.id, 'raid', 'Город разорён орочьей ордой.');
-        endSiege();
-        describeLocation(newLoc);
+        endSiege(); describeLocation(newLoc);
       }
     }
   }
@@ -2025,10 +1911,7 @@ function actInventory(){
 }
 function actMap(){
   const p = game.player;
-  if(!p.inventory.includes('map')){
-    logLine('У тебя нет карты. Ты плохо знаешь земли за пределами соседних дорог.', 'info');
-    return;
-  }
+  if(!p.inventory.includes('map')){ logLine('У тебя нет карты. Ты плохо знаешь земли за пределами соседних дорог.', 'info'); return; }
   logHeader('Карта земель Ами');
   const sorted = [...game.world.locations].sort((a,b)=>a.name.localeCompare(b.name));
   for(const loc of sorted){
@@ -2043,20 +1926,15 @@ function actMap(){
   }
 }
 function showShopText(){
-  const loc = currentLoc();
-  const p = game.player;
+  const loc = currentLoc(), p = game.player;
   if(loc.state==='ruined'){ logLine('Магазин сгорел, торговать некому.', 'info'); return; }
-  if(!['capital','port','town','mine'].includes(loc.kind)){
-    logLine('Магазинов здесь нет. Только глушь.', 'info');
-    return;
-  }
+  if(!['capital','port','town','mine'].includes(loc.kind)){ logLine('Магазинов здесь нет. Только глушь.', 'info'); return; }
   const fac = currentFaction();
   const warMult = fac && fac.atWarWith.length ? 1.35 : 1;
   logHeader('Лавка' + (warMult>1 ? ' (война: цены выше)' : ''));
   const goods = ['potion_heal','potion_mana','bread','fish','iron_sword','dagger','leather_armor','chain_mail','steel_sword','battle_axe','map','lockpick'];
   for(const id of goods){
-    const it = ITEMS[id];
-    if(!it) continue;
+    const it = ITEMS[id]; if(!it) continue;
     if(id==='map' && p.inventory.includes('map')) continue;
     const price = Math.round(it.price * warMult);
     logLine(`• ${it.name} — ${price} зол. (${it.desc || ''})`);
@@ -2065,16 +1943,10 @@ function showShopText(){
 }
 function actBuy(text){
   const loc = currentLoc();
-  if(loc.state==='ruined' || !['capital','port','town','mine'].includes(loc.kind)){
-    logLine('Здесь негде покупать.', 'info'); return;
-  }
-  const p = game.player;
-  const t = norm(text);
+  if(loc.state==='ruined' || !['capital','port','town','mine'].includes(loc.kind)){ logLine('Здесь негде покупать.', 'info'); return; }
+  const p = game.player, t = norm(text);
   let foundId = null;
-  for(const id of Object.keys(ITEMS)){
-    const nm = norm(ITEMS[id].name);
-    if(t.includes(nm)){ foundId=id; break; }
-  }
+  for(const id of Object.keys(ITEMS)){ if(t.includes(norm(ITEMS[id].name))){ foundId=id; break; } }
   if(!foundId){
     if(t.includes('лечен')||t.includes('хил')) foundId='potion_heal';
     else if(t.includes('ман')) foundId='potion_mana';
@@ -2088,21 +1960,14 @@ function actBuy(text){
   const warMult = fac && fac.atWarWith.length ? 1.35 : 1;
   const price = Math.round(it.price * warMult);
   if(p.gold < price){ logLine('Не хватает золота.', 'bad'); return; }
-  p.gold -= price;
-  p.inventory.push(foundId);
-  logLine(`Ты покупаешь ${it.name} за ${price} золота.`, 'good');
-  sfx('coin');
+  p.gold -= price; p.inventory.push(foundId);
+  logLine(`Ты покупаешь ${it.name} за ${price} золота.`, 'good'); sfx('coin');
   advanceTime();
 }
 function actSell(text){
-  const p = game.player;
-  const t = norm(text);
+  const p = game.player, t = norm(text);
   let foundId = null;
-  for(const id of p.inventory){
-    const it = ITEMS[id]; if(!it) continue;
-    const nm = norm(it.name);
-    if(t.includes(nm)){ foundId=id; break; }
-  }
+  for(const id of p.inventory){ const it = ITEMS[id]; if(!it) continue; if(t.includes(norm(it.name))){ foundId=id; break; } }
   if(!foundId){
     if(t.includes('зелье') && p.inventory.includes('potion_heal')) foundId='potion_heal';
     else if(t.includes('хлеб') && p.inventory.includes('bread')) foundId='bread';
@@ -2115,53 +1980,36 @@ function actSell(text){
   const price = Math.max(1, Math.floor(it.price * .4));
   p.inventory.splice(p.inventory.indexOf(foundId), 1);
   p.gold += price;
-  logLine(`Ты продаёшь ${it.name} за ${price} золота.`, 'good');
-  sfx('coin');
+  logLine(`Ты продаёшь ${it.name} за ${price} золота.`, 'good'); sfx('coin');
   advanceTime();
 }
 function actEquip(text){
-  const p = game.player;
-  const t = norm(text);
+  const p = game.player, t = norm(text);
   let foundId = null;
-  for(const id of p.inventory){
-    const it = ITEMS[id]; if(!it) continue;
-    if(t.includes(norm(it.name))){ foundId=id; break; }
-  }
+  for(const id of p.inventory){ const it = ITEMS[id]; if(!it) continue; if(t.includes(norm(it.name))){ foundId=id; break; } }
   if(!foundId){ logLine('Не нашёл такой вещи в сумке.', 'info'); return; }
   const it = ITEMS[foundId];
   if(it.type==='weapon'){
     if(p.equipment.weapon && p.equipment.weapon!==foundId) p.inventory.push(p.equipment.weapon);
-    p.equipment.weapon = foundId;
-    p.inventory.splice(p.inventory.indexOf(foundId), 1);
+    p.equipment.weapon = foundId; p.inventory.splice(p.inventory.indexOf(foundId), 1);
     logLine(`Ты берёшь в руки ${it.name}.`, 'good');
   } else if(it.type==='armor'){
     if(p.equipment.armor && p.equipment.armor!==foundId) p.inventory.push(p.equipment.armor);
-    p.equipment.armor = foundId;
-    p.inventory.splice(p.inventory.indexOf(foundId), 1);
+    p.equipment.armor = foundId; p.inventory.splice(p.inventory.indexOf(foundId), 1);
     logLine(`Ты надеваешь ${it.name}.`, 'good');
   } else logLine('Это нельзя надеть.', 'info');
 }
 function actUseOrEat(text){
-  const p = game.player;
-  const t = norm(text);
+  const p = game.player, t = norm(text);
   if(hasAny(t, ['есть','поесть','съесть','перекусить','покушать'])){
     const idx = p.inventory.findIndex(i=>ITEMS[i]?.food);
-    if(idx>=0){
-      const id = p.inventory.splice(idx,1)[0]; const it=ITEMS[id];
-      p.hunger = Math.max(0,p.hunger-it.food); p.hp = Math.min(p.hpMax,p.hp+it.heal);
-      logLine(`Ты съел(а) ${it.name}. Голод отступил.`, 'good');
-    } else if(p.gold>=2){
-      p.gold -= 2; p.hunger = Math.max(0,p.hunger-20); p.hp = Math.min(p.hpMax,p.hp+3);
-      logLine('Ты покупаешь еду за 2 золота и утоляешь голод.', 'good');
-    } else logLine('Нечего есть и не на что купить.', 'bad');
+    if(idx>=0){ const id = p.inventory.splice(idx,1)[0]; const it=ITEMS[id]; p.hunger = Math.max(0,p.hunger-it.food); p.hp = Math.min(p.hpMax,p.hp+it.heal); logLine(`Ты съел(а) ${it.name}. Голод отступил.`, 'good'); }
+    else if(p.gold>=2){ p.gold -= 2; p.hunger = Math.max(0,p.hunger-20); p.hp = Math.min(p.hpMax,p.hp+3); logLine('Ты покупаешь еду за 2 золота и утоляешь голод.', 'good'); }
+    else logLine('Нечего есть и не на что купить.', 'bad');
     advanceTime(); return;
   }
   let idx = -1;
-  for(let i=0;i<p.inventory.length;i++){
-    const it = ITEMS[p.inventory[i]];
-    if(!it) continue;
-    if(t.includes(norm(it.name))){ idx=i; break; }
-  }
+  for(let i=0;i<p.inventory.length;i++){ const it = ITEMS[p.inventory[i]]; if(!it) continue; if(t.includes(norm(it.name))){ idx=i; break; } }
   if(idx<0){
     if((t.includes('лечен')||t.includes('хил')) && p.inventory.includes('potion_heal')) idx=p.inventory.indexOf('potion_heal');
     else if(t.includes('ман') && p.inventory.includes('potion_mana')) idx=p.inventory.indexOf('potion_mana');
@@ -2185,9 +2033,7 @@ function actRest(){
 function actWork(){
   const p = game.player, loc = currentLoc();
   if(loc.state==='ruined'){ logLine('В пепелище работы нет.', 'bad'); return; }
-  if(!['capital','port','town','mine','forest','temple','ruins'].includes(loc.kind)){
-    logLine('В этой глуши работы нет.', 'info'); return;
-  }
+  if(!['capital','port','town','mine','forest','temple','ruins'].includes(loc.kind)){ logLine('В этой глуши работы нет.', 'info'); return; }
   let gold = 0, sk = 'craft', msg = 'Ты работаешь';
   if(loc.kind==='capital'||loc.kind==='port'){ gold=ri(3,8); sk='trade'; msg='Ты помогаешь с товаром на рынке'; }
   else if(loc.kind==='mine'){ gold=ri(4,9); sk='craft'; msg='Ты работаешь в забое'; }
@@ -2199,8 +2045,7 @@ function actWork(){
   p.gold += gold;
   p.skills[sk] = Math.min(100, p.skills[sk]+ri(1,2));
   p.hp = Math.max(1, p.hp-ri(0,2));
-  logLine(`${msg}. Ты получаешь ${gold} золота и небольшой опыт.`, 'good');
-  sfx('coin');
+  logLine(`${msg}. Ты получаешь ${gold} золота и небольшой опыт.`, 'good'); sfx('coin');
   advanceTime();
 }
 function actExplore(){
@@ -2208,17 +2053,10 @@ function actExplore(){
   if(loc.state==='ruined'){ logLine('Ты бродишь по пепелищу. Только кости и вороны.', 'info'); advanceTime(); return; }
   logLine(`Ты внимательно исследуешь ${loc.name}...`, 'info');
   const w = wth();
-  if(chance(loc.danger*.06*w.dg)){
-    triggerEncounter();
-  } else if(chance(.2)){
-    const gold = ri(2,12) + loc.danger*2;
-    p.gold += gold;
-    logLine(`Ты находишь ${gold} золота.`, 'good'); sfx('coin');
-  } else if(chance(.15)){
-    logLine(pick(['Ты замечаешь старые следы.','Ветер приносит странный запах.','На камне выбит полустёртый знак.','Птица долго кружит над крышей.']), 'info');
-  } else {
-    logLine(pick(['Ничего примечательного.','Тихо.','Словно место вымерло.']), 'info');
-  }
+  if(chance(loc.danger*.06*w.dg)) triggerEncounter();
+  else if(chance(.2)){ const gold = ri(2,12) + loc.danger*2; p.gold += gold; logLine(`Ты находишь ${gold} золота.`, 'good'); sfx('coin'); }
+  else if(chance(.15)){ logLine(pick(['Ты замечаешь старые следы.','Ветер приносит странный запах.','На камне выбит полустёртый знак.','Птица долго кружит над крышей.']), 'info'); }
+  else logLine(pick(['Ничего примечательного.','Тихо.','Словно место вымерло.']), 'info');
   advanceTime();
 }
 function actPray(){
@@ -2231,12 +2069,9 @@ function actPray(){
 }
 function actPerform(){
   const p = game.player, loc = currentLoc();
-  if(loc.state==='ruined' || ['forest','mountains','swamp','wastes','desert','ruins','wasteland'].includes(loc.kind)){
-    logLine('Публики здесь нет. Только ветер.', 'info'); advanceTime(); return;
-  }
+  if(loc.state==='ruined' || ['forest','mountains','swamp','wastes','desert','ruins','wasteland'].includes(loc.kind)){ logLine('Публики здесь нет. Только ветер.', 'info'); advanceTime(); return; }
   const gold = 1 + Math.floor(p.stats.cha/3) + rnd(5);
-  p.gold += gold;
-  p.skills.charm = Math.min(100, p.skills.charm+1);
+  p.gold += gold; p.skills.charm = Math.min(100, p.skills.charm+1);
   logLine(`Ты выступаешь перед прохожими. Тебе бросают ${gold} золота.`, 'good');
   sfx('coin'); advanceTime();
 }
@@ -2248,8 +2083,7 @@ function actSteal(text){
   const f = currentFaction();
   if(success){
     const gold = ri(5,25) + loc.danger*2;
-    p.gold += gold;
-    p.skills.stealth = Math.min(100, p.skills.stealth+ri(1,2));
+    p.gold += gold; p.skills.stealth = Math.min(100, p.skills.stealth+ri(1,2));
     if(f) p.wanted[f.id] = clamp((p.wanted[f.id]||0)+5, 0, 100);
     logLine(`Ты ловко срезаешь кошель и получаешь ${gold} золота.`, 'good');
     if(target) remember(target, 'Ты украл у меня кошель!');
@@ -2269,16 +2103,13 @@ function actBurn(text){
     logLine('Ты подносишь огонь — пламя вспыхивает и перекидывается на постройки.', 'good');
     if(f) p.wanted[f.id] = clamp((p.wanted[f.id]||0)+40, 0, 100);
     p.hp = Math.max(1, p.hp - ri(2,6));
-    loc.burning = ri(3,6);
-    loc.prosperity = Math.max(10, loc.prosperity - ri(5,12));
+    loc.burning = ri(3,6); loc.prosperity = Math.max(10, loc.prosperity - ri(5,12));
     if(loc.state==='intact') loc.state='damaged';
     else if(chance(.25)) loc.state='ruined';
     scarLocation(loc.id, 'fire', `Поджог в ${loc.name}!`);
     sfx('fire');
     if(chance(.4)) startCombat(pickEnemyPool(loc));
-  } else {
-    logLine('Огонь не разгорается.', 'bad');
-  }
+  } else logLine('Огонь не разгорается.', 'bad');
   advanceTime();
 }
 function actAttack(text){
@@ -2287,18 +2118,10 @@ function actAttack(text){
   const target = findNPCInLocation(t);
   const f = currentFaction();
   if(f) p.wanted[f.id] = clamp((p.wanted[f.id]||0)+30, 0, 100);
-  if(target){
-    logLine(`Ты бросаешься на ${target.name}!`, 'combat');
-    startCombat({id:'npc_'+target.id, name:target.name, hp:18, atk:6, def:2, xp:15, gold:Math.min(target.gold,25), kind:'human'}, target.id);
-  } else {
-    logLine('Ты бросаешься на первого попавшегося врага!', 'combat');
-    startCombat(pickEnemyPool(loc));
-  }
+  if(target){ logLine(`Ты бросаешься на ${target.name}!`, 'combat'); startCombat({id:'npc_'+target.id, name:target.name, hp:18, atk:6, def:2, xp:15, gold:Math.min(target.gold,25), kind:'human'}, target.id); }
+  else { logLine('Ты бросаешься на первого попавшегося врага!', 'combat'); startCombat(pickEnemyPool(loc)); }
 }
-function actWait(){
-  logLine(pick(['Ты ждёшь, наблюдая за жизнью вокруг.','Время течёт неспешно.','Ты стоишь в стороне, пропуская события мимо.']), 'info');
-  advanceTime();
-}
+function actWait(){ logLine(pick(['Ты ждёшь, наблюдая за жизнью вокруг.','Время течёт неспешно.','Ты стоишь в стороне, пропуская события мимо.']), 'info'); advanceTime(); }
 function actAskDirections(){
   const loc = currentLoc();
   if(loc.state==='ruined'){ logLine('Спросить некого. Только вороны.', 'info'); advanceTime(); return; }
@@ -2318,74 +2141,32 @@ function actHistory(){
   if(!items.length) logLine('Пока ничего значимого не случилось.');
   else items.forEach(t=>logLine('• ' + t, 'event'));
 }
-
-/* ================= TAVERN / DRINKING ================= */
 function actDrink(){
   const loc = currentLoc();
-  if(!isTavernLoc(loc)){
-    logLine('Здесь нет таверны, где можно выпить.', 'info');
-    return;
-  }
+  if(!isTavernLoc(loc)){ logLine('Здесь нет таверны, где можно выпить.', 'info'); return; }
   const p = game.player;
-  if(p.gold < 2){
-    logLine('Нет денег даже на кружку (нужно 2 золота).', 'bad');
-    return;
-  }
-  p.gold -= 2;
-  p.drunk += 1;
-  p.hunger = Math.max(0, p.hunger - 3);
-  const lines = [
-    'Ты выпиваешь кружку эля. Горько и тепло.',
-    'Вино обжигает горло. Мир становится чуть дружелюбнее.',
-    'Ты пьёшь за стойкой, слушая разговоры вокруг.',
-    'Хмель ударяет в голову. Тревоги отступают.',
-    'Ещё одна кружка. Комната плывёт.',
-    'Ты заказываешь ещё. Бармен кивает.'
-  ];
-  logLine(pick(lines), 'info');
-  sfx('coin');
-  // Drunk effects
+  if(p.gold < 2){ logLine('Нет денег даже на кружку (нужно 2 золота).', 'bad'); return; }
+  p.gold -= 2; p.drunk += 1; p.hunger = Math.max(0, p.hunger - 3);
+  const lines = ['Ты выпиваешь кружку эля. Горько и тепло.','Вино обжигает горло. Мир становится чуть дружелюбнее.','Ты пьёшь за стойкой, слушая разговоры вокруг.','Хмель ударяет в голову. Тревоги отступают.','Ещё одна кружка. Комната плывёт.','Ты заказываешь ещё. Бармен кивает.'];
+  logLine(pick(lines), 'info'); sfx('coin');
   if(p.drunk >= 5 && p.drunk < 10) logLine('Ты уже навеселе. Мир кажется проще.', 'thought');
   if(p.drunk >= 10 && p.drunk < 15) logLine('Язык заплетается. Ты говоришь громче, чем нужно.', 'thought');
-  if(p.drunk >= 15){
-    if(!p.flags.drunkard){
-      logLine('Кажется, ты пристрастился к вину.', 'bad');
-      p.flags.drunkard = true;
-    }
-  }
-  // Pass out
+  if(p.drunk >= 15 && !p.flags.drunkard){ logLine('Кажется, ты пристрастился к вину.', 'bad'); p.flags.drunkard = true; }
   if(p.drunk >= 20 && chance(.3)){
     logLine('Мир кружится. Ты проваливаешься в забытьё...', 'bad');
     const daysLost = ri(1,3);
-    p.flags.drunk = Math.max(0, p.drunk - 5);
-    p.hp = Math.max(1, p.hp - 2);
+    p.drunk = Math.max(0, p.drunk - 5); p.hp = Math.max(1, p.hp - 2);
     advanceTime();
-    // Simulate lost days
-    for(let i=0;i<daysLost;i++){
-      dailyTick();
-      if(!p.alive) return;
-      if(siegeState) break;
-    }
+    for(let i=0;i<daysLost;i++){ dailyTick(); if(!p.alive) return; if(siegeState) break; }
     p.hunger = clamp(p.hunger + daysLost*4, 0, 100);
     logLine(`Ты просыпаешься с дикой головной болью. Прошло ${daysLost} дн.`, 'bad');
     return;
   }
-  // Random tavern event
   if(chance(.3)) tavernEvent();
   advanceTime();
 }
 function tavernEvent(){
-  const here = game.world.npcs.filter(n=>n.alive && n.locationId===game.player.locationId);
-  const events = [
-    'Двое за соседним столом ссорятся из-за долга. Хозяин стучит кружкой.',
-    'Бард затягивает новую песню о героях.',
-    'Странник в углу рассказывает о битве с орками.',
-    'Кто-то играет в кости. Проигравший громко ругается.',
-    'Девушка приносит ещё вина. Улыбается тебе.',
-    'За окном слышен крик. Пьяный ругается со стражей.',
-    'Старик рассказывает о древнем кладе.',
-    'Стражник заходит и обводит всех подозрительным взглядом.'
-  ];
+  const events = ['Двое за соседним столом ссорятся из-за долга. Хозяин стучит кружкой.','Бард затягивает новую песню о героях.','Странник в углу рассказывает о битве с орками.','Кто-то играет в кости. Проигравший громко ругается.','Девушка приносит ещё вина. Улыбается тебе.','За окном слышен крик. Пьяный ругается со стражей.','Старик рассказывает о древнем кладе.','Стражник заходит и обводит всех подозрительным взглядом.'];
   logLine(pick(events), 'world');
 }
 function actSpendDays(text){
@@ -2394,29 +2175,15 @@ function actSpendDays(text){
   let days = m ? parseInt(m[1], 10) : 1;
   if(days <= 0) days = 1;
   if(days > 30) days = 30;
-  const p = game.player;
-  const loc = currentLoc();
-  if(!isTavernLoc(loc)){
-    logLine('Чтобы просидеть столько времени, нужна таверна. Иди в город.', 'info');
-    return;
-  }
+  const p = game.player, loc = currentLoc();
+  if(!isTavernLoc(loc)){ logLine('Чтобы просидеть столько времени, нужна таверна. Иди в город.', 'info'); return; }
   logLine(`Ты решаешь провести в таверне ${days} дн. Мир не стоит на месте...`, 'info');
   for(let i=0;i<days;i++){
     advanceTime();
     if(!p.alive) return;
-    if(siegeState){
-      logLine('Орда у стен! Приходится прервать пьянку.', 'siege');
-      return;
-    }
-    // Each day: drink & pay
-    if(p.gold >= 2){
-      p.gold -= 2;
-      p.drunk = Math.min(30, p.drunk + 1);
-      p.hunger = Math.max(0, p.hunger - 3);
-    } else {
-      logLine('Деньги кончились. Приходится прекратить.', 'bad');
-      return;
-    }
+    if(siegeState){ logLine('Орда у стен! Приходится прервать пьянку.', 'siege'); return; }
+    if(p.gold >= 2){ p.gold -= 2; p.drunk = Math.min(30, p.drunk + 1); p.hunger = Math.max(0, p.hunger - 3); }
+    else { logLine('Деньги кончились. Приходится прекратить.', 'bad'); return; }
     if(chance(.15)) tavernEvent();
     if(p.drunk >= 20 && chance(.2)){
       logLine('Ты отключаешься...', 'bad');
@@ -2432,15 +2199,9 @@ function actSpendDays(text){
     recent.forEach(t => logLine('• ' + t, 'event'));
   }
 }
-
-/* ================= GATHER / CRAFT ================= */
 function actGather(){
   const p = game.player, loc = currentLoc();
-  if(loc.state === 'ruined'){
-    logLine('В пепелище собирать нечего.', 'info');
-    advanceTime();
-    return;
-  }
+  if(loc.state === 'ruined'){ logLine('В пепелище собирать нечего.', 'info'); advanceTime(); return; }
   let found = false;
   if(loc.kind === 'forest'){
     if(chance(.7)){ p.inventory.push('herbs'); logLine('Ты собираешь пучок трав.', 'good'); found = true; }
@@ -2454,11 +2215,7 @@ function actGather(){
     if(chance(.4)){ p.inventory.push('grain'); logLine('Ты покупаешь мешок зерна у крестьянина.', 'good'); found = true; }
   } else if(loc.kind === 'swamp'){
     if(chance(.5)){ p.inventory.push('herbs'); logLine('Ты собираешь болотные травы.', 'good'); found = true; }
-  } else {
-    logLine('Здесь нечего собирать.', 'info');
-    advanceTime();
-    return;
-  }
+  } else { logLine('Здесь нечего собирать.', 'info'); advanceTime(); return; }
   if(!found) logLine('Ничего не находишь.', 'info');
   p.skills.survival = Math.min(100, p.skills.survival + ri(0,1));
   advanceTime();
@@ -2474,14 +2231,9 @@ function actRecipes(){
   logThink('Напиши: «создать зелье лечения» или «сварить хлеб».');
 }
 function actCraft(text){
-  const p = game.player;
-  const t = norm(text);
+  const p = game.player, t = norm(text);
   let recipe = null;
-  for(const r of RECIPES){
-    const it = ITEMS[r.result];
-    const nm = norm(it.name);
-    if(t.includes(nm)){ recipe = r; break; }
-  }
+  for(const r of RECIPES){ const it = ITEMS[r.result]; if(t.includes(norm(it.name))){ recipe = r; break; } }
   if(!recipe){
     if(t.includes('лечен')||t.includes('хил')) recipe = RECIPES.find(r=>r.result==='potion_heal');
     else if(t.includes('ман')) recipe = RECIPES.find(r=>r.result==='potion_mana');
@@ -2493,41 +2245,25 @@ function actCraft(text){
     else if(t.includes('стальн')) recipe = RECIPES.find(r=>r.result==='steel_sword');
     else if(t.includes('кольчуг')) recipe = RECIPES.find(r=>r.result==='chain_mail');
   }
-  if(!recipe){
-    logLine('Не понял, что ты хочешь сделать. Смотри «рецепты».', 'info');
-    return;
-  }
+  if(!recipe){ logLine('Не понял, что ты хочешь сделать. Смотри «рецепты».', 'info'); return; }
   if(p.skills[recipe.skill] < recipe.skillNeeded){
     const skillName = {craft:'ремесло',healing:'целительство',magic:'магия',survival:'выживание'}[recipe.skill] || recipe.skill;
-    logLine(`Не хватает навыка (${skillName}). Нужно ${recipe.skillNeeded}, у тебя ${p.skills[recipe.skill]}.`, 'bad');
-    return;
+    logLine(`Не хватает навыка (${skillName}). Нужно ${recipe.skillNeeded}, у тебя ${p.skills[recipe.skill]}.`, 'bad'); return;
   }
   for(const [matId, count] of Object.entries(recipe.need)){
     const have = p.inventory.filter(i => i === matId).length;
-    if(have < count){
-      logLine(`Не хватает: ${ITEMS[matId].name} (нужно ${count}, есть ${have}).`, 'bad');
-      return;
-    }
+    if(have < count){ logLine(`Не хватает: ${ITEMS[matId].name} (нужно ${count}, есть ${have}).`, 'bad'); return; }
   }
   for(const [matId, count] of Object.entries(recipe.need)){
-    for(let i=0;i<count;i++){
-      p.inventory.splice(p.inventory.indexOf(matId), 1);
-    }
+    for(let i=0;i<count;i++) p.inventory.splice(p.inventory.indexOf(matId), 1);
   }
   p.inventory.push(recipe.result);
   logLine(`Ты создаёшь: ${ITEMS[recipe.result].name}.`, 'good');
   advanceTime();
 }
-
-/* ================= TRAVEL / SIEGE / COMBAT TRIGGERS ================= */
 function travelToLoc(target){
-  const p = game.player;
-  const loc = currentLoc();
-  if(!(loc.connections||[]).includes(target.id)){
-    logLine(`Ты не знаешь прямой дороги в ${target.name} отсюда.`, 'info');
-    advanceTime();
-    return;
-  }
+  const p = game.player, loc = currentLoc();
+  if(!(loc.connections||[]).includes(target.id)){ logLine(`Ты не знаешь прямой дороги в ${target.name} отсюда.`, 'info'); advanceTime(); return; }
   const days = travelDays(loc, target);
   logLine(`Ты выходишь на дорогу в сторону ${target.name}. Путь займёт ${days} дн.`, 'info');
   for(let d=1; d<=days; d++){
@@ -2540,36 +2276,25 @@ function travelToLoc(target){
       if(combatState || !p.alive || siegeState) return;
     }
   }
-  if(siegeState) return; // Don't arrive if siege interrupted
+  if(siegeState) return;
   p.locationId = target.id;
   logLine(`Ты прибываешь в ${target.name}.`, 'event');
   describeLocation(target);
   const fac = target.faction ? game.world.factions.find(f=>f.id===target.faction) : null;
-  if(fac && target.state!=='ruined' && chance(.4)){
-    logThink(`Местные приветствуют: «${fac.greet}»`);
-  }
+  if(fac && target.state!=='ruined' && chance(.4)) logThink(`Местные приветствуют: «${fac.greet}»`);
   const wanted = p.wanted[target.faction] || 0;
   if(wanted > 50 && target.kind==='capital' && target.state!=='ruined'){
     logLine(`⚠ За твою голову назначена награда (${wanted} зол.). Стража косится недобро.`, 'bad');
-    if(chance(.35)){
-      logLine('Стража замечает тебя и берётся за оружие!', 'bad');
-      startCombat(ENEMIES.find(e=>e.id==='knight'));
-    }
+    if(chance(.35)){ logLine('Стража замечает тебя и берётся за оружие!', 'bad'); startCombat(ENEMIES.find(e=>e.id==='knight')); }
   }
 }
 function triggerEncounter(){
   const loc = currentLoc();
   if(loc.state==='ruined'){ logThink('Только ветер и кости.'); return; }
   const roll = Math.random();
-  if(roll < .4){
-    const e = pickEnemyPool(loc);
-    startCombat(e);
-  } else if(roll < .55){
-    const gold = ri(5,20) + loc.danger*2;
-    game.player.gold += gold;
-    logLine(`Ты находишь кошель с ${gold} золотом.`, 'good');
-    sfx('coin');
-  } else if(roll < .75){
+  if(roll < .4){ const e = pickEnemyPool(loc); startCombat(e); }
+  else if(roll < .55){ const gold = ri(5,20) + loc.danger*2; game.player.gold += gold; logLine(`Ты находишь кошель с ${gold} золотом.`, 'good'); sfx('coin'); }
+  else if(roll < .75){
     const npc = makeNPC({locationId:loc.id, factionId:loc.faction, age:ri(20,60)});
     npc.role = pick(['peasant','merchant','soldier','thief','mage','priest','noble']);
     game.world.npcs.push(npc);
@@ -2582,18 +2307,13 @@ function triggerEncounter(){
     game.player.hp = Math.min(game.player.hpMax, game.player.hp+5);
   }
 }
+function addRep(p, fid, delta){ if(!fid) return; p.rep[fid] = clamp((p.rep[fid]||0) + delta, -200, 200); }
 
-/* ================= REPUTATION HELPERS ================= */
-function addRep(p, fid, delta){
-  if(!fid) return;
-  p.rep[fid] = clamp((p.rep[fid]||0) + delta, -200, 200);
-}
-
-/* ================= FREE CREATIVE ACTION ================= */
-function handleFreeAction(text){
+/* ================= FREE ACTION ================= */
+function handleFreeActionLocal(text, skipMe){
   const p = game.player, loc = currentLoc();
   const t = norm(text);
-  logLine(`Вы: «${text}»`, 'me');
+  if(!skipMe) logLine(`Вы: «${text}»`, 'me');
   const has = arr => arr.some(k => t.includes(k));
   let result = '';
   if(has(['огонь','пламя','костер','поджог','горит'])) result = 'Ты играешь с огнём, но пламя не находит пищи.';
@@ -2605,35 +2325,27 @@ function handleFreeAction(text){
   else if(has(['маг','магия','заклин','колду','чары','волшеб'])) result = 'Ты пробуешь сотворить чары. Воздух вокруг на миг холодеет, но ничего зримого не выходит.';
   else if(has(['молит','бог','свет','храм','алтарь'])) result = 'Ты обращаешь слова к небесам. В душе становится чуть светлее.';
   else if(has(['люб','поцел','обним','флирт','свидан'])) result = 'Ты делаешь романтический жест. Реакция окружающих неоднозначна.';
-  else if(has(['украсть','крад','вор','кошел','карман'])) {
+  else if(has(['украсть','крад','вор','кошел','карман'])){
     logLine('Ты пытаешься незаметно запустить руку в чужой карман.', 'action');
     advanceTime();
     const local = game.world.npcs.find(n=>n.alive && n.locationId===loc.id);
-    if(chance(.4 + p.skills.stealth/200)){
-      const g = ri(3,15); p.gold += g;
-      logLine(`Пальцы нащупывают монеты. Ты получаешь ${g} золота.`, 'good');
-      if(local) remember(local, 'Ты обокрал меня!');
-    } else {
-      logLine('Тебя хватают за руку!', 'bad');
-      if(local) local.relation -= 25;
-    }
+    if(chance(.4 + p.skills.stealth/200)){ const g = ri(3,15); p.gold += g; logLine(`Пальцы нащупывают монеты. Ты получаешь ${g} золота.`, 'good'); if(local) remember(local, 'Ты обокрал меня!'); }
+    else { logLine('Тебя хватают за руку!', 'bad'); if(local) local.relation -= 25; }
     return;
   }
-  else if(has(['убить','удар','меч','нож','кинжал','драк','бой','атак'])) {
+  else if(has(['убить','удар','меч','нож','кинжал','драк','бой','атак'])){
     logLine('Ты делаешь резкое движение, готовый драться.', 'combat');
     const local = game.world.npcs.find(n=>n.alive && n.locationId===loc.id);
-    if(local && chance(.5)){ startCombat({id:'npc_'+local.id, name:local.name, hp:16, atk:5, def:1, xp:12, gold:Math.min(local.gold,20), kind:'human'}, local.id); }
-    else { advanceTime(); }
+    if(local && chance(.5)) startCombat({id:'npc_'+local.id, name:local.name, hp:16, atk:5, def:1, xp:12, gold:Math.min(local.gold,20), kind:'human'}, local.id);
+    else advanceTime();
     return;
   }
-  else if(has(['говор','сказать','спрос','шепн','крикн','обрат'])) {
+  else if(has(['говор','сказать','спрос','шепн','крикн','обрат'])){
     const local = game.world.npcs.find(n=>n.alive && n.locationId===loc.id);
     if(local){
       logLine(`Ты обращаешься к ${local.name}. Он(а) слушает, чуть склонив голову.`, 'npc');
       if(chance(.5)) logLine(`${local.name}: «${npcLine(local, 't')}»`, 'npc');
-    } else {
-      logLine('Ты говоришь в пустоту. Никто не отвечает.', 'info');
-    }
+    } else logLine('Ты говоришь в пустоту. Никто не отвечает.', 'info');
   }
   else {
     result = pick([
@@ -2646,19 +2358,47 @@ function handleFreeAction(text){
   logLine(result, 'info');
   advanceTime();
 }
+async function handleFreeAction(text){
+  if(aiThinking){ logThink('Подожди, мир ещё думает...'); return; }
+  logLine(`Вы: «${text}»`, 'me');
+  if(aiEnabledFor('all')){
+    aiThinking = true;
+    const thinkEl = document.createElement('p');
+    thinkEl.className = 'thought';
+    thinkEl.textContent = '— мир отвечает...';
+    $('log').appendChild(thinkEl);
+    $('log').scrollTop = $('log').scrollHeight;
+    $('send').disabled = true;
+    let narration = null;
+    try {
+      narration = await callAI([
+        { role: 'system', content: buildActionPrompt(text) },
+        { role: 'user', content: text }
+      ], { maxTokens: 250 });
+    } catch(e){
+      logThink('Нейросеть: ' + e.message + '. Отвечаю локально.');
+    }
+    if(thinkEl.parentNode) thinkEl.parentNode.removeChild(thinkEl);
+    $('send').disabled = false;
+    aiThinking = false;
+    if(narration){
+      logLine(narration, 'info');
+      advanceTime();
+      return;
+    }
+  }
+  handleFreeActionLocal(text, true);
+}
 
-/* ================= MAIN INPUT DISPATCH ================= */
-function handleInput(raw){
+/* ================= MAIN INPUT ================= */
+async function handleInput(raw){
   if(!game || !game.player.alive) return;
   const text = raw.trim();
   if(!text) return;
-
-  // Mode priority: combat → siege → dialogue
   if(combatState){ handleCombatInput(text); return; }
   if(siegeState){ handleSiegeInput(text); return; }
-  if(dialogueState){ handleDialogueInput(text); return; }
+  if(dialogueState){ await handleDialogueInput(text); return; }
 
-  // Direct "Name, ..." shortcut
   const here = game.world.npcs.filter(n=>n.alive && n.locationId===game.player.locationId);
   const nt = norm(text);
   for(const n of here){
@@ -2666,7 +2406,7 @@ function handleInput(raw){
     if(nt.startsWith(fn + ' ') || nt.startsWith(fn + ',') || nt.startsWith(fn + ':') || (n.lastName && nt.startsWith(fn+' '+norm(n.lastName)))){
       const rest = text.slice(text.toLowerCase().indexOf(n.firstName.toLowerCase()) + n.firstName.length).replace(/^[\s,:]+/, '');
       startDialogue(n);
-      if(rest) setTimeout(()=>handleDialogueInput(rest), 150);
+      if(rest) setTimeout(()=>{ handleDialogueInput(rest); }, 150);
       return;
     }
   }
@@ -2719,7 +2459,6 @@ function handleInput(raw){
     advanceTime();
     return;
   }
-
   if(intent.type === 'talk'){
     const target = findNPCInLocation(text);
     if(target){ startDialogue(target); return; }
@@ -2731,14 +2470,8 @@ function handleInput(raw){
     logLine('Здесь никого нет.', 'info');
     return;
   }
-  if(intent.type === 'greet_standalone'){
-    logLine('Ты приветствуешь округу. Если хочешь заговорить с кем-то, назови имя или напиши «поговорить с ...».', 'info');
-    return;
-  }
-  if(intent.type === 'free'){
-    handleFreeAction(text);
-    return;
-  }
+  if(intent.type === 'greet_standalone'){ logLine('Ты приветствуешь округу. Если хочешь заговорить с кем-то, назови имя или напиши «поговорить с ...».', 'info'); return; }
+  if(intent.type === 'free'){ await handleFreeAction(text); return; }
 }
 
 /* ================= HUD ================= */
@@ -2750,22 +2483,23 @@ function renderHUD(){
   else if(siegeState) mode = ' 🔥 ОСАДА';
   else if(dialogueState) mode = ' 💬 диалог';
   const wbWarn = (game.warband && game.warband.active && game.warband.daysToArrival <= 3 && game.warband.targetId === p.locationId) ? ' ⚠' : '';
+  const aiMark = aiEnabledFor('dialogue') ? ' ✨' : '';
   $('hud-info').innerHTML =
-    `Год <b>${game.year}</b>, ${MONTHS[game.month-1]} ${game.day} · ${w.i} ${w.n} · <b>${loc.name}</b>${wbWarn} · HP ${Math.round(p.hp)}/${p.hpMax} · MP ${Math.round(p.mp)}/${p.mpMax} · ${p.gold}з${mode}`;
+    `Год <b>${game.year}</b>, ${MONTHS[game.month-1]} ${game.day} · ${w.i} ${w.n} · <b>${loc.name}</b>${wbWarn} · HP ${Math.round(p.hp)}/${p.hpMax} · MP ${Math.round(p.mp)}/${p.mpMax} · ${p.gold}з${mode}${aiMark}`;
   $('cmd').placeholder = siegeState ? 'сражаться, бежать, спрятаться...'
     : combatState ? 'атака, удар, заклинание, зелье, защита, бежать...'
-    : dialogueState ? 'что ты скажешь? (пока — выйти)'
-    : 'Что ты делаешь? (осмотреться, поговорить с..., иду в...)';
+    : dialogueState ? (aiEnabledFor('dialogue') ? 'что скажешь? (ИИ отвечает)' : 'что скажешь? (пока — выйти)')
+    : (aiEnabledFor('all') ? 'Что ты делаешь? (ИИ опишет)' : 'Что ты делаешь? (осмотреться, поговорить с..., иду в...)');
 }
 
 /* ================= SAVE / LOAD ================= */
 function saveGame(){
   if(!game) return;
-  try { localStorage.setItem('ami_text_save_v2', JSON.stringify(game)); } catch(e){}
+  try { localStorage.setItem('ami_text_save_v3', JSON.stringify(game)); } catch(e){}
 }
 function loadGame(){
   try {
-    const s = localStorage.getItem('ami_text_save_v2');
+    const s = localStorage.getItem('ami_text_save_v3') || localStorage.getItem('ami_text_save_v2');
     if(!s) return false;
     const g = JSON.parse(s);
     if(!g || !g.player || !g.world) return false;
@@ -2778,14 +2512,13 @@ function loadGame(){
     if(game.player.drunk == null) game.player.drunk = 0;
     if(game.player.flags && game.player.flags.drunkard == null) game.player.flags.drunkard = false;
     if(game.warband === undefined) game.warband = null;
-    game.world.npcs.forEach(n=>{
+    game.world.npcs.forEach(function(n){
       if(n.love == null) n.love = 0;
       if(n.hate == null) n.hate = 0;
       if(n.jealousy == null) n.jealousy = 0;
+      if(!n.conversation) n.conversation = [];
     });
-    dialogueState = null;
-    combatState = null;
-    siegeState = null;
+    dialogueState = null; combatState = null; siegeState = null;
     clearLog();
     showScreen('game');
     renderHUD();
@@ -2797,7 +2530,7 @@ function loadGame(){
 }
 function updateContinueBtn(){
   try {
-    const has = !!localStorage.getItem('ami_text_save_v2');
+    const has = !!(localStorage.getItem('ami_text_save_v3') || localStorage.getItem('ami_text_save_v2'));
     $('btn-continue').classList.toggle('hidden', !has);
   } catch(e){ $('btn-continue').classList.add('hidden'); }
 }
@@ -2850,15 +2583,8 @@ function updateCreatePreview(){
 function startNewGame(o){
   const player = makePlayer(o);
   const world = initWorld();
-  game = {
-    turn:0, day:1, month:1, year:1000,
-    player, world,
-    weather:{ type:'clear', daysLeft:3 },
-    warband: null
-  };
-  dialogueState = null;
-  combatState = null;
-  siegeState = null;
+  game = { turn:0, day:1, month:1, year:1000, player, world, weather:{ type:'clear', daysLeft:3 }, warband: null };
+  dialogueState = null; combatState = null; siegeState = null;
   clearLog();
   $('death').classList.remove('show');
   showScreen('game');
@@ -2876,11 +2602,82 @@ function startNewGame(o){
   saveGame();
 }
 
+/* ================= SETTINGS UI ================= */
+function loadSettingsToUI(){
+  $('set-url').value = settings.apiUrl || '';
+  $('set-key').value = settings.apiKey || '';
+  $('set-model').value = settings.model || '';
+  Array.prototype.forEach.call(document.querySelectorAll('#set-use .chip'), function(c){
+    c.classList.toggle('selected', c.dataset.use === (settings.use || 'dialogue'));
+  });
+  // Pick preset by URL
+  let preset = 'custom';
+  if ((settings.apiUrl||'').indexOf('deepseek') >= 0) preset = 'deepseek';
+  else if ((settings.apiUrl||'').indexOf('dashscope') >= 0) preset = 'qwen';
+  else if ((settings.apiUrl||'').indexOf('mistral') >= 0) preset = 'mistral';
+  Array.prototype.forEach.call(document.querySelectorAll('#preset-chips .chip'), function(c){
+    c.classList.toggle('selected', c.dataset.preset === preset);
+  });
+  $('test-result').textContent = '';
+  $('test-result').style.color = '#9aa7b4';
+}
+function bindSettingsUI(){
+  Array.prototype.forEach.call(document.querySelectorAll('#preset-chips .chip'), function(c){
+    c.onclick = function(){ applyPreset(c.dataset.preset); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#set-use .chip'), function(c){
+    c.onclick = function(){
+      Array.prototype.forEach.call(document.querySelectorAll('#set-use .chip'), function(x){
+        x.classList.toggle('selected', x === c);
+      });
+    };
+  });
+  $('btn-save-settings').onclick = function(){
+    settings.apiUrl = $('set-url').value.trim() || 'https://api.deepseek.com/v1/chat/completions';
+    settings.apiKey = $('set-key').value.trim();
+    settings.model = $('set-model').value.trim() || 'deepseek-chat';
+    Array.prototype.forEach.call(document.querySelectorAll('#set-use .chip'), function(c){
+      if (c.classList.contains('selected')) settings.use = c.dataset.use;
+    });
+    saveAISettings();
+    updateAIStatus();
+    showScreen('menu');
+  };
+  $('btn-forget-key').onclick = function(){
+    settings.apiKey = '';
+    $('set-key').value = '';
+    saveAISettings();
+    updateAIStatus();
+    $('test-result').style.color = '#9aa7b4';
+    $('test-result').textContent = 'Ключ удалён.';
+  };
+  $('btn-test-ai').onclick = async function(){
+    const res = $('test-result');
+    res.style.color = '#9aa7b4';
+    res.textContent = 'Проверяю...';
+    const old = { url: settings.apiUrl, key: settings.apiKey, model: settings.model };
+    settings.apiUrl = $('set-url').value.trim() || old.url;
+    settings.apiKey = $('set-key').value.trim();
+    settings.model = $('set-model').value.trim() || old.model;
+    try {
+      const answer = await callAI([{ role: 'user', content: 'Скажи одно слово: работает' }], { maxTokens: 20, temperature: 0 });
+      res.style.color = '#7fc46a';
+      res.textContent = '✓ Соединение работает. Ответ: ' + String(answer).slice(0, 60);
+    } catch(e){
+      res.style.color = '#e0705f';
+      res.textContent = '✗ ' + e.message;
+      settings.apiUrl = old.url; settings.apiKey = old.key; settings.model = old.model;
+    }
+  };
+  $('btn-back-settings').onclick = function(){ showScreen('menu'); };
+}
+
 /* ================= INIT ================= */
 function init(){
   $('btn-new').onclick = ()=>{ buildCreateUI(); showScreen('create'); };
   $('btn-continue').onclick = ()=>{ loadGame(); };
   $('btn-guide').onclick = ()=>{ showScreen('guide'); };
+  $('btn-settings').onclick = ()=>{ loadSettingsToUI(); showScreen('settings'); };
   $('btn-back-create').onclick = ()=>{ showScreen('menu'); };
   $('btn-back-guide').onclick = ()=>{ if(game) showScreen('game'); else showScreen('menu'); };
   $('btn-start').onclick = ()=>{
@@ -2891,12 +2688,17 @@ function init(){
   $('inp-name').addEventListener('input', updateCreatePreview);
   $('inp-traits').addEventListener('input', updateCreatePreview);
 
-  $('send').onclick = ()=>{
+  $('send').onclick = async ()=>{
     const inp = $('cmd');
     const val = inp.value.trim();
     if(!val) return;
+    if(aiThinking) return;
     inp.value = '';
-    handleInput(val);
+    try {
+      await handleInput(val);
+    } catch(e){
+      logThink('Ошибка: ' + (e && e.message || e));
+    }
     saveGame();
   };
   $('cmd').addEventListener('keydown', e=>{
@@ -2911,16 +2713,19 @@ function init(){
   $('menu-btn').onclick = ()=>{
     if(game) saveGame();
     updateContinueBtn();
+    updateAIStatus();
     showScreen('menu');
   };
   $('death-restart').onclick = ()=>{
     $('death').classList.remove('show');
-    try { localStorage.removeItem('ami_text_save_v2'); } catch(e){}
+    try { localStorage.removeItem('ami_text_save_v3'); localStorage.removeItem('ami_text_save_v2'); } catch(e){}
     updateContinueBtn();
     game = null;
     showScreen('menu');
   };
   updateContinueBtn();
+  updateAIStatus();
+  bindSettingsUI();
 }
 init();
 
